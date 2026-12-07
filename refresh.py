@@ -64,6 +64,9 @@ LANGUAGES = {
 # How Valve rates a game for its devices. 3 (verified) is certain: it is what the store filter frame_compatibility=3 lists. 1 and 2 follow the scale of the Steam
 # Deck, whose results say so (a game whose test says SteamOS does not support VR is 1).
 VERDICTS = {1: "unsupported", 2: "playable", 3: "verified"}
+# Adult content means sexual content, not a violent game rated 18: told from all the tags of the app (not only the 8 kept) and Steam's content descriptors for sexual content (3 and 4: they are on a demo too, which has no tags).
+ADULT_TAGS = {6650, 12095, 24904, 9130}   # Nudity, Sexual Content, NSFW, Hentai
+ADULT_DESCRIPTORS = {3, 4}
 TAGS_KEPT = 8            # the heaviest tags of a game, which Steam lists first
 STORE_API = "https://api.steampowered.com"
 BATCH = 100              # apps for each call of the store API
@@ -152,6 +155,24 @@ def test_channels(data, android):
     return channels
 
 
+def is_adult(common):
+    """True when Steam files the app as sexual content: a store tag of nudity or sexual content, or a content descriptor for sexual content. The age does not count: a violent game can be rated 18."""
+    tags = {number(t, -1) for t in (common.get("store_tags") or {}).values()}
+    descriptors = {number(v, -1) for v in (common.get("content_descriptors") or {}).values()}
+    return bool(tags & ADULT_TAGS or descriptors & ADULT_DESCRIPTORS)
+
+
+def inherit_adult(entries):
+    """A demo, a beta or a test version of an adult game is adult too, whatever Steam gives the demo itself. Returns how many were marked."""
+    adult = {e["appid"] for e in entries if e.get("adult")}
+    marked = 0
+    for entry in entries:
+        if not entry.get("adult") and entry.get("parent") in adult:
+            entry["adult"] = True
+            marked += 1
+    return marked
+
+
 def classify(appid, data):
     """The catalog entry of an app, or None when it declares no Android depot (or is not a game, a demo, a beta or an application)."""
     common = data.get("common") or {}
@@ -180,7 +201,7 @@ def classify(appid, data):
     tag_ids = [number(v, -1) for _, v in sorted((common.get("store_tags") or {}).items(), key=lambda kv: number(kv[0]))][:TAGS_KEPT]
     modes = [m for m, ids in MODES.items() if any(f"category_{i}" in categories for i in ids)]
     verdict = lambda key: VERDICTS.get(number((common.get(key) or {}).get("category"), 0)) if isinstance(common.get(key), dict) else None
-    return {
+    entry = {
         "appid": appid,
         "name": name,
         "type": kind,
@@ -218,6 +239,9 @@ def classify(appid, data):
         "installBytes": sum(number(d["manifests"]["public"].get("size")) for d in base),
         "downloadBytes": sum(number(d["manifests"]["public"].get("download")) for d in base),
     }
+    if is_adult(common):
+        entry["adult"] = True
+    return entry
 
 
 def render(entries):
@@ -643,6 +667,7 @@ def main():
     if os.path.exists(args.out):
         known = sorted(e["appid"] for e in json.loads(read_text(args.out)).get("apps", []) if not e.get("delisted"))
     found, lost, types = scan(ids, lost_ids, known)
+    print(f"apps marked adult through their full game: {inherit_adult(found)}", flush=True)
     print(f"pictures found again for the apps whose own cover or banner has no file: {mend_artwork(found)}", flush=True)
     ready = sum(1 for e in found if e["android"] == "ready")
     print(f"{len(found)} apps with an Android depot ({ready} ready, {len(found) - ready} unreleased, {sum(1 for e in found if e['vr'])} VR), {lost} ids lost")

@@ -430,6 +430,41 @@ class KeepRemovedTest(unittest.TestCase):
             self.assertEqual({"s": ["ss_" + "a" * 40]}, data["apps"]["10"])
 
 
+
+class AdultTest(unittest.TestCase):
+    ANDROID = {"11": depot("android")}
+
+    def entry(self, kind="game", **common):
+        return refresh.classify(5, app(kind, depots=self.ANDROID, **common))
+
+    def test_an_adult_tag_marks_the_app_even_past_the_tags_that_are_kept(self):
+        tags = {str(i): str(100 + i) for i in range(12)}
+        tags["12"] = "12095"
+        entry = self.entry(store_tags=tags)
+        self.assertNotIn(12095, entry["tags"])
+        self.assertTrue(entry["adult"])
+
+    def test_a_content_descriptor_for_sexual_content_marks_a_demo_that_has_no_tags(self):
+        self.assertTrue(self.entry("demo", content_descriptors={"0": "1", "1": "3", "2": "5"})["adult"])
+        self.assertTrue(self.entry("demo", content_descriptors={"0": "4"})["adult"])
+
+    def test_an_age_of_eighteen_alone_does_not_mark_the_app(self):
+        self.assertNotIn("adult", self.entry(required_age="18", content_descriptors={"0": "2", "1": "5"}))
+
+    def test_other_descriptors_or_a_lower_age_do_not(self):
+        self.assertNotIn("adult", self.entry(content_descriptors={"0": "1", "1": "2", "2": "5"}, required_age="16", store_tags={"0": "21978"}))
+        self.assertNotIn("adult", self.entry())
+
+    def test_a_demo_of_an_adult_game_is_adult_too(self):
+        game = {"appid": 1, "adult": True}
+        demo = {"appid": 2, "parent": 1}
+        other = {"appid": 3, "parent": 9}
+        self.assertEqual(1, refresh.inherit_adult([game, demo, other]))
+        self.assertTrue(demo["adult"])
+        self.assertNotIn("adult", other)
+        self.assertEqual(0, refresh.inherit_adult([game, demo, other]))
+
+
 if __name__ == "__main__":
     unittest.main()
 

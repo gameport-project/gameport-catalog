@@ -51,6 +51,7 @@ Each app:
 | `languages`, `audio`, `subtitles` | Language codes (see below) for the interface, the voices and the subtitles. |
 | `platforms` | `windows`, `macos`, `linux`, `android`. |
 | `tags` | The ids of the 8 heaviest store tags. Their names are in `v1/text/`. |
+| `adult` | `true` when Steam files the app as adult content: a store tag of nudity or sexual content (among all the tags, not only the 8 kept) or a content descriptor for sexual content. An age of 18 alone, as for a violent game, does not count. A demo of such a game is marked too. Absent for the others. |
 | `store`, `cover`, `banner`, `header`, `capsule` | Complete links: the store page and four images. |
 | `installBytes`, `downloadBytes` | Size of the base game on the public branch. |
 
