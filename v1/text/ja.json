@@ -16,7 +16,6 @@
 "784":"動画制作",
 "809":"写真編集",
 "872":"アニメーション＆モデリング",
-"1027":"オーディオ制作",
 "1036":"教育",
 "1616":"鉄道",
 "1621":"音ゲー",
@@ -253,7 +252,6 @@
 "61357":"電子音楽",
 "91114":"ショップキーパー",
 "97376":"心地よい",
-"189941":"インストゥルメンタル",
 "198913":"オートバイ",
 "220585":"コロニーシミュレーション",
 "255534":"自動化",
@@ -307,8 +305,6 @@
 "1125240":"Ancient Dungeon VR is a fast-paced roguelite dungeon crawler built for VR. Explore procedurally generated dungeons, slash enemies, collect loot, and unlock upgrades in immersive physics-based combat. Play solo or co-op with up to 4 players.",
 "1177340":"Unification is about a cat chasing its own laser pointer into an ancient black hole engine.\r\nUnleash your cat instincts as Gumbot, tackling physics and critters alike! Leap and scramble up ledges, zoom with rocket parkour, shift gravity at will, and wield curious artifacts and dreamlike powers.",
 "1192900":"Climb into the cockpit of a 40-ton war machine. Built for VR, this mech simulator puts every switch, weapon, and system in your hands. Customize your mech, fight solo against bots, play offline, or face rival pilots in tactical 8v8 cross-platform combat.",
-"1213710":"Grab an instrument and get ready to jam in Virtuoso, your own virtual music stage! This VR musical sandbox lets anyone play and perform music in new, immersive ways. Explore a range of unique instruments made for VR and share your tracks with the world!",
-"1215950":"Survive the fast, chaotic roads with your friends! Or experience your favorite music in the Audio Drive mode. The audio affects the environment and speed.",
 "1266470":"🎣 リアルVRフィッシングの究極の体験を始めよう！\r\nリアルVRフィッシングで超リアルな環境を探索しよう。40の基本マップでリラックスし、DLCパックで日本の美しい釣りスポットを含む95の釣り場に冒険を広げましょう。基本ゲームで150種類以上の魚を、DLCで300種類以上を発見できます。穏やかな雰囲気の中で釣りの腕を磨きましょう。",
 "1294760":"HARD BULLETは物理ベースのアクションゲームです。ネオン輝く都市には敵が溢れ、通りに破壊をもたらします。スローモーション、膨大な武器庫、そして残忍な戦闘を駆使して生き残り、新しい武器をアンロックしましょう。サンドボックスモードとアリーナモードでスキルを磨き、次のRIDEに備えましょう。",
 "1340300":"今日からカンフーフィットネスの旅に出る覚悟はできてる？\r\n\r\n心と体を鍛え、史上最強のカンフーマスターになるための挑戦に乗り出そう！『クレイジーカンフー』で修行を開始して、反射神経を鍛え、健康な体を作り、究極のカンフーの達人になろう！",
@@ -552,5 +548,6 @@
 "5441880":"現代のオスロを舞台にした成人向け恋愛ビジュアルノベル。平和賞受賞者の名前を守りながら、三つの異なる恋のルートから一つを選びましょう。世話好きな仲人デスピナ、切れ者のロビイストであるポーシャ、元ハンドボール代表のゴールキーパーで率直なイルヴァ。彼女たちと親しくなり、厳格な守秘義務、職場の圧力、評判と世間の視線に向き合います。雨の街路、路面電車、フェリー、島の村、静かな山小屋を巡り、仕事と名誉と愛を左右する決断を下して、忘れがたい一つの物語を形作ってください。各ルートには独自の対立と結末、明示的な成人向け内容が含まれ、関係する登場人物は全員21歳以上です。",
 "5444630":"これは、生まれてくる前の約束を果たす物語。\r\n還るための道標、全てをやり切り、その先に進むために。\r\n二人が過去に約束したことを、失われた時間を取り戻す、それが二人の約束だった。\r\n幾星霜の旅の果て、永遠の誓いを胸に、そのタイミングが今来た。",
 "5470960":"60日、3人の女性、そして心の奥でまだ望んでいたものを壊さずに去る道はない。契約結婚、敵対的な再会、やり直す恋から一つを選び、カビールの滞在期限、愛、責任、未来を異なる結末へ導こう。現実的な重圧と過去の傷の中で、誰が残り、誰が去るのかを決める現代成人ロマンス。悪人も完璧な答えもない物語で、シェルビー、ハリナ、イシャニと向き合い、それぞれの関係が求める真実と代償を受け入れよう。第一人称の現在形で、技術者カビールが壊れた人生と人間関係をどこまで修復できるのか見届けてください。",
-"5485740":"ブラジル大統領選の決選投票まで3週間。フィンリーの正直な答えは思いがけないネットミームとなり、顔は800枚のTシャツに印刷され、彼は世論の中心へ押し出される。まったく異なる3人の女性が任務と人生に入り込み、彼が何のため、誰のためにここへ来たのかを選ばせる。能力値稼ぎもハーレム的な迷いもなく、ただひとつの恋愛ルートに向き合おう。政治的な圧力、報道陣の追及、ユーモアと親密な時間が交差する会話と選択を通じて、信頼と公の決断がもたらす代償を引き受け、その関係だけの意味ある結末へ進め。"
+"5485740":"ブラジル大統領選の決選投票まで3週間。フィンリーの正直な答えは思いがけないネットミームとなり、顔は800枚のTシャツに印刷され、彼は世論の中心へ押し出される。まったく異なる3人の女性が任務と人生に入り込み、彼が何のため、誰のためにここへ来たのかを選ばせる。能力値稼ぎもハーレム的な迷いもなく、ただひとつの恋愛ルートに向き合おう。政治的な圧力、報道陣の追及、ユーモアと親密な時間が交差する会話と選択を通じて、信頼と公の決断がもたらす代償を引き受け、その関係だけの意味ある結末へ進め。",
+"5505580":"一週間、薪で湯を沸かす銭湯を守り、残りの人生を書き換える女性を選んでください。故郷へ戻った元プロレスラーの環奈と二階へ行くか、611軒の銭湯を巡り自分の店を夢見る澪を弟子にするか、借金と共同所有で結ばれた元妻の冴とランドリーに残るか。一度の重大な決断から、完全に異なる三つの恋愛ルートへ分岐します。売却の危機にある銭湯と変わりゆく港町で、修平が誰を守り、どのように責任を負い、義理と親密さ、そして前へ進む意味を見つけ直すのかを描く物語です。"
 }}
