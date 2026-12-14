@@ -135,6 +135,7 @@
 "4608":"剑术",
 "4637":"俯视射击",
 "4667":"暴力",
+"4684":"战争游戏",
 "4695":"经济",
 "4711":"重玩价值",
 "4726":"可爱",
@@ -309,6 +310,7 @@
 "1192900":"Climb into the cockpit of a 40-ton war machine. Built for VR, this mech simulator puts every switch, weapon, and system in your hands. Customize your mech, fight solo against bots, play offline, or face rival pilots in tactical 8v8 cross-platform combat.",
 "1213710":"Grab an instrument and get ready to jam in Virtuoso, your own virtual music stage! This VR musical sandbox lets anyone play and perform music in new, immersive ways. Explore a range of unique instruments made for VR and share your tracks with the world!",
 "1215950":"Survive the fast, chaotic roads with your friends! Or experience your favorite music in the Audio Drive mode. The audio affects the environment and speed.",
+"1260800":"Shred your guitar or smash your drum set like a rockstar! Play the original soundtrack in dynamic stages, progress through the campaign to get new skins, or customize your experience with custom songs, gameplay modifiers, and multiple control schemas!",
 "1266470":"Real VR Fishing recreates real-world locations. Start across 40 maps, then expand to 95 fishing spots and 300+ species through DLC. Cast, feel every bite, and build your own aquarium — solo or with up to 3 friends. Pure, relaxing catch-and-release, in VR.",
 "1294760":"《HARD BULLET》是一款基于物理的动作游戏，敌人涌入霓虹闪烁的城市，给街道带来破坏。运用慢动作、庞大的武器库和残酷的战斗来生存，并解锁新武器。通过在沙盒和竞技场模式中磨练技能，为下一次“疾驰”做好准备。",
 "1340300":"努力练功，成为世界前所未见的功夫大师. 你会从一个没有经验，反应也慢的功夫学员开始. 在练功进程中，你会逐渐接触到更精深的训练方法，更快，更复杂，直到你随心所欲，挥洒自如.",
@@ -352,6 +354,7 @@
 "2235310":"在《PatchWorld》中释放你的想象力，这里音乐、艺术与创造力焕发生机。通过逻辑、物理原理和直观的构建模块，创造、分享并探索层出不穷的奇幻世界。无论独自一人还是与朋友同乐，都能将你的创意化为现实，或对社区作品进行再创作。",
 "2274200":"方舟时代是一款VR动作冒险游戏，故事背景设定于生物鸿沟 - 一个由大树艺师所创造与改造的奇幻世界。使用注入阿肯石的刀剑和枪械进行完全基于物理的战斗，并自由探索被海伯利安的神经腐蚀所包围的密集环境。",
 "2313240":"在意大利寻找 100 只藏起来的猫咪，在这款由 Travellin Cats 打造的可爱手绘风格找猫游戏中 —— Travellin Cats 是原创爆红的“隐藏猫咪”游戏开发者！\r\n你能全部找到吗？",
+"2314160":"Tactical Assault VR is an intense tactical shooter where you use real-world CQB (Close Quarters Battles) tactics to stack up, breach doors and eliminate threats. Play solo or join an online co-op special forces unit in missions around the world.",
 "2401910":"Dart Racer is a N64-styled arcade pod racer where the tracks are extreme and gravity is a joke. Master challenging circuits, upgrade your vehicle, and defeat your rivals. Jump into the cockpit, unleash the full power of your machine, and dominate the galaxy! Also available in VR.",
 "2419240":"一段互动式动画剧情！从奸商手里守护备受喜爱的小镇寿司店，在无数小游戏中流连忘返，并在这场“超大号”的叙事冒险里结识一生难忘的朋友。由 Moa（Hatoful Boyfriend）执笔，全程配音！\r\n",
 "2441700":"地下机甲格斗，开战！ \r\n驾驶五吨重的机甲，在暗黑世界重拳出击，感受金属对金属的激烈碰撞，横扫全场！",
@@ -374,6 +377,7 @@
 "2876030":"Archery Pro brings life-like, competitive archery straight to your living room through VR!\r\n\r\nThere’s no need for archery equipment to experience the fun of Olympics style Archery with Archery Pro. Simply pop on your headset and experience all the thrills of real-life archery.",
 "2897700":"丧尸末日刚刚迎来了一波新气象：《Arizona Sunshine®重制版》在原有的获奖作品基础上进行了提升，并用血浆飙射的VR画面与次世代的VR战斗和武器对游戏进行了重制。现在你不但可以孤身奋战，还可以和至多三名幸存者同伴一起在后末日时代的美国西南部面对满坑满谷的丧尸。",
 "2909910":"Build your dungeon, command demons, set traps, and slay invading adventurers with powerful spells.",
+"2954410":"Shred your guitar or smash your drum set like a rockstar! Play the original soundtrack in dynamic stages, progress through the campaign to get new skins, or customize your experience with custom songs, gameplay modifiers, and multiple control schemas!",
 "2964550":"带上你自己的虚拟形象文件，几分钟就能换上，无需 Unity。这是一款免费社交游戏：VR 和桌面玩家在这里一起闲逛、对战机器人、完成每日挑战，并探索在 Steam 创意工坊上打造的世界。每周六太平洋时间下午3点，来和大家见面吧。",
 "2981220":"《Forefront》是一款紧张刺激的VR射击游戏，支持32人的大规模战斗，操控陆、海、空多种载具，体验沉浸式的战术对抗。作为玩家，你将化身全球能源巨头与抵抗军中的尖端战力。你会站在哪一边呢？",
 "2998660":"迷宫由你建造、弹药由你制造的塔防游戏。16 种塔，一座由敌人残骸驱动的传送带与组装机工厂，以及每波一张卡牌。到达第 50 波，然后你会发现困难才是简单的那个。",
@@ -554,5 +558,6 @@
 "5444630":"This is a story about fulfilling a promise made before birth.\r\nA guidepost for the journey home—reclaiming the time lost by fulfilling the promise the two made in the past.\r\nAt the end of a journey spanning countless years, with an eternal promise in their hearts.",
 "5470960":"六十天，三个女人，没有任何一种离开方式能不打碎他以为自己早已不再渴望的东西。卡比尔失业后被迫面对身份期限，也重新面对爱情、责任与过去。选择契约婚姻、敌意重逢或再续前缘三条恋爱路线；每段关系都有独立冲突、亲密时刻与结局，并以截然不同的方式决定谁会留下、谁将离开，以及谁必须承担选择的代价。在现实压力与不确定规则之下，他必须直面曾经逃避的承诺、伤害和欲望。没有简单的反派，也没有完美答案；只有时机、自尊、恐惧与生存需求交织出的后果。以第一人称体验这段当代成人恋爱故事，认识谢尔比、哈莉娜与伊莎妮，并决定卡比尔愿意为怎样的未来负责。",
 "5485740":"距离巴西总统第二轮选举只剩三周。芬利一次坦率的回答被剪成意外爆红的网络迷因，他的脸印上八百件T恤，也把他推到舆论中心。三位性格迥异的女性走进他的任务与生活，迫使他决定自己真正为何而来，又愿意为谁留下。选择并专注于唯一一条恋爱路线，不需要刷属性，没有后宫式摇摆；通过充满政治压力、媒体追问、幽默冲突与亲密时刻的对话和选择，深入了解每位女主角的立场、伤痕与愿望，承担信任与公开表态带来的代价，最终走向属于这段关系的独特而有意义的结局。",
-"5505580":"在一周内维持这家木柴浴场的运转，并选择将改写你余生的女人。上楼陪伴刚刚回乡、外强中干的环奈；收下怀抱开店梦想、已经走访611家浴场的澪作为学徒；或留在同一地块的自助洗衣店，与因债务和共同产权而无法真正分开的前妻冴面对过去。一次关键决定将故事分成三条完整而截然不同的恋爱路线，改变修平想守护的人、他承担责任的方式，以及他是否能够在浴场可能被出售、街区不断变化的现实中重新理解忠诚、亲密和继续前行的意义。"
+"5505580":"在一周内维持这家木柴浴场的运转，并选择将改写你余生的女人。上楼陪伴刚刚回乡、外强中干的环奈；收下怀抱开店梦想、已经走访611家浴场的澪作为学徒；或留在同一地块的自助洗衣店，与因债务和共同产权而无法真正分开的前妻冴面对过去。一次关键决定将故事分成三条完整而截然不同的恋爱路线，改变修平想守护的人、他承担责任的方式，以及他是否能够在浴场可能被出售、街区不断变化的现实中重新理解忠诚、亲密和继续前行的意义。",
+"5538710":"在仍从飓风灾难中缓慢重建的加勒比小共和国圣阿莫里，德尔罗伊原本谨慎维持的生活因为一段突然爆红的晚餐视频、一位奉命削减成本的新经理，以及拘留中心里不断加剧的压力而彻底裂开。请在维卡、戈尔迪或乔迪之间选择一条完整的恋爱路线，处理政策、金钱、名誉、责任与信任带来的艰难抉择，在厨房、港口、海上与中心围栏之间寻找自己的立场，并亲自发现：当每个人都坚持自己“只是在工作”、当制度和感情彼此冲突、当一次决定可能改变许多人的未来时，爱情究竟会呈现出怎样真实而复杂的模样。"
 }}

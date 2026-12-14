@@ -135,6 +135,7 @@
 "4608":"Spade",
 "4637":"Sparatutto dall'alto",
 "4667":"Violenza",
+"4684":"Giochi di guerra",
 "4695":"Economia",
 "4711":"Alta rigiocabilità",
 "4726":"Carini",
@@ -309,6 +310,7 @@
 "1192900":"Climb into the cockpit of a 40-ton war machine. Built for VR, this mech simulator puts every switch, weapon, and system in your hands. Customize your mech, fight solo against bots, play offline, or face rival pilots in tactical 8v8 cross-platform combat.",
 "1213710":"Grab an instrument and get ready to jam in Virtuoso, your own virtual music stage! This VR musical sandbox lets anyone play and perform music in new, immersive ways. Explore a range of unique instruments made for VR and share your tracks with the world!",
 "1215950":"Survive the fast, chaotic roads with your friends! Or experience your favorite music in the Audio Drive mode. The audio affects the environment and speed.",
+"1260800":"Shred your guitar or smash your drum set like a rockstar! Play the original soundtrack in dynamic stages, progress through the campaign to get new skins, or customize your experience with custom songs, gameplay modifiers, and multiple control schemas!",
 "1266470":"Real VR Fishing recreates real-world locations. Start across 40 maps, then expand to 95 fishing spots and 300+ species through DLC. Cast, feel every bite, and build your own aquarium — solo or with up to 3 friends. Pure, relaxing catch-and-release, in VR.",
 "1294760":"HARD BULLET è un gioco d'azione basato sulla fisica, dove i nemici inondano la città illuminata al neon portando distruzione nelle sue strade. Usa il rallentatore, un vasto arsenale e un combattimento brutale per sopravvivere e sbloccare nuove armi. Preparati per la prossima RIDE padroneggiando le tue abilità nelle modalità Sandbox e Arena.",
 "1340300":"Preparati a iniziare il tuo viaggio nel FITNESS A TEMA KUNG FU!\r\n\r\nEntra in Crazy Kung Fu per dare inizio al tuo addestramento, migliorare i tuoi riflessi, metterti in forma e diventare la forza suprema del Kung Fu!",
@@ -352,6 +354,7 @@
 "2235310":"Scatena la tua immaginazione in PatchWorld, dove musica, arte e creatività prendono vita. Attraverso la logica, la fisica e elementi costruttivi intuitivi, crea, condividi e scopri mondi su mondi. Dai vita alle tue idee o remixa quelle della community, da solo o con gli amici.",
 "2274200":"Arken Age è un gioco action-adventure VR ambientato nel Bio-Chasm, un mondo fantasy terraformato creato dal Grand Arborist. Affronta combattimenti interamente basati sulla fisica ed esplora in tutta libertà gli ambienti densamente popolati e assediati dalla corruzione neurale di Hyperion.",
 "2313240":"Trova 100 gatti nascosti in Italia in questo simpatico gioco a oggetti nascosti disegnato a mano, creato da Travellin Cats – l’ideatore originale del gioco virale con gatti nascosti!\r\nRiuscirai a trovarli tutti?",
+"2314160":"Tactical Assault VR is an intense tactical shooter where you use real-world CQB (Close Quarters Battles) tactics to stack up, breach doors and eliminate threats. Play solo or join an online co-op special forces unit in missions around the world.",
 "2401910":"Dart Racer è un gioco di corse spaziali arcade in stile N64, dove le piste sono estreme e la gravità è uno scherzo. Padroneggia circuiti impegnativi, potenzia il tuo mezzo e sconfiggi i rivali. Salta nel cockpit, scatena tutta la potenza del tuo bolide e domina la galassia! Disponibile anche in VR.",
 "2419240":"Una storia anime interattiva! Salva un amato sushi bar locale da perfidi \"landshark\", perditi in innumerevoli minigiochi e stringi amicizie indimenticabili in questa avventura narrativa fuori scala. Scritto da Moa (Hatoful Boyfriend) e con doppiaggio completo!\r\n",
 "2441700":"SCONTRI MECH SOTTOTERRA! \r\nAvvolgiti con 5 tonnellate di metallo e vai a spaccare in uno scenario avvolto nell’oscurità fatto di violenza allo stato puro metallo contro metallo!",
@@ -374,6 +377,7 @@
 "2876030":"Archery Pro brings life-like, competitive archery straight to your living room through VR!\r\n\r\nThere’s no need for archery equipment to experience the fun of Olympics style Archery with Archery Pro. Simply pop on your headset and experience all the thrills of real-life archery.",
 "2897700":"L'apocalisse zombie in una nuova veste: Arizona Sunshine® Remake esalta l'originale, pluripremiato gioco, con cruente grafiche VR rinnovate e con combattimenti e armamenti avanzati. Affronta i non morti in solitaria o con altri 3 sopravvissuti nelle lande post apocalittiche del sud-ovest americano.",
 "2909910":"Build your dungeon, command demons, set traps, and slay invading adventurers with powerful spells.",
+"2954410":"Shred your guitar or smash your drum set like a rockstar! Play the original soundtrack in dynamic stages, progress through the campaign to get new skins, or customize your experience with custom songs, gameplay modifiers, and multiple control schemas!",
 "2964550":"Porta il tuo file avatar e indossalo in pochi minuti, senza Unity. Un gioco social gratuito dove giocatori in VR e su desktop si ritrovano, combattono contro i bot, affrontano sfide quotidiane ed esplorano mondi del Workshop di Steam. Incontra tutti il sabato alle 15:00 (ora del Pacifico).",
 "2981220":"Forefront è uno sparatutto VR mozzafiato che offre scontri su vasta scala per 32 giocatori, veicoli di terra, mare e aria, e risorse tattiche in grado di proiettarti nel cuore della battaglia. Sei in prima linea nella guerra tra un colosso dell'energia globale e le forze ribelli.",
 "2998660":"Un tower defense in cui il labirinto lo costruisci tu e le munizioni le produci tu. 16 torri, una fabbrica di nastri e assemblatori alimentata dai detriti nemici e una carta a ogni ondata. Raggiungi l'ondata 50 e scopri che Difficile era quella facile.",
@@ -554,5 +558,6 @@
 "5444630":"This is a story about fulfilling a promise made before birth.\r\nA guidepost for the journey home—reclaiming the time lost by fulfilling the promise the two made in the past.\r\nAt the end of a journey spanning countless years, with an eternal promise in their hearts.",
 "5470960":"Sixty days, three women, and no clean way to leave without breaking something you didn’t know you still wanted. Branch into Marriage of Convenience, Hostile Reunion, or Second Chance, each resolving Kabir’s sixty days in a fundamentally different way.",
 "5485740":"Three weeks to a run-off—one honest answer, one accidental meme, and three women who will make Finlay choose what (and who) he’s really here for. Commit to one romance path—no stat-grinding, no harem drift—just a single, meaningful direction with a distinct ending.",
-"5505580":"Keep the bathhouse running for one week—and choose which woman rewrites the rest of your life. Go upstairs with Kanna, take on Mio as an apprentice, or stay at the laundry with Sae—three distinct romance routes from one pivotal choice."
+"5505580":"Keep the bathhouse running for one week—and choose which woman rewrites the rest of your life. Go upstairs with Kanna, take on Mio as an apprentice, or stay at the laundry with Sae—three distinct romance routes from one pivotal choice.",
+"5538710":"On St. Amaury, a small Caribbean republic still rebuilding after a hurricane, Delroy’s carefully balanced life cracks open. Choose a route, navigate the pressure from policy, money, and reputation, and discover what love looks like when everyone is “just doing their job.”"
 }}
