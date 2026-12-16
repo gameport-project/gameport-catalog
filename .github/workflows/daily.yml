@@ -1,10 +1,10 @@
 name: Daily catalog
 
-# Once a day, reads the Steam apps that have an Android build and commits v1/catalog.json and v1/text when they changed. The prices have their own, more frequent workflow.
+# Three times a day, so that a run that fails does not cost a day without the new games, reads the Steam apps that have an Android build and commits v1/catalog.json and v1/text when they changed. The prices have their own, more frequent workflow.
 # Needs the secret STEAM_API_KEY (a Steam Web API key: https://steamcommunity.com/dev/apikey).
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 4,12,20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # The time limit that matters is the one of the reading step: a job over its own limit is "cancelled", which GitHub tells nobody about, a step over its limit is a failure, which it mails.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,6 +34,7 @@ jobs:
       - name: Keep the catalog as it was
         run: cp v1/catalog.json "$RUNNER_TEMP/previous-catalog.json"
       - name: Read Steam and write the catalog
+        timeout-minutes: 90
         env:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
         run: python3 refresh.py

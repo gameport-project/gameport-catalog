@@ -36,6 +36,7 @@ import urllib.parse
 import urllib.request
 
 from gevent import Timeout
+from gevent.lock import Semaphore
 from gevent.pool import Pool
 from steam.client import SteamClient
 
@@ -45,6 +46,12 @@ LISTED = {"game", "demo", "beta", "application"}
 CHUNK = 200
 PARALLEL = 4
 READ_TIMEOUT = 90         # seconds to wait for one chunk of ids
+# Some of Steam's servers accept the anonymous logon and then answer nothing: every read waits for its whole timeout, and a run on such a server lasted until it was cancelled. So a
+# server is asked for the apps the catalog holds before anything is read, and one that stops answering during the run is left for another.
+CANARY_TIMEOUT = 30       # seconds to wait for that first answer
+SERVER_TRIES = 6          # servers tried before the run is given up
+SILENT_READS = 4          # reads in a row with no answer, before the server is left
+MAX_SILENT_SERVERS = 8    # servers left during one run before it is given up
 # Steam stops giving the data of the apps to an anonymous session once it has read a great many of them (about 40 000): its answers keep one entry for each id, with nothing in it, and
 # so did the runs that found 36 apps against 252. A new anonymous session has the data again. So the chunks are read in batches, with a new session between two batches, and a batch
 # that comes back almost empty is read again with a new session.
@@ -545,23 +552,43 @@ def read_with_tokens(client, apps):
     return (answer.get("apps") or {}), sum(1 for token in tokens.values() if token)
 
 
-def scan(ids, lost_ids=None, canary=()):
-    """The entries of the apps with an Android build among `ids`, the number of ids that could not be read, and the count of each app type seen. The ids that could not be read
-    are added to `lost_ids` when a set is given: an app among them is not gone, it was not read. `canary` is the apps the catalog already holds: how many of them Steam answers
-    for with their data is written first, to tell a session that sees nothing from a catalog that really lost its apps."""
-    client = SteamClient()
-    result = client.anonymous_login()
-    print(f"anonymous logon: {result}, server {getattr(client, 'current_server_addr', '?')}", flush=True)
-    if canary:
+class SteamUnavailable(RuntimeError):
+    """No server of Steam answered: nothing is written, and the run fails, so that somebody is told."""
+
+
+def answering_client(canary):
+    """An anonymous session on a server that gives the data of the apps the catalog already holds (`canary`). A server that gives none is left for another, a few times."""
+    for attempt in range(1, SERVER_TRIES + 1):
+        client = SteamClient()
+        result = client.anonymous_login()
+        print(f"anonymous logon: {result}, server {getattr(client, 'current_server_addr', '?')}", flush=True)
+        if not canary:
+            return client
         named = 0
         for start in range(0, len(canary), CHUNK):
             try:
-                answer = client.get_product_info(apps=list(canary[start:start + CHUNK]), timeout=READ_TIMEOUT)
+                answer = client.get_product_info(apps=list(canary[start:start + CHUNK]), timeout=CANARY_TIMEOUT)
             except (Exception, Timeout) as error:
                 print(f"canary read failed: {type(error).__name__}", flush=True)
                 continue
             named += sum(1 for data in (answer.get("apps") or {}).values() if (data.get("common") or {}).get("name"))
         print(f"canary: {named} of the {len(canary)} apps the catalog holds are answered with their data", flush=True)
+        if named:
+            return client
+        print(f"this server answers nothing (try {attempt} of {SERVER_TRIES})", flush=True)
+        try:
+            client.logout()
+        except (Exception, Timeout):
+            pass
+        time.sleep(PAUSE)
+    raise SteamUnavailable(f"none of the {SERVER_TRIES} Steam servers tried answered")
+
+
+def scan(ids, lost_ids=None, canary=()):
+    """The entries of the apps with an Android build among `ids`, the number of ids that could not be read, and the count of each app type seen. The ids that could not be read
+    are added to `lost_ids` when a set is given: an app among them is not gone, it was not read. `canary` is the apps the catalog already holds: how many of them Steam answers
+    for with their data is written first, to tell a session that sees nothing from a catalog that really lost its apps."""
+    client = answering_client(canary)
     found, lost, types, done = [], [0], {}, [0]
     # What Steam answered since the last line: the entries, those with a name, the stubs (no permission), the ids it does not know, and what a read with a token gave back.
     window = {"entries": 0, "named": 0, "stubs": 0, "unknown": 0, "tokens_given": 0, "recovered": 0}
@@ -587,11 +614,29 @@ def scan(ids, lost_ids=None, canary=()):
         current["client"] = SteamClient()
         print(f"anonymous logon ({why}): {current['client'].anonymous_login()}, server {getattr(current['client'], 'current_server_addr', '?')}", flush=True)
 
+    silence = {"reads": 0, "servers": 0}
+    changing = Semaphore()
+
+    def unanswered(client):
+        """One more read that got no answer. Enough of them in a row and the server is left, once, whichever of the parallel reads notices."""
+        with changing:
+            if current["client"] is not client:
+                return
+            silence["reads"] += 1
+            if silence["reads"] < SILENT_READS:
+                return
+            silence["reads"] = 0
+            silence["servers"] += 1
+            if silence["servers"] > MAX_SILENT_SERVERS:
+                raise SteamUnavailable(f"{MAX_SILENT_SERVERS} Steam servers in a row stopped answering")
+            new_session("the server stopped answering")
+
     def read(chunk):
         for attempt in range(3):
             client = current["client"]
             try:
                 answer = client.get_product_info(apps=chunk, timeout=READ_TIMEOUT)
+                silence["reads"] = 0
                 apps = answer.get("apps") or {}
                 stubs = [appid for appid, data in apps.items() if data.get("_missing_token")]
                 named = sum(1 for data in apps.values() if (data.get("common") or {}).get("name"))
@@ -610,6 +655,8 @@ def scan(ids, lost_ids=None, canary=()):
                 break
             # gevent's Timeout is not an Exception: without naming it here a read that took too long stopped the whole run, after more than twenty minutes of work.
             except (Exception, Timeout) as error:
+                if isinstance(error, Timeout):
+                    unanswered(client)
                 if attempt == 2:
                     lost[0] += len(chunk)
                     if lost_ids is not None:

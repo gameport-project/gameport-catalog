@@ -581,6 +581,60 @@ class ScanTimeoutTest(unittest.TestCase):
         self.assertEqual(lost, len(lost_ids))
 
 
+class SilentServerTest(unittest.TestCase):
+    """A server of Steam that logs in and then answers nothing is left for another one."""
+
+    def _scan(self, silent, ids, canary=(), after=0):
+        from gevent import Timeout
+
+        class Fake:
+            created = 0
+            connected = True
+
+            def __init__(self):
+                self.index = Fake.created
+                self.calls = 0
+                Fake.created += 1
+
+            def anonymous_login(self):
+                return 1
+
+            def logout(self):
+                pass
+
+            def get_product_info(self, apps, timeout):
+                self.calls += 1
+                if silent(self.index) and self.calls > after:
+                    raise Timeout(timeout)
+                return {"apps": {appid: {"common": {"name": str(appid), "type": "game"}} for appid in apps}}
+
+        saved = (refresh.SteamClient, refresh.CHUNK, refresh.PAUSE, refresh.PARALLEL)
+        refresh.SteamClient, refresh.CHUNK, refresh.PAUSE, refresh.PARALLEL = Fake, 10, 0, 1
+        try:
+            return refresh.scan(ids, canary=canary), Fake.created
+        finally:
+            refresh.SteamClient, refresh.CHUNK, refresh.PAUSE, refresh.PARALLEL = saved
+
+    def test_a_server_silent_from_the_start_is_left_before_anything_is_read(self):
+        (_, lost, _), servers = self._scan(lambda index: index < 2, list(range(1, 41)), canary=[1, 2, 3])
+        self.assertEqual(3, servers)
+        self.assertEqual(0, lost)
+
+    def test_when_no_server_answers_the_run_is_given_up(self):
+        with self.assertRaises(refresh.SteamUnavailable):
+            self._scan(lambda index: True, list(range(1, 41)), canary=[1, 2, 3])
+
+    def test_a_server_that_goes_silent_during_the_run_is_left(self):
+        (_, lost, types), servers = self._scan(lambda index: index == 0, list(range(1, 121)), after=1)
+        self.assertGreaterEqual(servers, 2)
+        self.assertLessEqual(lost, 20)
+        self.assertGreaterEqual(types.get("game", 0), 100)
+
+    def test_servers_that_keep_going_silent_end_the_run(self):
+        with self.assertRaises(refresh.SteamUnavailable):
+            self._scan(lambda index: True, list(range(1, 1201)))
+
+
 class SessionTest(unittest.TestCase):
     """Steam stops giving the data of the apps to an anonymous session that has read a great many: the batches are read with new sessions, and an empty batch is read again."""
 
