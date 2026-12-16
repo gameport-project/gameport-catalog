@@ -38,7 +38,7 @@ import urllib.request
 from gevent import Timeout
 from gevent.lock import Semaphore
 from gevent.pool import Pool
-from steam.client import SteamClient
+from steam_ws import SteamClient
 
 IMAGES = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps"
 STORE = "https://store.steampowered.com/app"
