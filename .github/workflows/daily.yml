@@ -69,6 +69,7 @@ jobs:
         env:
           DISCORD_NEW_GAMES_WEBHOOK: ${{ secrets.DISCORD_NEW_GAMES_WEBHOOK }}
           DISCORD_NEW_GAMES_ROLE_ID: ${{ vars.DISCORD_NEW_GAMES_ROLE_ID }}
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
         run: |
           if [ -z "$DISCORD_NEW_GAMES_WEBHOOK" ]; then echo "DISCORD_NEW_GAMES_WEBHOOK is not set: nothing announced"; exit 0; fi
           python3 announce_new.py "$RUNNER_TEMP/previous-catalog.json"

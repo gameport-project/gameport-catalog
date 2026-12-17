@@ -9,7 +9,8 @@ so a long list is still one notification.
 
 PREVIOUS.json is the catalog as it was before the run (the daily workflow keeps a copy of it). CURRENT.json (an argument after it) is v1/catalog.json by default.
 DISCORD_NEW_GAMES_ROLE_ID, when set, is the role the first message mentions: its members are notified, the others see the channel as usual.
-DISCORD_PRICE_COUNTRY is the country whose prices are shown (fr, in euros, by default); an app with no price there shows none.
+DISCORD_PRICE_COUNTRY is the country whose prices are shown (fr, in euros, by default); an app with no price there shows none. With STEAM_API_KEY set, the prices are
+asked to Steam at the time of the announcement; without it, or when Steam does not answer, they are those of v1/prices, read by another workflow that runs later.
 The webhook is a secret of the repository, never written in a file. Without a previous catalog nothing is announced: a first run would announce everything.
 """
 import io
@@ -21,6 +22,8 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+
+import prices as steam_prices
 
 SITE = "https://gameport-project.github.io"
 STEAM = "https://store.steampowered.com/app"
@@ -59,6 +62,28 @@ def read_prices(country, folder="v1/prices/now"):
     currency = data.get("currency", "")
     prices = {int(appid): (line[0], line[1]) for appid, line in (data.get("prices") or {}).items() if isinstance(line, list) and len(line) >= 2}
     return SYMBOLS.get(currency, f"{currency} "), prices
+
+
+def live_prices(apps, country, kept, key, get=steam_prices.price_items):
+    """The prices of the announced apps as Steam gives them now, over those of [kept]: a new app has no price in the files yet, and a known one may have just gone on sale.
+    An app Steam says nothing of keeps the price of the files, one it does not sell in the country has none, and so does everything when Steam cannot be asked."""
+    prices = dict(kept)
+    if not key:
+        return prices
+    ids = [app["appid"] for app in apps[:MAX_ANNOUNCED]]
+    try:
+        items = get(key, ids, country)
+    except Exception as error:
+        # Only the kind of error: the address asked holds the key.
+        print(f"prices not read from Steam ({type(error).__name__}): those of the files are shown")
+        return prices
+    for appid in ids:
+        reading = steam_prices.reading_of(items.get(appid))
+        if reading == steam_prices.UNAVAILABLE:
+            prices.pop(appid, None)
+        elif reading is not None:
+            prices[appid] = reading[:2]
+    return prices
 
 
 def money(cents, symbol):
@@ -256,7 +281,9 @@ def main():
     if not apps:
         print("no new Android version to announce")
         return
-    symbol, prices = read_prices(os.environ.get("DISCORD_PRICE_COUNTRY") or "fr")
+    country = os.environ.get("DISCORD_PRICE_COUNTRY") or "fr"
+    symbol, kept = read_prices(country)
+    prices = live_prices(apps, country, kept, os.environ.get("STEAM_API_KEY"))
     thumbs = thumbnails(apps)
     lead_body = lead(apps, role, test=test)
     bodies = messages(apps, test=test, prices=prices, symbol=symbol, thumbs=thumbs)

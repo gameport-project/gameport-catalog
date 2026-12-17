@@ -25,6 +25,7 @@ jobs:
         env:
           DISCORD_NEW_GAMES_WEBHOOK: ${{ secrets.DISCORD_NEW_GAMES_WEBHOOK }}
           COUNT: ${{ github.event.inputs.count }}
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
         run: |
           if [ -z "$DISCORD_NEW_GAMES_WEBHOOK" ]; then echo "DISCORD_NEW_GAMES_WEBHOOK is not set: add it in the repository secrets"; exit 1; fi
           python3 announce_new.py --test "${COUNT:-3}"

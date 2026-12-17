@@ -68,6 +68,32 @@ class PriceTest(unittest.TestCase):
             self.assertEqual(("", {}), a.read_prices("zz", folder))
 
 
+class LivePriceTest(unittest.TestCase):
+    def ask(self, items, kept):
+        return a.live_prices([app(1)], "fr", kept, "key", get=lambda key, ids, country: items)
+
+    def test_a_new_app_gets_its_price_from_steam(self):
+        self.assertEqual({1: (391, 489)}, self.ask({1: {"best_purchase_option": {"final_price_in_cents": "391", "original_price_in_cents": "489"}}}, {}))
+
+    def test_a_sale_that_just_started_replaces_the_price_of_the_files(self):
+        self.assertEqual({1: (124, 1249)}, self.ask({1: {"best_purchase_option": {"final_price_in_cents": "124", "original_price_in_cents": "1249"}}}, {1: (1249, 1249)}))
+
+    def test_a_free_app_is_free(self):
+        self.assertEqual({1: (0, 0)}, self.ask({1: {"is_free": True}}, {}))
+
+    def test_an_app_not_sold_in_the_country_has_no_price(self):
+        self.assertEqual({}, self.ask({1: {"appid": 1}}, {1: (999, 999)}))
+
+    def test_an_app_steam_says_nothing_of_keeps_the_price_of_the_files(self):
+        self.assertEqual({1: (999, 999)}, self.ask({}, {1: (999, 999)}))
+
+    def test_without_a_key_or_an_answer_the_prices_of_the_files_are_kept(self):
+        def down(key, ids, country):
+            raise OSError("down")
+        self.assertEqual({1: (999, 999)}, a.live_prices([app(1)], "fr", {1: (999, 999)}, None, get=down))
+        self.assertEqual({1: (999, 999)}, a.live_prices([app(1)], "fr", {1: (999, 999)}, "key", get=down))
+
+
 class LineTest(unittest.TestCase):
     def test_a_line_has_the_name_as_a_link_the_kind_where_it_is_played_and_the_price(self):
         self.assertEqual("**[App 5](https://store.steampowered.com/app/5)**\n**Flat** · Demo · [GamePort](https://gameport-project.github.io/#/g/5)\n\nFree", a.line(app(5, type="demo", vr=False), (0, 0), "€"))
