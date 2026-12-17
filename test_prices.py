@@ -128,6 +128,17 @@ class StoreTest(unittest.TestCase):
         self.assertEqual({"20": [450, 600, 1792688400]}, now["prices"])
         self.assertEqual("EUR", now["currency"])
 
+    def test_the_lowest_file_names_the_apps_on_sale_at_a_price_no_earlier_line_beats(self):
+        history = {
+            "1": {"fr": [["2026-09-14", 799, 999], ["2026-11-02", 749, 999], ["2026-12-17", 499, 999]]},  # on sale, under every earlier price
+            "2": {"fr": [["2026-09-14", 500, 999], ["2026-12-17", 700, 999]]},  # on sale, but it has been cheaper
+            "3": {"fr": [["2026-12-17", 400, 999]]},  # nothing to compare with
+            "4": {"fr": [["2026-09-14", 900, 900], ["2026-12-17", 900, 900]]},  # not on sale
+            "5": {"fr": [["2026-09-14", 500, 999], ["2026-12-17", 500, 999]]},  # on sale at the lowest price it has had: it ties the best
+            "6": {"fr": [["2026-09-14", 500, 999], ["2026-12-17", None, None]]},  # no longer sold
+        }
+        self.assertEqual({"v": 1, "country": "fr", "apps": [1, 5]}, json.loads(prices.render_lowest("fr", history)))
+
     def test_the_index_names_the_countries_and_the_day_of_the_last_change(self):
         index = json.loads(prices.render_index("2026-10-11"))
         self.assertEqual("2026-10-11", index["updated"])

@@ -91,6 +91,7 @@ The prices, cut in files so an app downloads only what it shows. The folder name
 |---|---|---|
 | `v1/prices/index.json` | The version, the countries with their currency, and the day of the last change. Read first. | under 1 KB |
 | `v1/prices/now/<country>.json` | What each app costs now in one country, for the lists. | 5 to 8 KB |
+| `v1/prices/lowest/<country>.json` | The apps on sale now at the lowest price of their history in one country (`{"v":1,"country":"fr","apps":[418650]}`), for a mark in the lists. | under 1 KB |
 | `v1/prices/history/<app id>.json` | The history of one app in every country, for its page. | 1.5 to 5 KB |
 
 ```

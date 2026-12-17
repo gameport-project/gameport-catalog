@@ -154,6 +154,20 @@ def render_now(country, history):
     return json.dumps({"v": 1, "country": country, "currency": COUNTRIES[country], "prices": prices}, separators=(",", ":")) + "\n"
 
 
+def render_lowest(country, history):
+    """The file of one country's best prices: the apps on sale now at a price that no earlier line of their history beats (it ties or goes under the lowest one), by app id. An app with no
+    earlier line, or not on sale, is left out: a price cannot be the lowest when there is nothing to compare it with."""
+    apps = []
+    for appid in sorted(history, key=int):
+        lines = history[appid].get(country) or []
+        if len(lines) < 2 or lines[-1][1] is None or lines[-1][2] is None or lines[-1][1] >= lines[-1][2]:
+            continue
+        earlier = [line[1] for line in lines[:-1] if line[1] is not None]
+        if earlier and lines[-1][1] <= min(earlier):
+            apps.append(int(appid))
+    return json.dumps({"v": 1, "country": country, "apps": apps}, separators=(",", ":")) + "\n"
+
+
 def render_index(updated):
     """What an app reads first: the version of the format, the countries with their currency, and the day of the last change."""
     return json.dumps({"v": 1, "updated": updated, "currencies": COUNTRIES}, separators=(",", ":")) + "\n"
@@ -201,6 +215,10 @@ def write_store(history, today, root=ROOT):
     for country in COUNTRIES:
         path = os.path.join(root, "now", f"{country}.json")
         if write_if_changed(path, render_now(country, history)):
+            changed.append(path)
+    for country in COUNTRIES:
+        path = os.path.join(root, "lowest", f"{country}.json")
+        if write_if_changed(path, render_lowest(country, history)):
             changed.append(path)
     index = os.path.join(root, "index.json")
     previous = None
