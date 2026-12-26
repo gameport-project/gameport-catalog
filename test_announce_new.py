@@ -25,6 +25,16 @@ class NewAppsTest(unittest.TestCase):
     def test_an_announced_app_whose_build_is_published_is_new(self):
         self.assertEqual([1], [x["appid"] for x in a.new_apps([app(1, installable=False)], [app(1)])])
 
+    def test_a_game_that_was_marked_as_gone_and_returns_is_not_new(self):
+        gone = {"appid": 5, "name": "Five", "android": "ready", "installable": False, "delisted": "2026-10-20", "delistedReason": "store"}
+        back = {"appid": 5, "name": "Five", "android": "ready", "installable": True}
+        self.assertEqual([], a.new_apps([gone], [back]))
+        self.assertEqual([], a.new_apps([gone], [dict(gone, delistedReason="both")]))
+
+    def test_a_marked_app_that_never_had_an_android_version_is_new_when_it_gets_one(self):
+        gone = {"appid": 5, "name": "Five", "android": "unreleased", "installable": False, "delisted": "2026-10-20"}
+        self.assertEqual([5], [x["appid"] for x in a.new_apps([gone], [{"appid": 5, "name": "Five", "android": "ready", "installable": True}])])
+
     def test_an_app_already_installable_or_only_announced_is_not_new(self):
         self.assertEqual([], a.new_apps([app(1), app(2, installable=False)], [app(1), app(2, installable=False), app(3, installable=False)]))
 

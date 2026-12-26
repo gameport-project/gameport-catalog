@@ -12,9 +12,10 @@ licence: the product info of public apps is public) and kept when it declares an
 
 The file is left alone when the read looks wrong (too many apps lost, or far fewer found than before).
 
-Nothing is ever dropped from the catalog. An app that Steam no longer lists with an Android build (a demo taken down, say) stays in the file as it was, with its name, its
-pictures, its text and its media, marked `"delisted": "<the day it was first missing>"` and not installable; an app whose read failed this time (a chunk that timed out) stays
-exactly as it was, without the mark. One that comes back is read again and loses the mark.
+Nothing is ever dropped from the catalog. An app whose store page or whose Android build is gone stays in the file as it was, with its name, its pictures, its text and its
+media, marked `"delisted": "<the day it was marked>"` and not installable, with the reason beside it: `"delistedReason"` is `store` (only the store page is gone), `android` (the page is there, the build is gone) or `both`. Every app of the catalog is read at each run, the marked ones too, whether or not Steam's lists still
+hold it. An app that could not be read this time stays exactly as it was. A change of state (marked, another reason, or back) is only written when two runs in a row see the same
+thing: what one run saw waits in removed-pending.json. One whose page and build are both there again loses the mark.
 
 Then, for these apps only, Steam's store API gives the texts: a short description in every language Steam has, and the names of the tags (Action,
 Adventure, Puzzle...). They go to v1/text/<language>.json, one file for each language, so the front reads only its own. A language that cannot be read
@@ -60,6 +61,8 @@ DRY_SHARE = 0.2           # a batch where fewer of the entries than this have a 
 DRY_MIN_ENTRIES = 2000    # and it must have given at least this many entries to say so
 MAX_LOST_SHARE = 0.005   # a read that loses more of the ids is not written
 MIN_KEPT_SHARE = 0.5     # nor one that finds less than this share of what the file held
+HEALTHY_SHARE = 0.95     # a chunk where at least this share of the ids asked came back with a name: only then does an id missing from it say that Steam no longer has the app
+MAX_NEWLY_MARKED = 10    # apps one run may mark delisted (nine were in the first two months); more at once is taken for a read that went wrong
 VR_TAG = 21978           # store tag "VR"; category_53 / category_54 are Valve's "VR Supported" / "VR Only"
 # Steam's names for its languages, and the codes the front uses. The same codes name the files of v1/text/.
 LANGUAGES = {
@@ -77,6 +80,7 @@ ADULT_DESCRIPTORS = {3, 4}
 TAGS_KEPT = 8            # the heaviest tags of a game, which Steam lists first
 STORE_API = "https://api.steampowered.com"
 BATCH = 100              # apps for each call of the store API
+STORE_OK, STORE_NO_PAGE = 1, 15   # what the store API answers for an app it shows, and for one it does not
 PAUSE = 4                # seconds between two calls: Steam answers 429 to a faster pace
 # The store categories that say how a game is played: single-player, multi-player and co-op (local, online, shared screen).
 MODES = {"single": (2,), "multi": (1,), "coop": (9, 38, 39)}
@@ -131,21 +135,78 @@ def asset_name(common, key):
     return (((common.get("library_assets_full") or {}).get(key) or {}).get("image") or {}).get("english") or None
 
 
-def keep_removed(found, previous, lost_ids, today):
-    """The entries of the last file whose app was not found this time, to be kept in the file. An app that Steam no longer lists with an Android build is kept as it was, not
-    installable and marked `delisted` with the day it was first missing (the day it already had when it was missing before); an app whose read failed (`lost_ids`) is
-    kept exactly as it was, as nothing says it is gone. Nothing leaves the catalog."""
-    here = {entry["appid"] for entry in found}
-    kept = []
+# What a run saw of an app that is not yet what the file says: {appid: state}, kept from one run to the next (see settle).
+REMOVED_PENDING = "removed-pending.json"
+# Why an app is marked. An app marked before the reason was kept has none: UNKNOWN stands for it here, and is never written.
+STORE_GONE, ANDROID_GONE, BOTH_GONE, LISTED_AGAIN, UNKNOWN = "store", "android", "both", "listed", "unknown"
+
+
+def recorded_state(old):
+    """What the file says of an app: LISTED_AGAIN when it is not marked, else the reason of its mark."""
+    return (old.get("delistedReason") or UNKNOWN) if old.get("delisted") else LISTED_AGAIN
+
+
+def observed_state(old, entry, has_android, on_store):
+    """What this run saw of an app the file holds, or None when it did not see enough to say: `has_android` tells whether Steam's data declares an Android depot, `on_store`
+    whether the store has its page, each None when it was not read. `entry` is what classify made of it. An Android depot with nothing published on it announces the
+    Android version of an app that never had one; an app that had one has lost it, whatever the depot."""
+    if has_android is None or on_store is None:
+        return None
+    if has_android and entry and old.get("android") == "ready" and not (entry["installable"] or entry["channelOnly"]):
+        has_android = False
+    if on_store and has_android:
+        # Something with an Android depot that is no longer a game, a demo, a beta or an application: there is no entry to put in the file, so the last one stays.
+        return LISTED_AGAIN if entry else None
+    return STORE_GONE if has_android else ANDROID_GONE if on_store else BOTH_GONE
+
+
+def settle(found, previous, has_android, on_store, pending, today):
+    """Sorts what the run read into the apps to write as they were read and the apps of the last file to keep as they were. Returns (live, kept, what waits for the next run).
+    `has_android` and `on_store` hold what was read, by app id: an app missing from one of them was not read, and stays as it is, with what was waiting for it. A state other
+    than the one of the file is only taken when the last run that read the app saw the same one (`pending`); until then the app keeps its entry, so that one odd answer of Steam
+    changes nothing. A run that would mark more than MAX_NEWLY_MARKED apps marks none of them: they go on waiting, and the log says so."""
+    entries = {entry["appid"]: entry for entry in found}
+    live = [entry for appid, entry in entries.items() if appid not in (previous or {})]
+    kept, waiting = [], {}
+    seen_now = {appid: observed_state(old, entries.get(appid), has_android.get(appid), on_store.get(appid)) for appid, old in (previous or {}).items()}
+    marking = [appid for appid, seen in seen_now.items() if recorded_state(previous[appid]) == LISTED_AGAIN and seen not in (None, LISTED_AGAIN) and pending.get(appid) == seen]
+    held = set(marking) if len(marking) > MAX_NEWLY_MARKED else set()
+    if held:
+        print(f"WARNING: {len(held)} apps would be marked delisted at once, more than {MAX_NEWLY_MARKED}: none is, look at them: {sorted(held)}", flush=True)
     for appid, old in sorted((previous or {}).items()):
-        if appid in here:
+        entry = entries.get(appid)
+        state, seen = recorded_state(old), seen_now[appid]
+        if seen is None:
+            if appid in pending:
+                waiting[appid] = pending[appid]
+        elif seen != state:
+            if pending.get(appid) == seen and appid not in held:
+                state = seen
+            else:
+                waiting[appid] = seen
+        if state == LISTED_AGAIN:
+            # A listed app whose page or build was not seen this time keeps its last entry, with its texts and its pictures.
+            live_now = entry is not None and seen in (LISTED_AGAIN, None) and on_store.get(appid)
+            (live if live_now else kept).append(entry if live_now else dict(old))
             continue
-        entry = dict(old)
-        if appid not in lost_ids:
-            entry["installable"] = False
-            entry["delisted"] = old.get("delisted") or today
-        kept.append(entry)
-    return kept
+        marked = {**old, "installable": False, "delisted": old.get("delisted") or today}
+        if state != UNKNOWN:
+            marked["delistedReason"] = state
+        kept.append(marked)
+    return live, kept, waiting
+
+
+def read_pending(path):
+    """What the last run saw and did not write yet. Nothing when the file is missing or is not what it should be: the next run then only waits once more."""
+    try:
+        data = json.loads(read_text(path))
+        return {int(appid): state for appid, state in data.items() if state in (STORE_GONE, ANDROID_GONE, BOTH_GONE, LISTED_AGAIN)}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def render_pending(pending):
+    return json.dumps({str(appid): pending[appid] for appid in sorted(pending)}, indent=0) + "\n"
 
 
 def test_channels(data, android):
@@ -180,6 +241,12 @@ def inherit_adult(entries):
     return marked
 
 
+def android_depots(data):
+    """The depots of an app that are tagged Android."""
+    depots = [d for k, d in (data.get("depots") or {}).items() if str(k).isdigit() and isinstance(d, dict)]
+    return [d for d in depots if "android" in [s.strip() for s in str((d.get("config") or {}).get("oslist", "")).split(",")]]
+
+
 def classify(appid, data):
     """The catalog entry of an app, or None when it declares no Android depot (or is not a game, a demo, a beta or an application)."""
     common = data.get("common") or {}
@@ -187,8 +254,7 @@ def classify(appid, data):
     name = str(common.get("name", "")).strip()
     if kind not in LISTED or not name:
         return None
-    depots = {k: v for k, v in (data.get("depots") or {}).items() if str(k).isdigit() and isinstance(v, dict)}
-    android = [d for d in depots.values() if "android" in [s.strip() for s in str((d.get("config") or {}).get("oslist", "")).split(",")]]
+    android = android_depots(data)
     if not android:
         return None
     published = [d for d in android if isinstance((d.get("manifests") or {}).get("public"), dict)]
@@ -307,12 +373,12 @@ def summary_of(item):
 
 
 def language_texts(apps, items, names, code, kept=(), old=None):
-    """What the front needs in one language: the name of each tag the catalog uses, and the short description of each app. The apps Steam no longer lists (`kept`) are not
-    asked: their tags still count, and their description is the one the file already had (`old`, its summaries)."""
+    """What the front needs in one language: the name of each tag the catalog uses, and the short description of each app. The tags of the
+    apps kept from the last file (`kept`) still count, and their description is the one the store gives, or else the one the file already had (`old`, its summaries)."""
     used = sorted({t for a in list(apps) + list(kept) for t in a["tags"]})
     summaries = {str(a["appid"]): summary_of(items.get(a["appid"])) for a in apps if summary_of(items.get(a["appid"]))}
     for a in kept:
-        before = (old or {}).get(str(a["appid"]))
+        before = summary_of(items.get(a["appid"])) or (old or {}).get(str(a["appid"]))
         if before:
             summaries[str(a["appid"])] = before
     return {
@@ -429,9 +495,10 @@ def add_store_facts(apps, english):
 
 
 def write_texts(key, apps, folder, english, kept=()):
-    """The text files of every language. A language that cannot be read keeps the file it had. The apps Steam no longer lists (`kept`) are not asked: they keep their texts."""
-    ids = sorted(a["appid"] for a in apps)
-    written, kept = 0, []
+    """The text files of every language. A language that cannot be read keeps the file it had. The apps kept from the last file (`kept`) are asked too, since some still have
+    their store page; one the store says nothing of keeps the text the file has."""
+    ids = sorted(a["appid"] for a in list(apps) + list(kept))
+    written, unread = 0, []
     for steam_name, code in LANGUAGES.items():
         try:
             items = english if steam_name == "english" else store_items(key, ids, steam_name)
@@ -439,9 +506,9 @@ def write_texts(key, apps, folder, english, kept=()):
             texts = language_texts(apps, items, tag_names(key, steam_name), code, kept, read_old(path, "summaries"))
             written += write_if_changed(path, render_texts(texts))
         except Exception as error:
-            kept.append(code)
+            unread.append(code)
             print(f"v1/text/{code}.json kept as it was: {type(error).__name__} {error}", flush=True)
-    print(f"texts: {len(LANGUAGES) - len(kept)} languages read, {written} files changed" + (f", kept: {', '.join(kept)}" if kept else ""))
+    print(f"texts: {len(LANGUAGES) - len(unread)} languages read, {written} files changed" + (f", kept: {', '.join(unread)}" if unread else ""))
 
 
 def app_list(key):
@@ -479,6 +546,27 @@ def demo_ids():
             return sorted(set(ids))
         start += len(batch)
         time.sleep(PAUSE)
+
+
+def store_pages(ids):
+    """Whether the store has a page for each of the apps, by app id: asked of the apps that neither of Steam's lists holds, since a list can miss one. The store answers without a key.
+    It refuses an app without a page as it refuses one that is not sold in the country asked for, but says so of the second (`unvailable_for_country_restriction`, spelled its way):
+    that one has a page. An app it says nothing clear of, and every app of a call that fails, is left out: not read, which is not gone."""
+    pages = {}
+    for i in range(0, len(ids), BATCH):
+        request = {"ids": [{"appid": a} for a in ids[i:i + BATCH]], "context": {"language": "english", "country_code": "US"}, "data_request": {"include_basic_info": True}}
+        try:
+            items = get_json(f"{STORE_API}/IStoreBrowseService/GetItems/v1?{urllib.parse.urlencode({'input_json': json.dumps(request)})}")["response"].get("store_items", [])
+        except Exception as error:
+            print(f"store pages of {len(request['ids'])} apps not read: {type(error).__name__}", flush=True)
+            continue
+        for item in items:
+            if item.get("success") == STORE_OK or item.get("unvailable_for_country_restriction"):
+                pages[item.get("id")] = True
+            elif item.get("success") == STORE_NO_PAGE:
+                pages[item.get("id")] = False
+        time.sleep(PAUSE)
+    return pages
 
 
 # The pictures an app gets by default when Steam names none: the file is only a guess, and a recent app or a demo often has no such file.
@@ -584,20 +672,26 @@ def answering_client(canary):
     raise SteamUnavailable(f"none of the {SERVER_TRIES} Steam servers tried answered")
 
 
-def scan(ids, lost_ids=None, canary=()):
+def scan(ids, lost_ids=None, canary=(), has_android=None):
     """The entries of the apps with an Android build among `ids`, the number of ids that could not be read, and the count of each app type seen. The ids that could not be read
     are added to `lost_ids` when a set is given: an app among them is not gone, it was not read. `canary` is the apps the catalog already holds: how many of them Steam answers
-    for with their data is written first, to tell a session that sees nothing from a catalog that really lost its apps."""
+    for with their data is written first, to tell a session that sees nothing from a catalog that really lost its apps. `has_android`, when a dict is given, gets whether each
+    app declares an Android depot, for the apps whose data Steam gave in full: an entry with no name, or one that asks for a token, says nothing of the depots. An app that Steam leaves
+    out of a healthy answer (HEALTHY_SHARE), and of every other answer of the run, has none."""
     client = answering_client(canary)
     found, lost, types, done = [], [0], {}, [0]
     # What Steam answered since the last line: the entries, those with a name, the stubs (no permission), the ids it does not know, and what a read with a token gave back.
     window = {"entries": 0, "named": 0, "stubs": 0, "unknown": 0, "tokens_given": 0, "recovered": 0}
     chunks = [ids[i:i + CHUNK] for i in range(0, len(ids), CHUNK)]
 
+    answered, left_out = set(), set()
+
     def take(apps):
         for appid, data in apps.items():
             kind = str((data.get("common") or {}).get("type", "?")).lower()
             types[kind] = types.get(kind, 0) + 1
+            if has_android is not None and (data.get("common") or {}).get("name") and not data.get("_missing_token"):
+                has_android[int(appid)] = bool(android_depots(data))
             entry = classify(int(appid), data)
             if entry:
                 found.append(entry)
@@ -651,6 +745,9 @@ def scan(ids, lost_ids=None, canary=()):
                     window["tokens_given"] += given
                     window["recovered"] += sum(1 for data in again.values() if (data.get("common") or {}).get("name"))
                     apps = {**apps, **{appid: data for appid, data in again.items() if (data.get("common") or {}).get("name")}}
+                answered.update(int(appid) for appid in apps)
+                if named >= HEALTHY_SHARE * len(chunk):
+                    left_out.update(set(chunk) - {int(appid) for appid in apps})
                 take(apps)
                 break
             # gevent's Timeout is not an Exception: without naming it here a read that took too long stopped the whole run, after more than twenty minutes of work.
@@ -683,6 +780,8 @@ def scan(ids, lost_ids=None, canary=()):
         elif start + SESSION_BATCH < len(chunks):
             new_session("a new session for the next batch")
     current["client"].logout()
+    if has_android is not None:
+        has_android.update(dict.fromkeys(left_out - answered, False))
     # An app read twice (a batch read again) is one app.
     found[:] = list({entry["appid"]: entry for entry in found}.values())
     return found, lost[0], types
@@ -694,6 +793,7 @@ def main():
     parser.add_argument("--out", default="v1/catalog.json")
     parser.add_argument("--texts", default="v1/text", help="the folder of the text files")
     parser.add_argument("--media", default="v1/media.json", help="the file of the pictures and trailers of the store pages")
+    parser.add_argument("--pending", default=REMOVED_PENDING, help="the file of the changes of state seen once, that the next run has to see too")
     parser.add_argument("--no-texts", action="store_true", help="only the catalog, not the texts")
     parser.add_argument("--no-demos", action="store_true", help="do not ask the store for the list of demos (Steam's list of apps does not hold them)")
     args = parser.parse_args()
@@ -707,42 +807,47 @@ def main():
     if not args.no_demos:
         # A list that cannot be read stops the run: the file stays as it was, rather than losing every demo for a day.
         ids = sorted(set(ids) | set(demo_ids()))
-    print(f"{len(ids)} ids to read", flush=True)
-    lost_ids = set()
-    # The apps the catalog already holds (those Steam still lists): the first to be read, to see whether this session gets their data.
-    known = []
+    previous = None
     if os.path.exists(args.out):
-        known = sorted(e["appid"] for e in json.loads(read_text(args.out)).get("apps", []) if not e.get("delisted"))
-    found, lost, types = scan(ids, lost_ids, known)
-    print(f"apps marked adult through their full game: {inherit_adult(found)}", flush=True)
-    print(f"pictures found again for the apps whose own cover or banner has no file: {mend_artwork(found)}", flush=True)
+        previous = {e["appid"]: e for e in json.loads(read_text(args.out)).get("apps", [])}
+    # Every app of the catalog is read, the marked ones too, and the store is asked for the page of those its lists do not hold.
+    unlisted = sorted(set(previous or {}) - set(ids))
+    on_store = {**dict.fromkeys(ids, True), **store_pages(unlisted)}
+    ids = sorted(set(ids) | set(unlisted))
+    print(f"{len(ids)} ids to read, {len(unlisted)} of them only known by the catalog", flush=True)
+    lost_ids, has_android = set(), {}
+    # The apps of the catalog that are not marked: the first to be read, to see whether this session gets their data.
+    known = sorted(appid for appid, e in (previous or {}).items() if not e.get("delisted"))
+    found, lost, types = scan(ids, lost_ids, known, has_android)
     ready = sum(1 for e in found if e["android"] == "ready")
     print(f"{len(found)} apps with an Android depot ({ready} ready, {len(found) - ready} unreleased, {sum(1 for e in found if e['vr'])} VR), {lost} ids lost")
     print("app types seen:", dict(sorted(types.items(), key=lambda kv: -kv[1])[:8]))
 
     if lost > len(ids) * MAX_LOST_SHARE:
         sys.exit(f"too many ids lost ({lost}): the file is left as it was")
-    previous = None
-    if os.path.exists(args.out):
-        previous = {e["appid"]: e for e in json.loads(read_text(args.out)).get("apps", [])}
-    # What the file held that Steam still lists: the apps that were kept as gone do not count, so they never hide a read that went wrong.
-    before = sum(1 for e in (previous or {}).values() if not e.get("delisted"))
-    if before and len(found) < before * MIN_KEPT_SHARE:
-        sys.exit(f"only {len(found)} apps against {before} in the file: the file is left as it was")
+    # The marked apps do not count, on either side, so they never hide a read that went wrong.
+    seen = sum(1 for e in found if not ((previous or {}).get(e["appid"]) or {}).get("delisted"))
+    if known and seen < len(known) * MIN_KEPT_SHARE:
+        sys.exit(f"only {seen} apps against {len(known)} in the file: the file is left as it was")
     today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
-    track(found, previous, today)
-    kept = keep_removed(found, previous, lost_ids, today)
-    gone = [e["appid"] for e in kept if e.get("delisted") == today]
-    if kept:
-        print(f"{len(kept)} apps kept that were not found this time ({len(gone)} newly marked delisted, {len(lost_ids & {e['appid'] for e in kept})} only not read)")
+    live, kept, waiting = settle(found, previous, has_android, on_store, read_pending(args.pending), today)
+    track(live, previous, today)
+    print(f"apps marked adult through their full game: {inherit_adult(live + kept)}", flush=True)
+    print(f"pictures found again for the apps whose own cover or banner has no file: {mend_artwork(live)}", flush=True)
+    for entry in sorted(live + kept, key=lambda e: e["appid"]):
+        old = (previous or {}).get(entry["appid"])
+        if old is not None and recorded_state(old) != recorded_state(entry):
+            print(f"{entry['appid']} {entry['name']}: {recorded_state(old)} -> {recorded_state(entry)}")
+    print(f"{len(kept)} apps kept as they were ({sum(1 for e in kept if e.get('delisted'))} marked delisted, {len(lost_ids & {e['appid'] for e in kept})} not read); waiting for the next run to see the same: {waiting}")
     english = {}
     if key and not args.no_texts:
-        english = store_items(key, sorted(a["appid"] for a in found), "english", MEDIA_REQUEST)
-        add_store_facts(found, english)
-    print(f"{args.out} {'written' if write_if_changed(args.out, render(found + kept)) else 'unchanged'}")
+        english = store_items(key, sorted(a["appid"] for a in live + kept), "english", MEDIA_REQUEST)
+        add_store_facts(live, english)
+    print(f"{args.out} {'written' if write_if_changed(args.out, render(live + kept)) else 'unchanged'}")
+    write_if_changed(args.pending, render_pending(waiting))
     if key and not args.no_texts:
-        write_texts(key, found, args.texts, english, kept)
-        write_media(found, english, args.media, kept)
+        write_texts(key, live, args.texts, english, kept)
+        write_media(live, english, args.media, kept)
     elif not args.no_texts:
         print("no STEAM_API_KEY: the texts are not read")
 

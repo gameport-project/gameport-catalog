@@ -335,6 +335,61 @@ class MediaTest(unittest.TestCase):
         self.assertEqual({"3": {"s": ["a"]}, "20": {"s": ["b"]}}, json.loads(text)["apps"])
 
 
+class WriteTextsTest(unittest.TestCase):
+    def test_the_kept_apps_keep_or_get_their_text_and_a_language_that_fails_does_not_stop_the_others(self):
+        import contextlib
+        import io
+        import os
+        import tempfile
+        from unittest import mock
+
+        live, page, no_page = ({"appid": i, "tags": []} for i in (1, 2, 3))
+
+        def items(key, ids, language, extra=None):
+            self.assertEqual([1, 2, 3], ids)
+            if language == "arabic":
+                raise OSError("down")
+            return {i: {"basic_info": {"short_description": f"{language} {i}"}} for i in (1, 2)}
+
+        with tempfile.TemporaryDirectory() as folder:
+            before = refresh.render_texts({"lang": "x", "tags": {}, "summaries": {"2": "old 2", "3": "old 3"}})
+            for code in refresh.LANGUAGES.values():
+                open(os.path.join(folder, f"{code}.json"), "w").write(before)
+            out = io.StringIO()
+            with mock.patch.object(refresh, "store_items", items), mock.patch.object(refresh, "tag_names", lambda key, language: {}), contextlib.redirect_stdout(out):
+                refresh.write_texts("k", [live], folder, items("k", [1, 2, 3], "english"), [page, no_page])
+            read = lambda code: json.loads(refresh.read_text(os.path.join(folder, f"{code}.json")))["summaries"]
+            self.assertEqual({"2": "old 2", "3": "old 3"}, read("ar"))
+            for steam_name, code in refresh.LANGUAGES.items():
+                if code != "ar":
+                    self.assertEqual({"1": f"{steam_name} 1", "2": f"{steam_name} 2", "3": "old 3"}, read(code))
+            self.assertIn(f"{len(refresh.LANGUAGES) - 1} languages read", out.getvalue())
+            self.assertIn("kept: ar", out.getvalue())
+
+
+class StorePagesTest(unittest.TestCase):
+    def pages(self, answer, ids=(1, 2, 3, 4)):
+        saved = refresh.get_json, refresh.PAUSE
+        refresh.get_json, refresh.PAUSE = answer, 0
+        try:
+            return refresh.store_pages(list(ids))
+        finally:
+            refresh.get_json, refresh.PAUSE = saved
+
+    def test_only_a_clear_answer_says_that_a_page_is_there_or_gone(self):
+        items = [{"id": 1, "success": 1}, {"id": 2, "success": 15}, {"id": 3, "success": 15, "unvailable_for_country_restriction": True}, {"id": 4, "success": 2}]
+        self.assertEqual({1: True, 2: False, 3: True}, self.pages(lambda url: {"response": {"store_items": items}}))
+
+    def test_a_store_that_does_not_answer_says_nothing(self):
+        def broken(url):
+            raise OSError("down")
+        self.assertEqual({}, self.pages(broken))
+        self.assertEqual({}, self.pages(lambda url: {"response": {}}))
+
+    def test_nothing_is_asked_for_no_app(self):
+        self.assertEqual({}, self.pages(lambda url: self.fail("asked"), ()))
+
+
 class RenderTest(unittest.TestCase):
     def entries(self):
         a = refresh.classify(20, app(depots={"11": depot("android")}, name='B "quoted"'))
@@ -353,49 +408,142 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(2 + 2, len(refresh.render(self.entries()).strip().splitlines()))
 
 
-class KeepRemovedTest(unittest.TestCase):
-    """Nothing is ever dropped from the catalog: an app Steam no longer lists stays, with its name and pictures."""
+class KeptAppsTest(unittest.TestCase):
+    """Nothing is ever dropped from the catalog: an app whose store page or Android build is gone stays, with its name and pictures, and with the reason."""
 
     def entry(self, appid, status="ready", **common):
         return refresh.classify(appid, app(depots={"11": depot("android", public=status == "ready")}, name=f"Game {appid}", **common))
 
-    def previous(self, *entries):
-        return {e["appid"]: e for e in entries}
+    def marked(self, reason=None, status="ready", **fields):
+        return dict(self.entry(5, status), delisted="2026-10-20", installable=False, **({"delistedReason": reason} if reason else {}), **fields)
 
-    def test_an_app_that_steam_no_longer_lists_stays_as_it_was_marked_delisted_and_not_installable(self):
-        gone = self.entry(5, parent=3)
-        gone["androidSince"] = "2026-10-20"
-        kept = refresh.keep_removed([self.entry(1)], self.previous(self.entry(1), gone), set(), "2026-10-27")
-        self.assertEqual([5], [e["appid"] for e in kept])
-        self.assertEqual("Game 5", kept[0]["name"])
-        self.assertEqual(gone["cover"], kept[0]["cover"])
-        self.assertEqual("2026-10-20", kept[0]["androidSince"])
-        self.assertEqual(["2026-10-27", False], [kept[0]["delisted"], kept[0]["installable"]])
+    def run_once(self, old, entry=None, android=True, store=True, pending=None, today="2026-10-27"):
+        """One run over a catalog that holds one app: (the app as written, whether it was written as read, what waits)."""
+        live, kept, waiting = refresh.settle([entry] if entry else [], {5: old}, {} if android is None else {5: android}, {} if store is None else {5: store}, pending or {}, today)
+        self.assertEqual(1, len(live) + len(kept))
+        return (live + kept)[0], bool(live), waiting
 
-    def test_the_day_it_was_first_missing_is_kept_on_the_following_runs(self):
-        already = dict(self.entry(5), delisted="2026-10-20", installable=False)
-        kept = refresh.keep_removed([], self.previous(already), set(), "2026-10-27")
-        self.assertEqual("2026-10-20", kept[0]["delisted"])
+    def run_twice(self, old, **seen):
+        first, _, waiting = self.run_once(old, **seen)
+        return self.run_once(first, pending=waiting, **{"today": "2026-10-28", **seen})
 
-    def test_an_app_that_could_not_be_read_is_kept_exactly_as_it_was_without_the_mark(self):
-        unread = self.entry(5)
-        kept = refresh.keep_removed([], self.previous(unread), {5}, "2026-10-27")
-        self.assertEqual(unread, kept[0])
-        self.assertNotIn("delisted", kept[0])
+    def test_a_game_whose_store_page_is_gone_is_marked_with_that_reason(self):
+        old = dict(self.entry(5, parent=3), androidSince="2026-10-20")
+        kept, live, waiting = self.run_twice(old, entry=self.entry(5), store=False)
+        self.assertEqual(["2026-10-28", False, "store"], [kept["delisted"], kept["installable"], kept["delistedReason"]])
+        self.assertEqual({**old, "installable": False, "delisted": "2026-10-28", "delistedReason": "store"}, kept)
+        self.assertEqual((False, {}), (live, waiting))
 
-    def test_an_app_that_is_found_again_is_not_kept_and_so_loses_the_mark(self):
-        back = self.entry(5)
-        previous = self.previous(dict(self.entry(5), delisted="2026-10-20", installable=False))
-        self.assertEqual([], refresh.keep_removed([back], previous, set(), "2026-10-27"))
+    def test_a_game_whose_android_build_is_gone_is_marked_with_that_reason(self):
+        self.assertEqual("android", self.run_twice(self.entry(5), android=False)[0]["delistedReason"])
+
+    def test_a_game_that_lost_both_says_both(self):
+        self.assertEqual("both", self.run_twice(self.entry(5), android=False, store=False)[0]["delistedReason"])
+
+    def test_one_odd_run_changes_nothing(self):
+        old = self.entry(5)
+        for seen in ({"android": False}, {"entry": self.entry(5), "store": False}, {"android": False, "store": False}):
+            kept, _, waiting = self.run_once(old, **seen)
+            self.assertEqual(old, kept)
+            self.assertEqual([5], list(waiting))
+            back, live, waiting = self.run_once(kept, entry=self.entry(5), pending=waiting)
+            self.assertTrue(live)
+            self.assertEqual({}, waiting)
+
+    def test_two_runs_that_do_not_see_the_same_thing_change_nothing(self):
+        kept, _, waiting = self.run_once(self.entry(5), android=False, pending={5: "store"})
+        self.assertNotIn("delisted", kept)
+        self.assertEqual({5: "android"}, waiting)
+
+    def test_an_app_that_could_not_be_read_keeps_its_state_and_what_waits(self):
+        for old in (self.entry(5), self.marked(), self.marked("store")):
+            for seen in ({"android": None}, {"android": False, "store": None}, {"android": None, "store": None}, {"android": None, "store": False}):
+                kept, live, waiting = self.run_once(old, pending={5: "both"}, **seen)
+                self.assertEqual(old, kept)
+                self.assertEqual({5: "both"}, waiting)
+
+    def test_a_listed_app_that_is_read_is_written_as_read(self):
+        fresh = self.entry(5, review_percentage="80")
+        self.assertEqual((fresh, True, {}), self.run_once(self.entry(5), entry=fresh))
+
+    def test_an_app_marked_before_the_reason_was_kept_gets_it_and_keeps_its_day(self):
+        first, _, _ = self.run_once(self.marked(), android=False)
+        self.assertNotIn("delistedReason", first)
+        kept, _, _ = self.run_twice(self.marked(), android=False)
+        self.assertEqual(["android", "2026-10-20", False], [kept["delistedReason"], kept["delisted"], kept["installable"]])
+
+    def test_the_reason_changes_and_the_day_stays(self):
+        kept, _, _ = self.run_twice(self.marked("store"), android=False, store=False)
+        self.assertEqual(["both", "2026-10-20"], [kept["delistedReason"], kept["delisted"]])
+
+    def test_a_game_whose_page_and_build_are_both_back_is_normal_again(self):
+        for reason in (None, "store", "android", "both"):
+            back, live, waiting = self.run_twice(self.marked(reason), entry=self.entry(5))
+            self.assertTrue(live)
+            self.assertEqual((True, {}), (back["installable"], waiting))
+            self.assertNotIn("delisted", back)
+            self.assertNotIn("delistedReason", back)
+
+    def test_a_game_with_only_one_of_them_back_stays_marked(self):
+        self.assertEqual("android", self.run_twice(self.marked("both"), android=False)[0]["delistedReason"])
+        self.assertEqual("store", self.run_twice(self.marked("both"), entry=self.entry(5), store=False)[0]["delistedReason"])
+
+    def test_an_android_depot_that_returns_with_nothing_published_is_not_a_build(self):
+        kept, live, waiting = self.run_twice(self.marked("android"), entry=self.entry(5, "unreleased"))
+        self.assertEqual(("android", False, {}), (kept["delistedReason"], live, waiting))
+
+    def test_a_listed_game_whose_depot_has_nothing_public_any_more_lost_its_build_and_its_return_is_not_news(self):
+        import announce_new
+        old = dict(self.entry(5), androidSince="2026-10-03")
+        first, _, waiting = self.run_once(old, entry=self.entry(5, "unreleased"))
+        self.assertEqual((old, {5: "android"}), (first, waiting))
+        gone, _, _ = self.run_twice(old, entry=self.entry(5, "unreleased"))
+        self.assertEqual(("android", "ready", False), (gone["delistedReason"], gone["android"], gone["installable"]))
+        back, live, _ = self.run_twice(gone, entry=self.entry(5))
+        refresh.track([back], {5: gone}, "2026-11-02")
+        self.assertEqual((True, True, "2026-10-03"), (live, back["installable"], back["androidSince"]))
+        self.assertEqual([], announce_new.new_apps([gone], [back]))
+
+    def test_a_game_whose_build_moved_to_a_test_channel_is_not_gone(self):
+        entry = dict(self.entry(5, "unreleased"), channelOnly=True)
+        self.assertEqual((entry, True, {}), self.run_once(self.entry(5), entry=entry))
+
+    def test_a_run_that_would_mark_too_many_games_marks_none_and_says_so(self):
+        import contextlib
+        import io
+        for count, marked in ((refresh.MAX_NEWLY_MARKED, refresh.MAX_NEWLY_MARKED), (refresh.MAX_NEWLY_MARKED + 1, 0)):
+            previous = {i: self.entry(i) for i in range(1, count + 1)}
+            pending, out = dict.fromkeys(previous, "android"), io.StringIO()
+            with contextlib.redirect_stdout(out):
+                live, kept, waiting = refresh.settle([], previous, dict.fromkeys(previous, False), dict.fromkeys(previous, True), pending, "2026-10-27")
+            self.assertEqual((0, count, marked), (len(live), len(kept), sum(1 for e in kept if e.get("delisted"))))
+            self.assertEqual({} if marked else pending, waiting)
+            self.assertEqual(not marked, "WARNING" in out.getvalue())
+
+    def test_an_app_that_only_ever_announced_its_android_version_is_announced_again(self):
+        back, live, _ = self.run_twice(self.marked("android", "unreleased"), entry=self.entry(5, "unreleased"))
+        self.assertEqual((True, "unreleased"), (live, back["android"]))
         self.assertNotIn("delisted", back)
 
     def test_an_app_that_goes_and_comes_back_keeps_the_day_its_android_version_arrived(self):
-        gone = refresh.keep_removed([], self.previous(dict(self.entry(5), androidSince="2026-10-03")), set(), "2026-10-27")
-        entries = refresh.track([self.entry(5)], self.previous(*gone), "2026-11-02")
+        entries = refresh.track([self.entry(5)], {5: self.marked("store", androidSince="2026-10-03")}, "2026-11-02")
         self.assertEqual("2026-10-03", entries[0]["androidSince"])
 
-    def test_nothing_is_kept_without_a_file_before(self):
-        self.assertEqual([], refresh.keep_removed([self.entry(1)], None, set(), "2026-10-27"))
+    def test_an_app_the_catalog_did_not_hold_is_written_as_read(self):
+        self.assertEqual(([self.entry(1)], [], {}), refresh.settle([self.entry(1)], None, {1: True}, {1: True}, {}, "2026-10-27"))
+
+    def test_what_waits_is_read_back_from_its_file(self):
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "pending.json")
+            self.assertEqual({}, refresh.read_pending(path))
+            for waiting in ({}, {20: "store", 5: "listed"}):
+                open(path, "w").write(refresh.render_pending(waiting))
+                self.assertEqual(waiting, refresh.read_pending(path))
+            for broken in ("[]", "no", '{"a":"store"}'):
+                open(path, "w").write(broken)
+                self.assertEqual({}, refresh.read_pending(path))
 
     def test_the_file_counts_the_live_apps_apart_from_the_ones_kept_as_gone(self):
         gone = dict(self.entry(5), delisted="2026-10-27", installable=False)
@@ -579,6 +727,93 @@ class ScanTimeoutTest(unittest.TestCase):
         (_, lost, _), _ = self._scan(lambda n, apps: Timeout if apps[0] == 1 else {"apps": {}}, ids, lost_ids)
         self.assertEqual(set(range(1, refresh.CHUNK + 1)), lost_ids)
         self.assertEqual(lost, len(lost_ids))
+
+
+class HasAndroidTest(unittest.TestCase):
+    def test_only_the_apps_whose_data_steam_gave_in_full_are_told(self):
+        answer = {1: app(depots={"11": depot("android")}), 2: app(depots={"11": depot("windows")}), 3: {}, 4: {**app(), "_missing_token": True}, 5: app("tool", {"11": depot("android")})}
+
+        class Fake:
+            connected = True
+            anonymous_login = logout = lambda self: 1
+            get_product_info = lambda self, apps, timeout: {"apps": {a: answer[a] for a in apps if a in answer}}
+            get_access_tokens = lambda self, app_ids: {}
+
+        saved, refresh.SteamClient, seen = refresh.SteamClient, Fake, {}
+        try:
+            refresh.scan([1, 2, 3, 4, 5, 6], has_android=seen)
+        finally:
+            refresh.SteamClient = saved
+        self.assertEqual({1: True, 2: False, 5: True}, seen)
+
+
+class LeftOutTest(unittest.TestCase):
+    """An app that Steam leaves out of its answer has no Android build, but only when the answer is otherwise whole."""
+
+    def seen(self, missing, empty=()):
+        class Fake:
+            connected = True
+            anonymous_login = logout = lambda self: 1
+            get_product_info = lambda self, apps, timeout: {"apps": {a: {} if a in empty else app(depots={"11": depot("android")}) for a in apps if a not in missing}}
+
+        saved, refresh.SteamClient, seen = refresh.SteamClient, Fake, {}
+        try:
+            refresh.scan(list(range(1, 101)), has_android=seen)
+        finally:
+            refresh.SteamClient = saved
+        return seen
+
+    def test_one_app_left_out_of_a_whole_answer_has_no_android_build(self):
+        seen = self.seen({7})
+        self.assertEqual((False, True, 100), (seen[7], seen[8], len(seen)))
+
+    def test_a_short_answer_says_nothing_of_the_apps_it_leaves_out(self):
+        self.assertEqual(set(range(11, 101)), set(self.seen(set(range(1, 11)))))
+
+    def test_an_answer_with_too_many_empty_entries_says_nothing_either(self):
+        seen = self.seen({7}, set(range(20, 40)))
+        self.assertNotIn(7, seen)
+        self.assertNotIn(20, seen)
+
+
+class MainTest(unittest.TestCase):
+    """Two whole runs over a small catalog, with Steam replaced."""
+
+    def test_the_marked_apps_are_read_though_no_list_holds_them(self):
+        import contextlib
+        import io
+        import os
+        import sys
+        import tempfile
+        from unittest import mock
+
+        data = {1: app(depots={"11": depot("android")}), 2: app(depots={"11": depot("android")}), 3: app(depots={"11": depot("windows")})}
+        asked = set()
+
+        def scan(ids, lost_ids, known, has_android):
+            asked.update(ids)
+            has_android.update({i: bool(refresh.android_depots(data[i])) for i in ids})
+            return [e for e in (refresh.classify(i, data[i]) for i in ids) if e], 0, {}
+
+        with tempfile.TemporaryDirectory() as folder:
+            out, pending, ids = (os.path.join(folder, n) for n in ("catalog.json", "pending.json", "ids.json"))
+            old = [refresh.classify(i, app(depots={"11": depot("android")})) for i in (1, 2, 3)]
+            old[1].update(delisted="2026-10-20", installable=False)
+            open(out, "w").write(refresh.render(old))
+            open(ids, "w").write('{"appid":1},{"appid":3}')
+            before = refresh.read_text(out)
+            argv = ["refresh.py", "--ids", ids, "--out", out, "--pending", pending, "--no-texts", "--no-demos"]
+            with mock.patch.object(sys, "argv", argv), mock.patch.object(refresh, "scan", scan), mock.patch.object(refresh, "store_pages", lambda ids: {i: False for i in ids}), \
+                    mock.patch.object(refresh, "mend_artwork", lambda entries: 0), contextlib.redirect_stdout(io.StringIO()):
+                refresh.main()
+                self.assertEqual(before, refresh.read_text(out))
+                self.assertEqual({2: "store", 3: "android"}, refresh.read_pending(pending))
+                refresh.main()
+            apps = {e["appid"]: e for e in json.loads(refresh.read_text(out))["apps"]}
+            self.assertEqual({1, 2, 3}, asked)
+            self.assertEqual([None, "store", "android"], [apps[i].get("delistedReason") for i in (1, 2, 3)])
+            self.assertEqual([True, False, False], [apps[i]["installable"] for i in (1, 2, 3)])
+            self.assertEqual({}, refresh.read_pending(pending))
 
 
 class SilentServerTest(unittest.TestCase):

@@ -103,11 +103,13 @@ def price_text(price, symbol):
 
 
 def new_apps(previous, current):
-    """The apps that are installable now and were not before (new to the catalog, or whose build was published since), the newest app first."""
+    """The apps that are installable now and were not before (new to the catalog, or whose build was published since), the newest app first. An app that was marked `delisted` and is
+    installable again is not new when it had an Android version before the mark."""
     if not previous:
         return []
     before = {app["appid"]: app for app in previous}
-    fresh = [app for app in current if app.get("installable") and not (before.get(app["appid"]) or {}).get("installable")]
+    returned = {appid for appid, app in before.items() if app.get("delisted") and app.get("android") == "ready"}
+    fresh = [app for app in current if app.get("installable") and app["appid"] not in returned and not (before.get(app["appid"]) or {}).get("installable")]
     return sorted(fresh, key=lambda app: -app["appid"])
 
 
