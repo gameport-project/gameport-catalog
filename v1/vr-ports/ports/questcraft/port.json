@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "questcraft",
+  "revision": 1,
+  "name": "QuestCraft (Minecraft: Java Edition)",
+  "summary": {
+    "fr": "Minecraft: Java Edition sur casque Quest.",
+    "en": "Minecraft: Java Edition on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Minecraft: Java Edition. Aucun fichier de jeu à copier à la main. Un compte possédant Minecraft: Java Edition est nécessaire pour le jeu complet.",
+    "en": "A Quest headset port: Minecraft: Java Edition. No game file to copy by hand. An account that owns Minecraft: Java Edition is needed for the full game."
+  },
+  "category": "source-port",
+  "status": "released",
+  "author": "QuestCraft Team",
+  "links": {
+    "repo": "https://github.com/QuestCraftPlusPlus/QuestCraft"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "PICO Neo 3, 4 et 4 Ultra annoncés dans les notes de la version 6.0.0.",
+        "en": "PICO Neo 3, 4 and 4 Ultra announced in the notes of version 6.0.0."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "QuestCraftPlusPlus/QuestCraft"
+    },
+    "assetPattern": "QCXR-*.apk",
+    "packageName": "com.qcxr.qcxr",
+    "signerSha256": "bd3f3c965e5bae892130f14d7e448cfb80d51558a7ed64b07c14ed8ba44b68d1"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur QCXR-6.0.0.apk (release 6.0.0). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Aucun fichier à copier : il faut un compte Minecraft, avec connexion à la première installation. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/questcraft/cover.jpg",
+      "sha256": "cd94615648d4ccc5f4e674cf02e3d36da7a238943a9bb3a23d898b58bb7d2b94",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

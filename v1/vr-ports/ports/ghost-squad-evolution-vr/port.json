@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "ghost-squad-evolution-vr",
+  "revision": 1,
+  "name": "Ghost Squad Evolution VR",
+  "summary": {
+    "fr": "Ghost Squad Evolution sur casque Quest.",
+    "en": "Ghost Squad Evolution on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Ghost Squad Evolution. À fournir : ta copie du jeu (vsg_l).",
+    "en": "A Quest headset port: Ghost Squad Evolution. You provide: your copy of the game (vsg_l)."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "lialan",
+  "links": {
+    "repo": "https://github.com/lialan/lindbergh-recomp-ports"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "lialan/lindbergh-recomp-ports"
+    },
+    "assetPattern": "GhostSquadEvolutionVR-v*-quest3.apk",
+    "packageName": "org.lindbergh.gse.vr",
+    "signerSha256": "81698d01d47e8e480ab6e16e100d04e45bf501d112a2cb632bbe7e5ed6ab770f"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur GhostSquadEvolutionVR-v0.4.0-quest3.apk (release v0.4.0). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. GhostSquadVR : stockage partagé confirmé, README : /sdcard/GhostSquadEvolution. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/ghost-squad-evolution-vr/cover.jpg",
+      "sha256": "efb8141724c509a11747b03ca005f54ae631449c1a9962ca55410959f0bcad58",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/ghost-squad-evolution-vr/icon.png",
+      "sha256": "fefc8644a3d41fc781f98d36439bd0f1ae5313c2ff968686820007af52668702",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Ta copie du jeu (vsg_l)",
+          "en": "Your copy of the game (vsg_l)"
+        },
+        "platform": "pc-other",
+        "include": [
+          "vsg_l/**"
+        ],
+        "keyFiles": [
+          "vsg_l/vsg"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/GhostSquadEvolution"
+    }
+  }
+}

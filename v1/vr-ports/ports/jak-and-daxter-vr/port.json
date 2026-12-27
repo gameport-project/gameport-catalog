@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "jak-and-daxter-vr",
+  "revision": 1,
+  "name": "Jak and Daxter VR",
+  "summary": {
+    "fr": "Jak and Daxter sur casque Quest.",
+    "en": "Jak and Daxter on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Jak and Daxter. À fournir : ton disque du jeu.",
+    "en": "A Quest headset port: Jak and Daxter. You provide: your game disc."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "moistman42069",
+  "links": {
+    "repo": "https://github.com/MeWhenINameMyself/JakAndDaxter-Quest-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "MeWhenINameMyself/JakAndDaxter-Quest-VR"
+    },
+    "assetPattern": "JakQuestVR-*.apk",
+    "packageName": "dev.jakquest.vr",
+    "signerSha256": "66390b53d46d42ac5709ee3af2df18d5f839df4f37ffce4df65fa73c2f59d52a"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur JakQuestVR-0.1.9.apk (release v0.1.9). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Code : choix d'un .iso confirmé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/jak-and-daxter-vr/cover.jpg",
+      "sha256": "30b0c373c50cbdccde524b88ba580176b95232f0ba89d3c2ce187ab806b05152",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "label": {
+          "fr": "Ton disque du jeu",
+          "en": "Your game disc"
+        },
+        "platform": "pc-other",
+        "filenamePattern": "(?i).*\\.(iso)$"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  }
+}

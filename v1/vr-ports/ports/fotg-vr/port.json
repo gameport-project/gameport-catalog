@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "fotg-vr",
+  "revision": 1,
+  "name": "Star Wars: Fate of the Galaxy VR",
+  "summary": {
+    "fr": "Fate of the Galaxy, conversion Star Wars gratuite, en réalité virtuelle.",
+    "en": "Fate of the Galaxy, a free Star Wars total conversion, in virtual reality."
+  },
+  "description": {
+    "fr": "Simulateur spatial Star Wars gratuit porté sur le moteur FreeSpace Open. L'application télécharge elle-même les données au premier lancement (environ 2,6 Go, 4,6 Go sur le casque).",
+    "en": "A free Star Wars space sim on the FreeSpace Open engine. The app downloads its own game data on first start (about 2.6 GB, 4.6 GB on the headset)."
+  },
+  "category": "source-port",
+  "status": "released",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/FotG-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S",
+        "Quest 2",
+        "Quest Pro"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Testé sur Quest 3. Le manifeste déclare aussi Quest 2 et Pro.",
+        "en": "Tested on Quest 3. The manifest also declares Quest 2 and Pro."
+      }
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "PICO non testé par l'auteur.",
+        "en": "PICO not tested by the author."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/FotG-VR"
+    },
+    "assetPattern": "FotG-VR-*.apk",
+    "packageName": "com.bilko.fotgvr",
+    "signerSha256": "82d43dae7063405bacc2aba3b490bfcbf03558539447a4d0bc03454fcc4ff601"
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Au premier lancement, autoriser l'accès aux fichiers puis « Download and install ».",
+        "en": "On first start, allow file access then “Download and install”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Nom de paquet et empreinte du certificat relevés sur l'APK FotG-VR-v1.0.0.apk (release v1.0.0), somme SHA-256 identique à celle de la release : à confirmer par une seconde source. Code (FotGActivity.java) : /sdcard/FotG/FotG_R confirmé, données téléchargées par l'application. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/fotg-vr/cover.jpg",
+      "sha256": "fa9179cf717facde3e316db2412bef40792b21cd2d8f9dee4ed134fb9c168785",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/fotg-vr/icon.png",
+      "sha256": "2e9d0f83f810683d79e93fc5e7966cd5f1e5c29a07ad994db7d73081cb645567",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

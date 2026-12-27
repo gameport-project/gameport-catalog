@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "ratchet-and-clank-vr",
+  "revision": 1,
+  "name": "Ratchet & Clank VR",
+  "summary": {
+    "fr": "Ratchet & Clank sur casque Quest.",
+    "en": "Ratchet & Clank on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Ratchet & Clank. À fournir : ton disque PS2.",
+    "en": "A Quest headset port: Ratchet & Clank. You provide: your PS2 disc."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "moistman42069",
+  "links": {
+    "repo": "https://github.com/MeWhenINameMyself/RatchetAndClank-Quest-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "MeWhenINameMyself/RatchetAndClank-Quest-VR"
+    },
+    "assetPattern": "RatchetQuestVR-*.apk",
+    "packageName": "dev.ratchetquest.vr",
+    "signerSha256": "1f0cf75ce48f64226b948879687e12cb60fd5d55d325908d10e25624955b4fa4"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur RatchetQuestVR-0.1.26.apk (release v0.1.26). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. LauncherActivity : sélecteur de fichier confirmé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/ratchet-and-clank-vr/cover.jpg",
+      "sha256": "1e9d9af67c522ce01ee3ac60e0d15de38945ef8dbe24260edb051fdd1f41cc4e",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "label": {
+          "fr": "Ton disque PS2",
+          "en": "Your PS2 disc"
+        },
+        "platform": "pc-other",
+        "filenamePattern": "(?i).*\\.(iso)$"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  }
+}

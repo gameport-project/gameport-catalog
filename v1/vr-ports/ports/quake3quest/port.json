@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "quake3quest",
+  "revision": 1,
+  "name": "Quake3Quest",
+  "summary": {
+    "fr": "Quake III Arena sur casque Quest.",
+    "en": "Quake III Arena on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Quake III Arena. À fournir : les pak*.pk3 (baseq3).",
+    "en": "A Quest headset port: Quake III Arena. You provide: the pak*.pk3 files (baseq3)."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "Team Beef",
+  "links": {
+    "repo": "https://github.com/Team-Beef-Studios/ioq3quest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Team-Beef-Studios/ioq3quest"
+    },
+    "assetPattern": "ioq3quest-release-*.apk",
+    "packageName": "com.drbeef.ioq3quest",
+    "signerSha256": "cb8c4dc47094b956c347c0706ae76798bca2a0e8134ff65f510910a55d0a9be1"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur ioq3quest-release-1.2.0.apk (release 1.2.0). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. MainActivity : /sdcard/ioquake3Quest/baseq3 confirmé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/quake3quest/cover.jpg",
+      "sha256": "3cc4bffa1c3e9e7f72d9eb257e924075b2d3153e9ec777557f58787b12464f79",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/quake3quest/icon.png",
+      "sha256": "b21d4177fe4c3118e42596fafdbdb9b9a5ae499873a81d6f1ec70a3608bfa282",
+      "width": 144,
+      "height": 144
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Les pak*.pk3 (baseq3)",
+          "en": "The pak*.pk3 files (baseq3)"
+        },
+        "platform": "pc-other",
+        "include": [
+          "baseq3/**"
+        ],
+        "keyFiles": [
+          "baseq3/pak0.pk3"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/ioquake3Quest"
+    }
+  }
+}

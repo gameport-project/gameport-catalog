@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "silent-hill-3-vr",
+  "revision": 1,
+  "name": "Silent Hill 3 VR",
+  "summary": {
+    "fr": "Silent Hill 3 sur casque Quest.",
+    "en": "Silent Hill 3 on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Silent Hill 3. À fournir : le dossier ou .zip de ta copie PC.",
+    "en": "A Quest headset port: Silent Hill 3. You provide: your PC copy folder or .zip."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "moistman42069",
+  "links": {
+    "repo": "https://github.com/MeWhenINameMyself/SilentHill3-Quest-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "MeWhenINameMyself/SilentHill3-Quest-VR"
+    },
+    "assetPattern": "SH3QuestVR-*.apk",
+    "packageName": "dev.sh3quest.vr",
+    "signerSha256": "38811d96c20802e5d592ea10e851defa5f6e1595c188d1942ef57057cd416e6a"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur SH3QuestVR-0.1.18.apk (release v0.1.18). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. GameFiles : import vers le dossier files de l'application. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/silent-hill-3-vr/cover.jpg",
+      "sha256": "198e057a6b950028399d7a2e0a1683af9c345e4ba82eede13aa6daaca909da7a",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/silent-hill-3-vr/icon.png",
+      "sha256": "ce31d2160c171ac468a8ec6350e0d3c64d918ab5cb4bc0db8e6d0642e1585c0a",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "label": {
+          "fr": "Le dossier ou .zip de ta copie PC",
+          "en": "Your PC copy folder or .zip"
+        },
+        "platform": "pc-other",
+        "filenamePattern": "(?i).*\\.(zip|exe)$"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  }
+}

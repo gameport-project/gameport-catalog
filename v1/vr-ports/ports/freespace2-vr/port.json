@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "freespace2-vr",
+  "revision": 1,
+  "name": "FreeSpace 2 VR",
+  "summary": {
+    "fr": "FreeSpace 2 sur casque Quest.",
+    "en": "FreeSpace 2 on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : FreeSpace 2. À fournir : les fichiers de FreeSpace 2.",
+    "en": "A Quest headset port: FreeSpace 2. You provide: the FreeSpace 2 files."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/FreeSpace2-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "PICO non testé par l'auteur.",
+        "en": "PICO not tested by the author."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/FreeSpace2-VR"
+    },
+    "assetPattern": "FreeSpace2-VR-v*-beta.apk",
+    "packageName": "com.bilko.fs2vr",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur FreeSpace2-VR-v0.1.8-beta.apk (release v0.1.8-beta). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Clé de débogage Android. FS2Activity : /sdcard/FS2 confirmé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/freespace2-vr/cover.jpg",
+      "sha256": "85b03ed3329862d2142de40d753a8edf9ca531eb809609625831636fc5a7564a",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/freespace2-vr/icon.png",
+      "sha256": "5437049f500ad53d4f81d96162cce27077eb90cfea46a1ee2da3d6c8cbb9352b",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Les fichiers de FreeSpace 2",
+          "en": "The FreeSpace 2 files"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/FS2"
+    }
+  }
+}

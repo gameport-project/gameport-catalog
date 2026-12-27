@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "dolphinxr",
+  "revision": 1,
+  "name": "DolphinXR (Dolphin VR Redux)",
+  "summary": {
+    "fr": "Émulateur GameCube et Wii en réalité virtuelle.",
+    "en": "GameCube and Wii emulator in virtual reality."
+  },
+  "description": {
+    "fr": "Fork de Dolphin avec rendu VR, suivi de la tête et contrôleurs. Il lit les images de tes propres jeux GameCube et Wii.",
+    "en": "A Dolphin fork with VR rendering, head tracking and controllers. It reads images of your own GameCube and Wii games."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "iChris4",
+  "license": "GPL-2.0-or-later",
+  "links": {
+    "repo": "https://github.com/iChris4/dolphinXR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "iChris4/dolphinXR"
+    },
+    "assetPattern": "DolphinVR-Redux-*-Quest.apk",
+    "packageName": "org.dolphinemu.dolphinemu.quest.debug",
+    "signerSha256": "6b73e68cee5ab38944ef2917473f075d92f09061fccc3deeff416497363ee8f7"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "games",
+        "type": "user-folder",
+        "required": false,
+        "label": {
+          "fr": "Dossier de jeux GameCube / Wii",
+          "en": "GameCube / Wii games folder"
+        },
+        "platform": "wii"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download/DolphinXR"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Dans Dolphin, ajouter le dossier des jeux.",
+        "en": "In Dolphin, add the games folder."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Nom de paquet et empreinte du certificat relevés sur l'APK DolphinVR-Redux-v0.6.6-Quest.apk (release v0.6.6), somme SHA-256 identique à celle de la release : à confirmer par une seconde source. Signé avec une clé de débogage Android : la signature peut changer d'une release à l'autre. Code : sélection d'un dossier par l'application confirmée, aucun chemin imposé. APK de débogage (.debug). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/dolphinxr/cover.jpg",
+      "sha256": "1c34ef71334061c9ac5f1bca54a839b8f6d47583c353abb9214c0b2859dcccc5",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/dolphinxr/icon.png",
+      "sha256": "f14b2d5fd81ba116ce9ef5e8ee277de019f70ebdff9427dc84f389dc7093484c",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

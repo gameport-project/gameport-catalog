@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "jkxr",
+  "revision": 1,
+  "name": "JKXR (Star Wars Jedi Knight II: Jedi Outcast)",
+  "summary": {
+    "fr": "Jedi Outcast et Jedi Academy sur casque Quest.",
+    "en": "Jedi Outcast and Jedi Academy on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Jedi Outcast et Jedi Academy. À fournir : les assets*.pk3 (JK2/base, JK3/base).",
+    "en": "A Quest headset port: Jedi Outcast and Jedi Academy. You provide: the assets*.pk3 files (JK2/base, JK3/base)."
+  },
+  "category": "source-port",
+  "status": "released",
+  "author": "Team Beef",
+  "links": {
+    "repo": "https://github.com/Team-Beef-Studios/JKXR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Team-Beef-Studios/JKXR"
+    },
+    "assetPattern": "jkxr-*.apk",
+    "packageName": "com.drbeef.jkxr",
+    "signerSha256": "cb8c4dc47094b956c347c0706ae76798bca2a0e8134ff65f510910a55d0a9be1"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur jkxr-1.2.0.apk (release v1.2.0). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. GLES3JNIActivity : /sdcard/JKXR/JK2/base et JK3/base confirmés. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/jkxr/cover.jpg",
+      "sha256": "c2e323d2835fb6ba742646f735ba47895370de0cbaf07dcb0d6cb12d2dd24635",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Les assets*.pk3 (JK2/base, JK3/base)",
+          "en": "The assets*.pk3 files (JK2/base, JK3/base)"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/JKXR"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "flatout-2-vr",
+  "revision": 1,
+  "name": "FlatOut 2 VR",
+  "summary": {
+    "fr": "FlatOut 2 en réalité virtuelle, à partir d'une copie PC personnelle.",
+    "en": "FlatOut 2 in virtual reality, from a personal PC copy."
+  },
+  "description": {
+    "fr": "Port autonome de FlatOut 2 (recompilation). Il lit les fichiers d'une copie Steam ou GOG. Environ 3,6 Go libres sont nécessaires en plus des fichiers source.",
+    "en": "A standalone port of FlatOut 2 (recompiled). It reads the files of a Steam or GOG copy. About 3.6 GB free is needed on top of the source files."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "zobnin",
+  "license": "MIT",
+  "links": {
+    "repo": "https://github.com/zobnin/flatout2-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "zobnin/flatout2-vr"
+    },
+    "assetPattern": "FlatOut2-VR-*-arm64-v8a.apk",
+    "packageName": "io.github.flatout2.quest",
+    "signerSha256": "e38a6ad67198d54593ff1bff9b5a6e94487fc8fcde1f79b30f6044f50f491f8a"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 2990,
+        "os": "windows",
+        "include": [
+          "FlatOut2.exe",
+          "d3dx9_30.dll",
+          "filesystem",
+          "data.bfs",
+          "zoom_platform.bfs"
+        ],
+        "required": false,
+        "label": {
+          "fr": "FlatOut 2 (Steam)",
+          "en": "FlatOut 2 (Steam)"
+        },
+        "platform": "pc-steam",
+        "keyFiles": [
+          "FlatOut2.exe"
+        ]
+      },
+      {
+        "id": "own",
+        "type": "user-folder",
+        "required": false,
+        "label": {
+          "fr": "Jeu GOG (dossier ou fichier -1.bin)",
+          "en": "GOG game (folder or -1.bin file)"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "anyOf": [
+      "steam",
+      "own"
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download/FlatOut 2"
+    },
+    "verify": [
+      {
+        "path": "FlatOut2.exe"
+      },
+      {
+        "path": "filesystem"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Dans le port : « Choose folder », puis Download/FlatOut 2.",
+        "en": "In the port: “Choose folder”, then Download/FlatOut 2."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Nom de paquet et empreinte du certificat relevés sur l'APK FlatOut2-VR-v0.5.0-arm64-v8a.apk (release v0.5.0), somme SHA-256 identique à celle de la release : à confirmer par une seconde source. Code (GameImport.java) : noms des fichiers Steam et GOG confirmés, l'application importe le dossier choisi. appId Steam 2990 non vérifiable dans le code. Autre dépôt possible : Android/media/io.github.flatout2.quest/Import. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/flatout-2-vr/cover.jpg",
+      "sha256": "d51e8d8e379d61872f16ef5b4c92def485fa0ca36498785a4eb32774a4551fb0",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/flatout-2-vr/icon.png",
+      "sha256": "80dabc4c78ff0070d287b3c6c385056d7a01dff56c0f72cdc2d88e107e0028f5",
+      "width": 512,
+      "height": 512
+    },
+    "hero": {
+      "path": "ports/flatout-2-vr/hero.jpg",
+      "sha256": "9be5be0fd9e32a38d7da69e56461cf75db30fde5e5863b7666ac72b998fed1a2",
+      "width": 1280,
+      "height": 720
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

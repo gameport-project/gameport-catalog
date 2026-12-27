@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "urbanterror-vr",
+  "revision": 1,
+  "name": "Urban Terror VR",
+  "summary": {
+    "fr": "Urban Terror sur casque Quest.",
+    "en": "Urban Terror on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Urban Terror. Aucun fichier de jeu à copier à la main.",
+    "en": "A Quest headset port: Urban Terror. No game file to copy by hand."
+  },
+  "category": "source-port",
+  "status": "released",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/UrbanTerror4-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "PICO non testé par l'auteur.",
+        "en": "PICO not tested by the author."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/UrbanTerror4-VR"
+    },
+    "assetPattern": "UrbanTerror4-VR-v*.apk",
+    "packageName": "com.bilko.urtquest",
+    "signerSha256": "0efb8b987f8af0e45f8c5f8a89f2a14801a7e6ecacb21517d186c23eeb2ad553"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur UrbanTerror4-VR-v1.0.2.apk (release v1.0.2). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Clé de débogage Android. MainActivity et README : données téléchargées par l'application. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/urbanterror-vr/cover.jpg",
+      "sha256": "d44e1aca765074fc1d1a8c40404b8d6aac90a0e377494d196d37e96dcea3dcd5",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/urbanterror-vr/icon.png",
+      "sha256": "c5088650ed6ad3e18fbb8c977533be83048f96f849c0a665a369c07360821b94",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

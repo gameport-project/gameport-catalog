@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "citravr",
+  "revision": 1,
+  "name": "CitraVR",
+  "summary": {
+    "fr": "L'émulateur 3DS CitraVR sur casque Quest.",
+    "en": "The CitraVR 3DS emulator on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : l'émulateur 3DS CitraVR. À fournir : tes jeux 3DS.",
+    "en": "A Quest headset port: the CitraVR 3DS emulator. You provide: your 3DS games."
+  },
+  "category": "emulator",
+  "status": "released",
+  "author": "amwatson",
+  "links": {
+    "repo": "https://github.com/amwatson/CitraVR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "amwatson/CitraVR"
+    },
+    "assetPattern": "CitraVR-v*.apk",
+    "packageName": "org.citra.citra_emu",
+    "signerSha256": "0c4b04c5aac1d5fb1ffe804de58d5fb2658a631aae489caac34d4cf61b8152cb"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur CitraVR-v0.6.0.apk (release v0.6.0). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Clé de débogage Android. Code : sélecteur de dossier (ACTION_OPEN_DOCUMENT_TREE). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/citravr/cover.jpg",
+      "sha256": "9ec04915d0d3350d0b96a3120843c22bea456ab37845c19228505c4db62a9a0e",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Tes jeux 3DS",
+          "en": "Your 3DS games"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download/CitraVR"
+    }
+  }
+}

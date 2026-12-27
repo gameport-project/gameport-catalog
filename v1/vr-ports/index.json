@@ -2,10 +2,52 @@
   "schemaVersion": 1,
   "ports": [
     {
+      "id": "borderlands-2-vr-standalone",
+      "path": "ports/borderlands-2-vr-standalone/port.json",
+      "revision": 1,
+      "sha256": "e5b8e7e4df9a5ea04b482e3eb703c8b7f57c6182fb1df855b983d7f1dd103aee"
+    },
+    {
+      "id": "citravr",
+      "path": "ports/citravr/port.json",
+      "revision": 1,
+      "sha256": "1940c4e40d3e56b6fb2b4b5a4e9c3545a5595d1ce1ed3fa393ffeba7fae08183"
+    },
+    {
+      "id": "dolphinxr",
+      "path": "ports/dolphinxr/port.json",
+      "revision": 1,
+      "sha256": "40c2e30b7aa83b21451dcfd120e45b59df5164b64bd5b4508afee5097a032e55"
+    },
+    {
       "id": "doom3quest",
       "path": "ports/doom3quest/port.json",
       "revision": 1,
       "sha256": "dcce5fb8c81df7a33e3485616e9b7f4ade9cefd1af694c17fb802b5d494d2079"
+    },
+    {
+      "id": "flatout-2-vr",
+      "path": "ports/flatout-2-vr/port.json",
+      "revision": 1,
+      "sha256": "570794a51b731b60742b3176e0d03a521b69e72f5f021a232d66bc583f4f9fc9"
+    },
+    {
+      "id": "fotg-vr",
+      "path": "ports/fotg-vr/port.json",
+      "revision": 1,
+      "sha256": "2d899e93a110602c27e7afcdb59d950cbfcec2afa7094250a3dcc3d910e88384"
+    },
+    {
+      "id": "freespace2-vr",
+      "path": "ports/freespace2-vr/port.json",
+      "revision": 1,
+      "sha256": "f8385f5a7ce6f24f9347d5bfa7deef12df0d614bdf8da562e752036caf156eda"
+    },
+    {
+      "id": "futurama-quest",
+      "path": "ports/futurama-quest/port.json",
+      "revision": 1,
+      "sha256": "fa7ee763ba86422d2db601fd844d6a2a5b1fd087919a90367d6ff645658dc951"
     },
     {
       "id": "galaxyquest",
@@ -14,10 +56,28 @@
       "sha256": "441c475d7a1b11ab15fa2c861c34ffac5637e246a21d4213a07d2f248aa682b5"
     },
     {
+      "id": "ghost-squad-evolution-vr",
+      "path": "ports/ghost-squad-evolution-vr/port.json",
+      "revision": 1,
+      "sha256": "6c242bd2ccab14212ebf3a8487d383467c9df1831e50455a56ab9b09e3359193"
+    },
+    {
       "id": "goldeneye-vr",
       "path": "ports/goldeneye-vr/port.json",
       "revision": 1,
       "sha256": "92ba4b2f212595308c94550be8217fed756af71150fa1a86ee9530e879cc6135"
+    },
+    {
+      "id": "jak-and-daxter-vr",
+      "path": "ports/jak-and-daxter-vr/port.json",
+      "revision": 1,
+      "sha256": "4297923d45e49f9ae1f274742eadfb533a23f33aa61b9ed8aeed53de882c43af"
+    },
+    {
+      "id": "jkxr",
+      "path": "ports/jkxr/port.json",
+      "revision": 1,
+      "sha256": "3069b5bc42ed61000ec543bc078163728e50dd8222bcdcf2f03a9da3176de58e"
     },
     {
       "id": "lambda1vr",
@@ -26,10 +86,40 @@
       "sha256": "cb28693af2f002d4229c5259fdd5b792eb6005c2adec8360a92cf744b5e71f09"
     },
     {
+      "id": "mareshine-quest",
+      "path": "ports/mareshine-quest/port.json",
+      "revision": 1,
+      "sha256": "44685ebd9e97c713e2fd659922265597a6f4deea9c5f84b47db50eb56544df72"
+    },
+    {
+      "id": "ocarina-of-time-vr",
+      "path": "ports/ocarina-of-time-vr/port.json",
+      "revision": 1,
+      "sha256": "ac8b4bf0822ff3fba15fdce7947d1fcff7c35db295b76a73e2c18c74749bb282"
+    },
+    {
+      "id": "openarena-vr",
+      "path": "ports/openarena-vr/port.json",
+      "revision": 1,
+      "sha256": "c9392134fd9426af2e79f0501ea6ff8635efc26c996197968e1a49db416053e1"
+    },
+    {
+      "id": "perfect-dark-vr",
+      "path": "ports/perfect-dark-vr/port.json",
+      "revision": 1,
+      "sha256": "280af3a2989dc092ab116914fbebbb8c4483dc9d821c35858c8398b7541ccaf5"
+    },
+    {
       "id": "quake2quest",
       "path": "ports/quake2quest/port.json",
       "revision": 1,
       "sha256": "d9aec8be250a9ecf29b1cc43124f6f9ba2546399c9275172fcc1a2b346e68bd9"
+    },
+    {
+      "id": "quake3quest",
+      "path": "ports/quake3quest/port.json",
+      "revision": 1,
+      "sha256": "d9fc278b0795ec50592a66d6cd5ee2fa416a46934bb90363b1fbe2e37d725dca"
     },
     {
       "id": "quakequest",
@@ -38,16 +128,70 @@
       "sha256": "28522a50eabd99280ae16b60be740619ad965c671a29d968d95bb4ec1047e838"
     },
     {
+      "id": "questcraft",
+      "path": "ports/questcraft/port.json",
+      "revision": 1,
+      "sha256": "0683f38630478486c93c54b9ca7824d0c675d27a277b5a01e6285c9dbf213fe6"
+    },
+    {
       "id": "questzdoom",
       "path": "ports/questzdoom/port.json",
       "revision": 1,
       "sha256": "3643709aa472f87acc3a8814247e1082a47877473df17802b6879fb43606eb85"
     },
     {
+      "id": "ratchet-and-clank-vr",
+      "path": "ports/ratchet-and-clank-vr/port.json",
+      "revision": 1,
+      "sha256": "f7ab8b588bea251805dbb18fc03a057f7cbb285ff9e140635db6293f346285fc"
+    },
+    {
+      "id": "re-code-veronica-x-vr",
+      "path": "ports/re-code-veronica-x-vr/port.json",
+      "revision": 1,
+      "sha256": "ea24928d31ff5f92189ef7c7d2c25f70c9a7edcb9b52edde97839a22b205054e"
+    },
+    {
+      "id": "silent-hill-3-vr",
+      "path": "ports/silent-hill-3-vr/port.json",
+      "revision": 1,
+      "sha256": "13ad3ff4202a41bc03cba8451aa37d6766b626ed190d428a2911dddf00a28921"
+    },
+    {
       "id": "sourcevr",
       "path": "ports/sourcevr/port.json",
       "revision": 1,
       "sha256": "835a85388f4760b6c49c6ef1ebf44bb523acf376a112af6ac68e8effef723bbf"
+    },
+    {
+      "id": "strikers-charged-vr",
+      "path": "ports/strikers-charged-vr/port.json",
+      "revision": 1,
+      "sha256": "6d721ec0e32e096ff82f2ab96aa2df97d5433a500b8b623948f133eebdc5b091"
+    },
+    {
+      "id": "urbanterror-vr",
+      "path": "ports/urbanterror-vr/port.json",
+      "revision": 1,
+      "sha256": "c3a0b27bd64ca1bd71e8284c9369a56e1eb8e823846b1ecdf829dfed207784ef"
+    },
+    {
+      "id": "wakerquest",
+      "path": "ports/wakerquest/port.json",
+      "revision": 1,
+      "sha256": "b5190140253874f9440a353b5add1702a0e3f9812345195dec781dbf84f55821"
+    },
+    {
+      "id": "wing-commander-2-vr",
+      "path": "ports/wing-commander-2-vr/port.json",
+      "revision": 1,
+      "sha256": "7a80c2a5dd66fecea0ee33e28e4adc4d2755637896f8c35475084e558b0dfb64"
+    },
+    {
+      "id": "wing-commander-vr",
+      "path": "ports/wing-commander-vr/port.json",
+      "revision": 1,
+      "sha256": "9167403e32fd3ef6d72a2bcf46a2f1db5abf1da7f5fc9d825f5cbe6dced79564"
     }
   ]
 }

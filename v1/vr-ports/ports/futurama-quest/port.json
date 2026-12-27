@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "futurama-quest",
+  "revision": 1,
+  "name": "Futurama Quest",
+  "summary": {
+    "fr": "Futurama (Xbox) sur casque Quest.",
+    "en": "Futurama (Xbox) on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Futurama (Xbox). À fournir : ton disque Xbox (NTSC-U ou PAL).",
+    "en": "A Quest headset port: Futurama (Xbox). You provide: your Xbox disc (NTSC-U or PAL)."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "mrchrisster",
+  "links": {
+    "repo": "https://github.com/mrchrisster/futurama-quest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "mrchrisster/futurama-quest"
+    },
+    "assetPattern": "futurama-quest-v*.apk",
+    "packageName": "com.futuramarecomp.app",
+    "signerSha256": "7c6d0a434f537d652f1326ffae08ed9f2c12eeb1c18bdecca1fe1650feca2ca9"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur futurama-quest-v0.1.6.apk (release v0.1.6). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Clé de débogage Android. Code : Download, /sdcard/Futurama ou fichier choisi. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/futurama-quest/cover.jpg",
+      "sha256": "a44b001a8e224ef4bc3b44b0bf68bb5c4c24bfc30a4c341e21c7a4055eb512b9",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "label": {
+          "fr": "Ton disque Xbox (NTSC-U ou PAL)",
+          "en": "Your Xbox disc (NTSC-U or PAL)"
+        },
+        "platform": "pc-other",
+        "filenamePattern": "(?i).*\\.(iso)$"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  }
+}

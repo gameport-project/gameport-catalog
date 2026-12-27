@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "wing-commander-vr",
+  "revision": 1,
+  "name": "Wing Commander VR",
+  "summary": {
+    "fr": "Wing Commander sur casque Quest.",
+    "en": "Wing Commander on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Wing Commander. À fournir : WC.EXE et le dossier GAMEDAT de la version DOS (GOG).",
+    "en": "A Quest headset port: Wing Commander. You provide: WC.EXE and the GAMEDAT folder of the DOS version (GOG)."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/wc1-re-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "PICO non testé par l'auteur.",
+        "en": "PICO not tested by the author."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/wc1-re-vr"
+    },
+    "assetPattern": "WingCommanderVR-*.apk",
+    "packageName": "com.bilko.wc1vr",
+    "signerSha256": "0efb8b987f8af0e45f8c5f8a89f2a14801a7e6ecacb21517d186c23eeb2ad553"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur WingCommanderVR-1.0.1.apk (release quest-vr-1.0.1). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Clé de débogage Android. Code : /sdcard/WingCommander confirmé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/wing-commander-vr/cover.jpg",
+      "sha256": "55c2f166a6e778a0aeb0b0b9371322205ee797e15b52d2fbb282429ee3339ff1",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/wing-commander-vr/icon.png",
+      "sha256": "d6743dce31d82b28311adb18fb5761bdbbe7904132087cc93e50b54e36919e8f",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "WC.EXE et le dossier GAMEDAT (version DOS)",
+          "en": "WC.EXE and the GAMEDAT folder (DOS version)"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/WingCommander"
+    }
+  }
+}

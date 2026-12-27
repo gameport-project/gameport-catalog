@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "strikers-charged-vr",
+  "revision": 1,
+  "name": "Mario Strikers Charged VR",
+  "summary": {
+    "fr": "Mario Strikers Charged sur casque Quest.",
+    "en": "Mario Strikers Charged on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Mario Strikers Charged. À fournir : ton disque USA R4QE01 rév. 1.",
+    "en": "A Quest headset port: Mario Strikers Charged. You provide: your USA R4QE01 rev 1 disc."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "LanceSweatpants",
+  "links": {
+    "repo": "https://github.com/LanceSweatpants/Quest-3-Strikers-CHARGED"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "LanceSweatpants/Quest-3-Strikers-CHARGED"
+    },
+    "assetPattern": "QuestStrikersCharged-alpha*.apk",
+    "packageName": "io.github.lancesweatpants.strikerscharged",
+    "signerSha256": "46182b24baf4440d6f36903c3f038a89ba40807c1ceb093ae1ce4b0b4931c014"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur QuestStrikersCharged-alpha1.1.apk (release v0.1.1-alpha1.1). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Clé de débogage Android. ChargedActivity : image choisie, ou dans le dossier files. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/strikers-charged-vr/cover.jpg",
+      "sha256": "93b7b2555c27ec8edd8367fa1fb872debe779c65547de2699ad0fe99eda05695",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/strikers-charged-vr/icon.png",
+      "sha256": "37d6c474ec1d519a0c774b4d99d53dcaaaab8f95cd618c3895f5795b7212bb6e",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "label": {
+          "fr": "Ton disque USA R4QE01 rév. 1",
+          "en": "Your USA R4QE01 rev 1 disc"
+        },
+        "platform": "pc-other",
+        "filenamePattern": "(?i).*\\.(iso|rvz|wia)$"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  }
+}

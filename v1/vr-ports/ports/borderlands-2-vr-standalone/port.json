@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "borderlands-2-vr-standalone",
+  "revision": 1,
+  "name": "Borderlands 2 VR Standalone",
+  "summary": {
+    "fr": "Borderlands 2 VR en autonome sur Quest.",
+    "en": "Borderlands 2 VR, standalone on Quest."
+  },
+  "description": {
+    "fr": "Fait tourner Borderlands 2 VR (PC) sans PC, avec les fichiers de la copie Steam. Environ 10,8 Go libres nécessaires.",
+    "en": "Runs Borderlands 2 VR (PC) without a PC, using the files of the Steam copy. About 10.8 GB free needed."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "CharlieBear31",
+  "license": "MIT",
+  "links": {
+    "repo": "https://github.com/Charliebear31/borderlands2-vr-standalone"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Charliebear31/borderlands2-vr-standalone"
+    },
+    "assetPattern": "Borderlands2VR-Standalone-*.apk",
+    "packageName": "com.bl2vrport.borderlands2vr",
+    "signerSha256": "5e2c11a71fb1d1b2f7639d10777e83239490fab408f07d05ae24def90b6f3b30"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 991260,
+        "os": "windows",
+        "include": [
+          "Binaries/**",
+          "Engine/**",
+          "Gearbox/**",
+          "WillowGame/**",
+          "DLC/**"
+        ],
+        "required": true,
+        "label": {
+          "fr": "Borderlands 2 VR (Steam)",
+          "en": "Borderlands 2 VR (Steam)"
+        },
+        "platform": "pc-steam",
+        "keyFiles": [
+          "Binaries/Win64/Borderlands2VR.exe"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Borderlands2VR"
+    },
+    "estimatedSizeBytes": 10800000000,
+    "verify": [
+      {
+        "path": "Binaries/Win64/Borderlands2VR.exe"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Lancer une fois pour autoriser l'accès aux fichiers et créer le dossier.",
+        "en": "Start once to allow file access and create the folder."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Nom de paquet et empreinte du certificat relevés sur l'APK Borderlands2VR-Standalone-0.6.apk (release v0.6), somme SHA-256 identique à celle de la release : à confirmer par une seconde source. Code (BootActivity.java) : /sdcard/Borderlands2VR, exe et CookedPCConsole confirmés. appId Steam repris du README. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/borderlands-2-vr-standalone/cover.jpg",
+      "sha256": "efcaebaea435cf3decdaf4db74979b18afd5b98b9c8938fb9b45fe92c2bd737f",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/borderlands-2-vr-standalone/icon.png",
+      "sha256": "c639285bc3ebf7a472e79c9ce6545986c668e587ae8c5d8720c8fcd27ae459d0",
+      "width": 512,
+      "height": 512
+    },
+    "hero": {
+      "path": "ports/borderlands-2-vr-standalone/hero.jpg",
+      "sha256": "03ade397ce22100b18f0d32b9d6b6815413fc0de63fe521996e1c6b7b5d01516",
+      "width": 1280,
+      "height": 625
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

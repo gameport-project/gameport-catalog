@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "perfect-dark-vr",
+  "revision": 1,
+  "name": "Perfect Dark VR",
+  "summary": {
+    "fr": "Perfect Dark sur casque Quest.",
+    "en": "Perfect Dark on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Perfect Dark. À fournir : la ROM NTSC du jeu (.z64), choisie dans le port.",
+    "en": "A Quest headset port: Perfect Dark. To provide: the NTSC ROM of the game (.z64), chosen in the port."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "Alex-LeTux",
+  "links": {
+    "repo": "https://github.com/Alex-LeTux/perfect_dark_VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Alex-LeTux/perfect_dark_VR"
+    },
+    "assetPattern": "Perfect_Dark_VR_Standalone_NTSC_v*.apk",
+    "packageName": "com.perfectdark.port",
+    "signerSha256": "b14def147527f5f5c1237f5849e9ac84e9aa7897182bdad80eb9235050975548"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur Perfect_Dark_VR_Standalone_NTSC_v2.1.apk (release v2.1). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Clé de débogage Android. LauncherActivity : files/data/pd.ntsc-final.z64 confirmé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/perfect-dark-vr/cover.jpg",
+      "sha256": "a7296fc8645a2fa4b657a1a7e5ae9c3f912de0d43b3ecdea412ce26a99f8c327",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/perfect-dark-vr/icon.png",
+      "sha256": "3cc711624a993a50aed42f43873c0be4a5d76aef2b08b58da29e91f635b17c8a",
+      "width": 432,
+      "height": 432
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "label": {
+          "fr": "ROM NTSC (.z64)",
+          "en": "NTSC ROM (.z64)"
+        },
+        "platform": "pc-other",
+        "filenamePattern": "(?i).*\\.(z64)$"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  }
+}

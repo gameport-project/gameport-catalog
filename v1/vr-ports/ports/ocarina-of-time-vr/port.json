@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "ocarina-of-time-vr",
+  "revision": 1,
+  "name": "Ocarina of Time VR",
+  "summary": {
+    "fr": "Ocarina of Time sur casque Quest.",
+    "en": "Ocarina of Time on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Ocarina of Time. À fournir : le dump de ta cartouche.",
+    "en": "A Quest headset port: Ocarina of Time. You provide: the dump of your cartridge."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "gibranfelix",
+  "links": {
+    "repo": "https://github.com/gibranfelix/oot-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "gibranfelix/oot-vr"
+    },
+    "assetPattern": "oot-vr-v*-beta.apk",
+    "packageName": "org.oot.vr",
+    "signerSha256": "4f7d0b2bf273e311d7bd5974f2c6be1ff9083caafd667f6546eb509cc685f220"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur oot-vr-v0.9.9-beta.apk (release v0.9.9-beta). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. SetupActivity : sélecteur de fichier confirmé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/ocarina-of-time-vr/cover.jpg",
+      "sha256": "168ce67674c693c055cc6908f28e344e5e40983401a256bdcd86d65eb4992ab9",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "label": {
+          "fr": "Le dump de ta cartouche",
+          "en": "The dump of your cartridge"
+        },
+        "platform": "pc-other",
+        "filenamePattern": "(?i).*\\.(z64)$"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  }
+}

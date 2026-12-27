@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "mareshine-quest",
+  "revision": 1,
+  "name": "Mareshine Quest",
+  "summary": {
+    "fr": "Super Mario Sunshine en réalité virtuelle, à partir d'un disque GameCube.",
+    "en": "Super Mario Sunshine in virtual reality, from a GameCube disc."
+  },
+  "description": {
+    "fr": "Port fondé sur la décompilation, avec modes fenêtre, diorama et immersif. Il demande le disque nord-américain (GMSE01, révision 0).",
+    "en": "A port based on the decompilation, with window, diorama and immersive modes. It needs the North American disc (GMSE01, revision 0)."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "Trastorillo",
+  "links": {
+    "repo": "https://github.com/Trastorillo/mareshinequest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Testé sur Quest 3.",
+        "en": "Tested on Quest 3."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Trastorillo/mareshinequest"
+    },
+    "assetPattern": "mareshine-*.apk",
+    "packageName": "io.github.them3dium.mareshine.quest",
+    "signerSha256": "1494b682246beb522e51e37accbca1d606a744c308ff77b4b274c28168291fd4"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "disc",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.iso$",
+        "label": {
+          "fr": "Disque Super Mario Sunshine (GMSE01)",
+          "en": "Super Mario Sunshine disc (GMSE01)"
+        },
+        "platform": "gamecube"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Dans le port : Settings → Game → Disc image.",
+        "en": "In the port: Settings → Game → Disc image."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Nom de paquet et empreinte du certificat relevés sur l'APK mareshine-2.5.1.apk (release v2.5.1-quest), somme SHA-256 identique à celle de la release : à confirmer par une seconde source. Signé avec une clé de débogage Android : la signature peut changer d'une release à l'autre. Code : sélecteur et recherche de /sdcard/Download/GMSE01.iso confirmés. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/mareshine-quest/cover.jpg",
+      "sha256": "db441328c95dac3f0e65dac7efe5438e11e71ea9460d8a5df69a05554a6379a7",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/mareshine-quest/icon.png",
+      "sha256": "97264f180d048e366b70fc38af0b75785be55cbff374e8796d3ae87055677479",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "wakerquest",
+  "revision": 1,
+  "name": "WakerQuest",
+  "summary": {
+    "fr": "The Wind Waker sur Quest, à partir d'un disque GameCube européen.",
+    "en": "The Wind Waker on Quest, from a European GameCube disc."
+  },
+  "description": {
+    "fr": "Port natif issu de la décompilation, en écran 3D géant ou diorama. Il demande le disque européen GZLP01, révision 0 (.iso, .ciso ou .nkit.iso, pas .rvz).",
+    "en": "A native port from the decompilation, on a giant 3D screen or as a diorama. It needs the European disc GZLP01, revision 0 (.iso, .ciso or .nkit.iso, not .rvz)."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "Trastorillo",
+  "license": "MIT",
+  "links": {
+    "repo": "https://github.com/Trastorillo/wakerquest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Trastorillo/wakerquest"
+    },
+    "assetPattern": "WakerQuest-*.apk",
+    "packageName": "io.github.wakerquest",
+    "signerSha256": "1494b682246beb522e51e37accbca1d606a744c308ff77b4b274c28168291fd4"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "disc",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(iso|ciso)$",
+        "label": {
+          "fr": "Disque The Wind Waker (GZLP01)",
+          "en": "The Wind Waker disc (GZLP01)"
+        },
+        "platform": "gamecube"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier l'image dans Download, puis la choisir dans le port.",
+        "en": "Copy the image to Download, then choose it in the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Nom de paquet et empreinte du certificat relevés sur l'APK WakerQuest-2.61.apk (release v2.61), somme SHA-256 identique à celle de la release : à confirmer par une seconde source. Signé avec une clé de débogage Android : la signature peut changer d'une release à l'autre. Code (DiscCheck.java) et ressource game_id de l'APK : disque GZLP01 seulement, copié en files/GZLP01.iso par le sélecteur. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/wakerquest/cover.jpg",
+      "sha256": "2747f19c242d449a4e0cbe9c43c750d5d674009ae60df5783f012861940d2486",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

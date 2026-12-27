@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "re-code-veronica-x-vr",
+  "revision": 1,
+  "name": "Resident Evil Code: Veronica X VR",
+  "summary": {
+    "fr": "Resident Evil Code: Veronica X sur casque Quest.",
+    "en": "Resident Evil Code: Veronica X on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : Resident Evil Code: Veronica X. À fournir : ton disque PS2 (SLUS-20184).",
+    "en": "A Quest headset port: Resident Evil Code: Veronica X. You provide: your PS2 disc (SLUS-20184)."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "neto1495mn-sudo",
+  "links": {
+    "repo": "https://github.com/neto1495mn-sudo/recvx-enhanced-port-pcvr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "neto1495mn-sudo/recvx-enhanced-port-pcvr"
+    },
+    "assetPattern": "RE-Code-Veronica-X-VR-v*.apk",
+    "packageName": "org.recvx.vr",
+    "signerSha256": "41b646e57ea78ba187209d6a0118dc12e4c5e2d816d061141b3b6edc5f6e1b3f"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-27",
+    "notes": "Paquet et signature relevés sur RE-Code-Veronica-X-VR-v1.5.2.apk (release v1.5.2). Vérifier que assetPattern ne prend qu'un fichier et que c'est la bonne variante. Clé de débogage Android. Code : import d'une image disque choisie. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/re-code-veronica-x-vr/cover.jpg",
+      "sha256": "d8cbaf05719bd1beedf06e0dbe52b718307218ec338d83f34277740cb755924d",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/re-code-veronica-x-vr/icon.png",
+      "sha256": "e1ebbb7bbb40a4e2dcd2e74920d5d7381e9db34625a9db4adb2dc1fbad53f4c2",
+      "width": 256,
+      "height": 256
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "label": {
+          "fr": "Ton disque PS2 (SLUS-20184)",
+          "en": "Your PS2 disc (SLUS-20184)"
+        },
+        "platform": "pc-other",
+        "filenamePattern": "(?i).*\\.(iso)$"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  }
+}
