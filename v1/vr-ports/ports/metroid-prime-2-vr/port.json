@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "metroid-prime-2-vr",
+  "revision": 1,
+  "name": "PrimedGun Echoes (Metroid Prime 2 VR)",
+  "summary": {
+    "fr": "Metroid Prime 2: Echoes en réalité virtuelle.",
+    "en": "Metroid Prime 2: Echoes in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Metroid Prime 2: Echoes. À fournir : l'image du disque américain G2ME01, choisie dans le port. Le disque européen est expérimental. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Metroid Prime 2: Echoes. Needed: the USA disc image G2ME01, chosen in the port. The European disc is experimental. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "iChris4",
+  "links": {
+    "repo": "https://github.com/iChris4/MetroidPrime2PortVR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "iChris4/MetroidPrime2PortVR"
+    },
+    "assetPattern": "PrimedGunEchoes-v*-Quest.apk",
+    "packageName": "org.primedgun.echoes",
+    "signerSha256": "6b73e68cee5ab38944ef2917473f075d92f09061fccc3deeff416497363ee8f7"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(iso|gcm|rvz|wia|ciso|wbfs)$",
+        "label": {
+          "fr": "Disque de Metroid Prime 2: Echoes, USA (G2ME01)",
+          "en": "Metroid Prime 2: Echoes disc, USA (G2ME01)"
+        },
+        "platform": "gamecube"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier l'image dans Download, puis dans le port : « Select Game ».",
+        "en": "Copy the image to Download, then in the port: “Select Game”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Le motif ne prenait que les versions beta.4, des pré-versions. Dernière version publiée : v1.0.0-alpha.3. Même paquet et même signature. README : G2ME01 testé, PAL expérimental. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/metroid-prime-2-vr/cover.jpg",
+      "sha256": "2ce0b0567be698cbbaeb9e616894340405781b543f6ce7419fc7e87fafc0bc68",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

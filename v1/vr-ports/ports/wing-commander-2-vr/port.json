@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Wing Commander II VR",
   "summary": {
-    "fr": "Wing Commander II sur casque Quest.",
+    "fr": "Wing Commander II en réalité virtuelle.",
     "en": "Wing Commander II on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Wing Commander II. À fournir : WC2.EXE et le dossier GAMEDAT de la version DOS.",
-    "en": "A Quest headset port: Wing Commander II. You provide: WC2.EXE and the GAMEDAT folder of the DOS version."
+    "fr": "Port en réalité virtuelle de Wing Commander II. À fournir : WC2.EXE et le dossier GAMEDAT de la version DOS.",
+    "en": "A virtual reality port of Wing Commander II. Needed: WC2.EXE and the GAMEDAT folder of the DOS version."
   },
   "category": "decomp",
   "status": "beta",

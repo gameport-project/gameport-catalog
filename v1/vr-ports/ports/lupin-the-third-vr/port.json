@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "lupin-the-third-vr",
+  "revision": 1,
+  "name": "Lupin the Third: The Shooting VR",
+  "summary": {
+    "fr": "Lupin the Third: The Shooting en réalité virtuelle.",
+    "en": "Lupin the Third: The Shooting in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Lupin the Third: The Shooting. À fournir : lupinshoo.zip et lupinshoo/gds-0018.chd, le jeu arcade, dans Download. Il faut aussi naomi.zip, le BIOS NAOMI, dans Download. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Lupin the Third: The Shooting. Needed: lupinshoo.zip and lupinshoo/gds-0018.chd, the arcade game set, in Download. It also needs naomi.zip, the NAOMI BIOS, in Download. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "vr4all-standalone",
+  "links": {
+    "repo": "https://github.com/vr4all-standalone/lupin-the-third-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "vr4all-standalone/lupin-the-third-vr"
+    },
+    "assetPattern": "lupin-the-third-vr-quest.apk",
+    "packageName": "com.vrlightgunhub.lupin",
+    "signerSha256": "a293e4f11a4c139a9b5dc5d6d84081c887f8a98d5fc62951e517551775479e61"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^(lupinshoo|naomi)\\.zip$|^gds-0018\\.chd$",
+        "label": {
+          "fr": "lupinshoo.zip et lupinshoo/gds-0018.chd, le jeu arcade, dans Download",
+          "en": "lupinshoo.zip and lupinshoo/gds-0018.chd, the arcade game set, in Download"
+        },
+        "platform": "arcade"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download"
+    },
+    "verify": [
+      {
+        "path": "lupinshoo.zip"
+      },
+      {
+        "path": "lupinshoo/gds-0018.chd"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "LupinFiles et LupinStartStatusTest : Download/lupinshoo.zip (avec 317-0325-jpn.pic), Download/lupinshoo/gds-0018.chd et Download/naomi.zip. Le README dit que le port n'a pas été essayé sur un vrai casque. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/lupin-the-third-vr/cover.jpg",
+      "sha256": "82afd5e30d486c34bbea5c643ebc34b4a109fc96dc2d364ea3871ccbfb5209a3",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/lupin-the-third-vr/icon.png",
+      "sha256": "df949197e313c39a0cac82e8960a2721d1f54d4c4682493e322d7db964715275",
+      "width": 144,
+      "height": 144
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "star-wars-arcade-vr",
+  "revision": 1,
+  "name": "Star Wars Arcade VR (Atari 1983)",
+  "summary": {
+    "fr": "Star Wars (arcade, 1983) en réalité virtuelle.",
+    "en": "Star Wars (arcade, 1983) in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Star Wars (arcade, 1983). À fournir : starwars.zip, le jeu arcade, laissé en .zip. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Star Wars (arcade, 1983). Needed: starwars.zip, the arcade game set, left as a .zip. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "cyberheater",
+  "links": {
+    "repo": "https://github.com/cyberheater/Quest-SWVR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest",
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la première Quest et la Quest 3.",
+        "en": "Tried by the author on the first Quest and the Quest 3."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "cyberheater/Quest-SWVR"
+    },
+    "assetPattern": "StarWarsQuest.apk",
+    "packageName": "com.cyberheater.starwars",
+    "signerSha256": "1cace8b0142cefef148eb306212a94ed74ef9ef9ba8815e666208cb91179d485"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^starwars\\.zip$",
+        "label": {
+          "fr": "starwars.zip, le jeu arcade",
+          "en": "starwars.zip, the arcade game set"
+        },
+        "platform": "arcade"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/com.cyberheater.starwars/files"
+    },
+    "verify": [
+      {
+        "path": "starwars.zip"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Le port doit avoir été lancé une fois pour créer son dossier.",
+        "en": "The port must have been started once to create its folder."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le programme d'Atari traduit en C à partir des ROM (README lignes 8-9, libstarwars.so), sans les ROM. README lignes 17 et 31-40 : starwars.zip tel quel dans Android/data/com.cyberheater.starwars/files. C'est un fichier, pas un dossier. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/star-wars-arcade-vr/cover.jpg",
+      "sha256": "7f1d63944c2f7fc45851a8e6e518b80e38e6c8477563896cbc75acfb596334f8",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/star-wars-arcade-vr/icon.png",
+      "sha256": "6c421d3a667d0622965f99b964829423f49b474dd0fb078261d31dc50ce8f56b",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "ultima-4-vr",
+  "revision": 1,
+  "name": "Ultima IV VR (ANKH-VR)",
+  "summary": {
+    "fr": "Ultima IV en réalité virtuelle.",
+    "en": "Ultima IV in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle d'Ultima IV. À fournir : les fichiers de la version DOS d'Ultima IV, dans un dossier u4. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Ultima IV. Needed: the files of the DOS version of Ultima IV, in a u4 folder. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "plaidpants",
+  "links": {
+    "repo": "https://github.com/plaidpants/ANKH-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest",
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "plaidpants/ANKH-VR"
+    },
+    "assetPattern": "ANHK-VR.apk",
+    "packageName": "com.SwivelChairGames.ANKHVR",
+    "signerSha256": "1193e742f46e327d8b6c4f08d65e31f2468355de5a38f50a08efb5824cfb09b1"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Dossier d'Ultima IV (version DOS)",
+          "en": "Ultima IV folder (DOS version)"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "AVATAR.EXE"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/com.SwivelChairGames.ANKHVR/files/u4"
+    },
+    "verify": [
+      {
+        "path": "AVATAR.EXE"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Le port doit avoir été lancé une fois pour créer son dossier.",
+        "en": "The port must have been started once to create its folder."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 60-62 : Android/data/com.SwivelChairGames.ANKHVR/files/u4/AVATAR.EXE avec les autres fichiers du jeu. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/ultima-4-vr/cover.jpg",
+      "sha256": "b99c1d9ae456d9c0863bd0d003285a01f57703f1c74b18704ab56b648d2f7368",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/ultima-4-vr/icon.png",
+      "sha256": "43eea2605afc97c49c9439aeca4d3a1da0ad9c23bf31d26f6ce9fb35222d6b5a",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

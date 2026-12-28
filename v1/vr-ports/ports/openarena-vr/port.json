@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "OpenArena VR",
   "summary": {
-    "fr": "OpenArena sur casque Quest.",
+    "fr": "OpenArena en réalité virtuelle.",
     "en": "OpenArena on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : OpenArena. Aucun fichier de jeu à copier à la main.",
-    "en": "A Quest headset port: OpenArena. No game file to copy by hand."
+    "fr": "Port en réalité virtuelle d'OpenArena. Aucun fichier de jeu à copier à la main.",
+    "en": "A virtual reality port of OpenArena. No game file to copy by hand."
   },
   "category": "source-port",
   "status": "released",

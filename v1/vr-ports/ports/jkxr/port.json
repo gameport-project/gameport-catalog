@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "JKXR (Star Wars Jedi Knight II: Jedi Outcast)",
   "summary": {
-    "fr": "Jedi Outcast et Jedi Academy sur casque Quest.",
+    "fr": "Jedi Outcast et Jedi Academy en réalité virtuelle.",
     "en": "Jedi Outcast and Jedi Academy on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Jedi Outcast et Jedi Academy. À fournir : les assets*.pk3 (JK2/base, JK3/base).",
-    "en": "A Quest headset port: Jedi Outcast and Jedi Academy. You provide: the assets*.pk3 files (JK2/base, JK3/base)."
+    "fr": "Port en réalité virtuelle de Jedi Outcast et Jedi Academy. À fournir : les assets*.pk3 (JK2/base, JK3/base).",
+    "en": "A virtual reality port of Jedi Outcast and Jedi Academy. Needed: the assets*.pk3 files (JK2/base, JK3/base)."
   },
   "category": "source-port",
   "status": "released",

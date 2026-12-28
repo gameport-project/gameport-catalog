@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "virtua-cop-2-vr",
+  "revision": 1,
+  "name": "Virtua Cop 2 VR",
+  "summary": {
+    "fr": "Virtua Cop 2 en réalité virtuelle.",
+    "en": "Virtua Cop 2 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Virtua Cop 2. À fournir : vcop2.zip et segabill.zip, le jeu arcade, dans Download. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Virtua Cop 2. Needed: vcop2.zip and segabill.zip, the arcade game set, in Download. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "vr4all-standalone",
+  "links": {
+    "repo": "https://github.com/vr4all-standalone/vcop2-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "vr4all-standalone/vcop2-vr"
+    },
+    "assetPattern": "vcop2-vr-quest.apk",
+    "packageName": "com.vrlightgunhub.vcop2",
+    "signerSha256": "7aa31c9b99daee38365c8e13e3e66b8d7345fcaf03e3881f9cf3b40658005ad9"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^(vcop2|segabill)\\.zip$",
+        "label": {
+          "fr": "vcop2.zip et segabill.zip, le jeu arcade, dans Download",
+          "en": "vcop2.zip and segabill.zip, the arcade game set, in Download"
+        },
+        "platform": "arcade"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download"
+    },
+    "verify": [
+      {
+        "path": "vcop2.zip"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README ligne 49 et SetupActivity.java:127 : /sdcard/Download, vcop2.zip et segabill.zip. APK : quest3 et quest3s. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/virtua-cop-2-vr/cover.jpg",
+      "sha256": "d5626b676beb8ce34ba99aa06a78ff91bc3dbce46574b4a9815939d15b331636",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

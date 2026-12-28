@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "primedgun",
+  "revision": 1,
+  "name": "PrimedGun (Metroid Prime VR)",
+  "summary": {
+    "fr": "Metroid Prime en réalité virtuelle.",
+    "en": "Metroid Prime in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Metroid Prime. À fournir : l'image du disque américain GM8E01, version 1.00 à 1.02, choisie dans le port. Le disque européen est expérimental. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Metroid Prime. Needed: the USA disc image GM8E01, version 1.00 to 1.02, chosen in the port. The European disc is experimental. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "iChris4",
+  "links": {
+    "repo": "https://github.com/iChris4/MetroidPrimePortVR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "iChris4/MetroidPrimePortVR"
+    },
+    "assetPattern": "PrimedGun-v*-Quest.apk",
+    "packageName": "org.primedgun.v2",
+    "signerSha256": "6b73e68cee5ab38944ef2917473f075d92f09061fccc3deeff416497363ee8f7"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(iso|gcm|nkit|rvz|ciso|wbfs)$",
+        "label": {
+          "fr": "Disque de Metroid Prime, USA (GM8E01)",
+          "en": "Metroid Prime disc, USA (GM8E01)"
+        },
+        "platform": "gamecube"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier l'image dans Download, puis dans le port : « Select Game ».",
+        "en": "Copy the image to Download, then in the port: “Select Game”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'ancien dépôt Nobbie248/PrimedGun n'a plus de fichier dans sa dernière version. Le projet continue dans iChris4/MetroidPrimePortVR, qui n'a que des pré-versions (v2.0.0-beta.11). README : essayé par l'auteur sur Quest 3. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/primedgun/cover.jpg",
+      "sha256": "c57870c5b503bbacd1361f2e5cba0825df16619de26546ae952e1fd855caac81",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

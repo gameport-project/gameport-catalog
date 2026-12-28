@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "daytona-usa-vr",
+  "revision": 1,
+  "name": "Daytona USA VR (Port0r)",
+  "summary": {
+    "fr": "Daytona USA en réalité virtuelle.",
+    "en": "Daytona USA in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Daytona USA. À fournir : daytona.zip et model1io.zip (MAME 0.289), le jeu arcade, dans Download. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Daytona USA. Needed: daytona.zip and model1io.zip (MAME 0.289), the arcade game set, in Download. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "jacquesdupontd (Port0r)",
+  "links": {
+    "repo": "https://github.com/jacquesdupontd/port0r"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "jacquesdupontd/port0r"
+    },
+    "assetPattern": "Port0r-DaytonaUSAVR-v*-quest3.apk",
+    "packageName": "io.port0r.daytona",
+    "signerSha256": "b46d8e344201ef9064ebbfb34214006dd4e1773df703e3b2cf04735e1215d28c"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^(daytona|model1io)\\.zip$",
+        "label": {
+          "fr": "daytona.zip et model1io.zip (MAME 0.289), le jeu arcade, dans Download",
+          "en": "daytona.zip and model1io.zip (MAME 0.289), the arcade game set, in Download"
+        },
+        "platform": "arcade"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download"
+    },
+    "verify": [
+      {
+        "path": "daytona.zip"
+      },
+      {
+        "path": "model1io.zip"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 353-392 et 659-664 : daytona.zip et model1io.zip, ensembles MAME 0.289, dans Download, zips non extraits. Paquet et signature relevés sur l'APK Port0r-DaytonaUSAVR-v*-quest3.apk. Le dépôt sert plusieurs jeux et sa dernière version peut être celle d'un autre. L'APK ne contient aucune ROM (liste des fichiers lue). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/daytona-usa-vr/cover.jpg",
+      "sha256": "0b4ce16e64e62725add97e9dcc8b559bc202b51d1bcbce7c9ca54d82ad2ce08e",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

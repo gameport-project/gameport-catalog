@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "hotd4-special-vr",
+  "revision": 1,
+  "name": "The House of the Dead 4 Special VR",
+  "summary": {
+    "fr": "The House of the Dead 4 Special en réalité virtuelle.",
+    "en": "The House of the Dead 4 Special in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de The House of the Dead 4 Special. À fournir : les dossiers elf et fs du jeu arcade. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of The House of the Dead 4 Special. Needed: the elf and fs folders of the arcade game. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "lialan",
+  "links": {
+    "repo": "https://github.com/lialan/lindbergh-recomp-ports"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "lialan/lindbergh-recomp-ports"
+    },
+    "assetPattern": "HouseOfTheDead4SpecialVR-v*-quest3.apk",
+    "packageName": "org.lindbergh.hotd4sp.vr",
+    "signerSha256": "1fb87eb89fa4685a09d3a6aacc23ec593daf771218bc7ddcc4badb566a17ee8f"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "include": [
+          "elf/**",
+          "fs/**"
+        ],
+        "required": true,
+        "label": {
+          "fr": "Dossiers elf et fs du jeu",
+          "en": "elf and fs folders of the game"
+        },
+        "platform": "arcade",
+        "keyFiles": [
+          "elf/hod4M.elf"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/HouseOfTheDead4Special"
+    },
+    "verify": [
+      {
+        "path": "elf/hod4M.elf"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. Le motif, le paquet et la signature étaient ceux de Ghost Squad Evolution. Relevés sur HouseOfTheDead4SpecialVR-v0.4.0-quest3.apk. README lignes 91-93 : elf et fs dans /sdcard/HouseOfTheDead4Special. docs/QUEST-RELEASE.md lignes 87 et 103 : elf/hod4M.elf. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/hotd4-special-vr/cover.jpg",
+      "sha256": "c4435dd126d0b1903f969fb4d9b4a0c3d2cb4a2e865f1e00a38734e546c8bff2",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/hotd4-special-vr/icon.png",
+      "sha256": "fefc8644a3d41fc781f98d36439bd0f1ae5313c2ff968686820007af52668702",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Urban Terror VR",
   "summary": {
-    "fr": "Urban Terror sur casque Quest.",
+    "fr": "Urban Terror en réalité virtuelle.",
     "en": "Urban Terror on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Urban Terror. Aucun fichier de jeu à copier à la main.",
-    "en": "A Quest headset port: Urban Terror. No game file to copy by hand."
+    "fr": "Port en réalité virtuelle d'Urban Terror. Aucun fichier de jeu à copier à la main.",
+    "en": "A virtual reality port of Urban Terror. No game file to copy by hand."
   },
   "category": "source-port",
   "status": "released",

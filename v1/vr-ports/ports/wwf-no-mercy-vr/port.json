@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "wwf-no-mercy-vr",
+  "revision": 1,
+  "name": "WWF No Mercy VR",
+  "summary": {
+    "fr": "WWF No Mercy en réalité virtuelle.",
+    "en": "WWF No Mercy in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de WWF No Mercy. À fournir : la ROM américaine, Rev A du jeu, choisie dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of WWF No Mercy. Needed: the USA, Rev A ROM of the game, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "VistaLargaGames",
+  "links": {
+    "repo": "https://github.com/VistaLargaGames/WWF-No-Mercy-Quest-3-Standalone-"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "VistaLargaGames/WWF-No-Mercy-Quest-3-Standalone-"
+    },
+    "assetPattern": "WWFNoMercyVR-Quest.apk",
+    "packageName": "com.nomercyrecomp.questvr",
+    "signerSha256": "3abdceae041e003a7e8c90564fae66ae0300bcfe1d16411df295efb13fca8593"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(z64|n64|v64)$",
+        "label": {
+          "fr": "ROM de WWF No Mercy, américaine, Rev A",
+          "en": "WWF No Mercy ROM, USA, Rev A"
+        },
+        "platform": "n64"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier la ROM dans Download, puis la choisir dans la fenêtre de démarrage du port.",
+        "en": "Copy the ROM to Download, then choose it in the start window of the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README : ROM USA Rev A choisie dans le port. APK : quest2, questpro, quest3, quest3s, le README ne nomme que la Quest 3. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/wwf-no-mercy-vr/cover.jpg",
+      "sha256": "612895ff8b1549eab5cd6cbb4596e7ed84070f7e7b8566bb023851a828c5489c",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/wwf-no-mercy-vr/icon.png",
+      "sha256": "f1f072cf46e1450c8475515afb0a3fbe329691a93f5881644a478126aeef22d5",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

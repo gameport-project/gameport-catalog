@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "xwing-revival-vr",
+  "revision": 1,
+  "name": "X-Wing Revival VR",
+  "summary": {
+    "fr": "X-Wing Revival en réalité virtuelle.",
+    "en": "X-Wing Revival in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de X-Wing Revival. Il n'y a aucun fichier de jeu à fournir. Le premier lancement décompresse environ 310 Mo. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of X-Wing Revival. There is no game file to bring. The first start unpacks about 310 MB. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/X-Wing-Revival-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "models": [
+        "PICO 4",
+        "PICO 4 Ultra",
+        "PICO Neo 3"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/X-Wing-Revival-VR"
+    },
+    "assetPattern": "X-Wing-Revival-VR-v*-full.apk",
+    "packageName": "com.bilko.xwingrevivalvr",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "QUEST-VR.md lignes 12-30 : jeu de fans, données dans l'APK, décompressées dans /sdcard/XWingRevival. Pico non essayé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/xwing-revival-vr/cover.jpg",
+      "sha256": "5ad3356b8130a74ee2281fafc39e023816f85aa861378fdb4a425fc3ba81f22c",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/xwing-revival-vr/icon.png",
+      "sha256": "dba24a79b0af90f6c1ac22fb8e18854c69c38919a7fdfa16cc2246df0d2a8656",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

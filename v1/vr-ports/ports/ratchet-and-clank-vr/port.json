@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Ratchet & Clank VR",
   "summary": {
-    "fr": "Ratchet & Clank sur casque Quest.",
+    "fr": "Ratchet & Clank en réalité virtuelle.",
     "en": "Ratchet & Clank on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Ratchet & Clank. À fournir : ton disque PS2.",
-    "en": "A Quest headset port: Ratchet & Clank. You provide: your PS2 disc."
+    "fr": "Port en réalité virtuelle de Ratchet & Clank. À fournir : le disque PS2.",
+    "en": "A virtual reality port of Ratchet & Clank. Needed: the PS2 disc."
   },
   "category": "decomp",
   "status": "beta",
@@ -63,10 +63,10 @@
         "type": "user-file",
         "required": true,
         "label": {
-          "fr": "Ton disque PS2",
-          "en": "Your PS2 disc"
+          "fr": "Le disque PS2",
+          "en": "The PS2 disc"
         },
-        "platform": "pc-other",
+        "platform": "ps2",
         "filenamePattern": "(?i).*\\.(iso)$"
       }
     ],

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "avp-vr",
+  "revision": 1,
+  "name": "Aliens Versus Predator VR",
+  "summary": {
+    "fr": "Aliens Versus Predator Gold Edition en réalité virtuelle.",
+    "en": "Aliens Versus Predator Gold Edition in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle d'Aliens Versus Predator Gold Edition. À fournir : les fichiers de l'édition Gold ou Classic 2000, avec tous les noms en minuscules. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Aliens Versus Predator Gold Edition. Needed: the files of the Gold Edition or Classic 2000, with every name in lower case. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "released",
+  "author": "Bassquake",
+  "license": "GPL-3.0",
+  "links": {
+    "repo": "https://github.com/Bassquake/Aliens-Versus-Predator-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Bassquake/Aliens-Versus-Predator-VR"
+    },
+    "assetPattern": "avpvr-*-quest-arm64-v8a-release.apk",
+    "packageName": "com.bassquake.quest.avpvr",
+    "signerSha256": "10a4564661b41decb2fd604eba17f15cdcfdf098ef451358792a3efe4ad0d75e"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Dossier du jeu, noms en minuscules",
+          "en": "Folder of the game, names in lower case"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/com.bassquake.quest.avpvr/files"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Le port doit avoir été lancé une fois pour créer son dossier.",
+        "en": "The port must have been started once to create its folder."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 17-26 et 50-86, InstallAssets.kt:13-16 : fichiers en minuscules dans Android/data/com.bassquake.quest.avpvr/files. Sur Steam : app 3730. GamePort n'écrit pas dans ce dossier et ne renomme pas en minuscules, la source est donc un dossier à préparer. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/avp-vr/cover.jpg",
+      "sha256": "08032733f05f862bed80ee9dbd10bc066e8fdbbc5e22028b6761f0df3dde220d",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/avp-vr/icon.png",
+      "sha256": "9abba82e37d2cb37ba1c299a1b9b370a6911f3104ae61d832a83ef9c796ed8a3",
+      "width": 512,
+      "height": 512
+    },
+    "hero": {
+      "path": "ports/avp-vr/hero.jpg",
+      "sha256": "743aa0a5273860433bb18f3c720557d447affe878ff41083907f6c289abdaad0",
+      "width": 1280,
+      "height": 720
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

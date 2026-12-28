@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "FreeSpace 2 VR",
   "summary": {
-    "fr": "FreeSpace 2 sur casque Quest.",
+    "fr": "FreeSpace 2 en réalité virtuelle.",
     "en": "FreeSpace 2 on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : FreeSpace 2. À fournir : les fichiers de FreeSpace 2.",
-    "en": "A Quest headset port: FreeSpace 2. You provide: the FreeSpace 2 files."
+    "fr": "Port en réalité virtuelle de FreeSpace 2. À fournir : les fichiers de FreeSpace 2.",
+    "en": "A virtual reality port of FreeSpace 2. Needed: the FreeSpace 2 files."
   },
   "category": "source-port",
   "status": "beta",

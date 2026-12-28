@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "daggerfall-unity-vr",
+  "revision": 1,
+  "name": "Daggerfall Unity VR (Quest 3)",
+  "summary": {
+    "fr": "The Elder Scrolls II: Daggerfall en réalité virtuelle.",
+    "en": "The Elder Scrolls II: Daggerfall in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de The Elder Scrolls II: Daggerfall. À fournir : le dossier arena2 de la version DOS, un jeu gratuit sur Steam et GOG. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of The Elder Scrolls II: Daggerfall. Needed: the arena2 folder of the DOS version, a free game on Steam and GOG. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "rwcrosk-arch",
+  "links": {
+    "repo": "https://github.com/rwcrosk-arch/dfu-quest3"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "rwcrosk-arch/dfu-quest3"
+    },
+    "assetPattern": "DFU-Quest3VR-beta*.apk",
+    "packageName": "com.dfworkshop.dfuquest3",
+    "signerSha256": "203767d53d3b5d8e41a5df04273817334b9464c200d16dafa437217fca1172c7"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Dossier arena2 de Daggerfall",
+          "en": "arena2 folder of Daggerfall"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/com.dfworkshop.dfuquest3/files/Daggerfall/arena2"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 114-120 : Android/data/com.dfworkshop.dfuquest3/files/Daggerfall/arena2. Motif élargi. Seule une pré-version existe. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/daggerfall-unity-vr/cover.jpg",
+      "sha256": "b3ac1854d080cbd641978bfb5e9c71e134955c9b8c28fdc94581bb732548f153",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/daggerfall-unity-vr/icon.png",
+      "sha256": "7c494e7934c4fe7e690fd9df58cff73df78c4428f62a103733fdd2d3aa547a6c",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

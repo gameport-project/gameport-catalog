@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "black-vr",
+  "revision": 1,
+  "name": "Black VR",
+  "summary": {
+    "fr": "Black (Xbox) en réalité virtuelle.",
+    "en": "Black (Xbox) in virtual reality."
+  },
+  "description": {
+    "fr": "Version VR du port recompilé de Black. Il demande une image .iso (USA ou Europe) ou default.xbe avec ses dossiers. Désinstaller l'application supprime aussi les sauvegardes. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "The VR version of the recompiled Black port. It needs an .iso image (USA or Europe) or default.xbe with its folders. Uninstalling the app also deletes the saves. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "Bassquake",
+  "license": "MIT",
+  "links": {
+    "repo": "https://github.com/Bassquake/Black-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Bassquake/Black-VR"
+    },
+    "assetPattern": "black-vr-*-quest-arm64-v8a-release.apk",
+    "packageName": "com.bassquake.black.vr",
+    "signerSha256": "41b52ea338712467fd23b17744d1ef4459d70864769699148110de02c1c36fee"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "disc",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.iso$",
+        "label": {
+          "fr": "Black Xbox (USA ou Europe)",
+          "en": "Black Xbox (USA or Europe)"
+        },
+        "platform": "xbox"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/com.bassquake.black.vr/files/assets"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Le port doit avoir été lancé une fois pour créer son dossier.",
+        "en": "The port must have been started once to create its folder."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README lignes 31-39 et BlackActivity.java:236-246 : la version Quest ne lit que files/assets de l'application. Image .iso ou default.xbe avec ses dossiers. README lignes 31-34 : un premier lancement crée le dossier. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/black-vr/cover.jpg",
+      "sha256": "fa482ec9f17ab59591066671f86bd320b0fde3076e39d113901c9e25c7f3fdd7",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/black-vr/icon.png",
+      "sha256": "1712ee05d3545085011dd1d95aa0338e8f4e9cee69ee5bcb3905f05fb4e9d1e6",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

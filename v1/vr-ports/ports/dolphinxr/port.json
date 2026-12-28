@@ -8,8 +8,8 @@
     "en": "GameCube and Wii emulator in virtual reality."
   },
   "description": {
-    "fr": "Fork de Dolphin avec rendu VR, suivi de la tête et contrôleurs. Il lit les images de tes propres jeux GameCube et Wii.",
-    "en": "A Dolphin fork with VR rendering, head tracking and controllers. It reads images of your own GameCube and Wii games."
+    "fr": "Fork de Dolphin avec rendu VR, suivi de la tête et contrôleurs. Il lit les images de jeux GameCube et Wii.",
+    "en": "A Dolphin fork with VR rendering, head tracking and controllers. It reads images of GameCube and Wii games."
   },
   "category": "emulator",
   "status": "beta",

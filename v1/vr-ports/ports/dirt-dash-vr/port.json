@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "dirt-dash-vr",
+  "revision": 1,
+  "name": "Dirt Dash VR (Port0r)",
+  "summary": {
+    "fr": "Dirt Dash en réalité virtuelle.",
+    "en": "Dirt Dash in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Dirt Dash. À fournir : dirtdash.zip et namcoc71.zip (MAME 0.289), le jeu arcade, dans Download. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Dirt Dash. Needed: dirtdash.zip and namcoc71.zip (MAME 0.289), the arcade game set, in Download. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "jacquesdupontd (Port0r)",
+  "links": {
+    "repo": "https://github.com/jacquesdupontd/port0r"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "jacquesdupontd/port0r"
+    },
+    "assetPattern": "Port0r-DirtDashVR-v*-quest3.apk",
+    "packageName": "io.port0r.dirtdash",
+    "signerSha256": "b46d8e344201ef9064ebbfb34214006dd4e1773df703e3b2cf04735e1215d28c"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^(dirtdash|namcoc71)\\.zip$",
+        "label": {
+          "fr": "dirtdash.zip et namcoc71.zip (MAME 0.289), le jeu arcade, dans Download",
+          "en": "dirtdash.zip and namcoc71.zip (MAME 0.289), the arcade game set, in Download"
+        },
+        "platform": "arcade"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download"
+    },
+    "verify": [
+      {
+        "path": "dirtdash.zip"
+      },
+      {
+        "path": "namcoc71.zip"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 353-392 et 659-664 : dirtdash.zip et namcoc71.zip, ensembles MAME 0.289, dans Download, zips non extraits. Paquet et signature relevés sur l'APK Port0r-DirtDashVR-v*-quest3.apk. Le dépôt sert plusieurs jeux et sa dernière version peut être celle d'un autre. L'APK ne contient aucune ROM (liste des fichiers lue). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/dirt-dash-vr/cover.jpg",
+      "sha256": "7971c1c28b62f4f8e97e8947d4aae0e6c4d1c0ff7e78c13136ecaef7b23aeba4",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

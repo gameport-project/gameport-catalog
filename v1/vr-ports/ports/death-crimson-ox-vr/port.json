@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "death-crimson-ox-vr",
+  "revision": 1,
+  "name": "Death Crimson OX VR",
+  "summary": {
+    "fr": "Death Crimson OX en réalité virtuelle.",
+    "en": "Death Crimson OX in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Death Crimson OX. À fournir : deathcoxj.zip, le jeu arcade, dans Download. Il faut aussi naomi.zip, le BIOS NAOMI, sauf si le jeu le contient déjà. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Death Crimson OX. Needed: deathcoxj.zip, the arcade game set, in Download. It also needs naomi.zip, the NAOMI BIOS, unless the set already holds it. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "vr4all-standalone",
+  "links": {
+    "repo": "https://github.com/vr4all-standalone/death-crimson-ox-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "vr4all-standalone/death-crimson-ox-vr"
+    },
+    "assetPattern": "death-crimson-ox-vr-quest.apk",
+    "packageName": "com.vrlightgunhub.deathcrimsonox",
+    "signerSha256": "a293e4f11a4c139a9b5dc5d6d84081c887f8a98d5fc62951e517551775479e61"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^(deathcoxj|naomi)\\.zip$",
+        "label": {
+          "fr": "deathcoxj.zip, le jeu arcade, dans Download",
+          "en": "deathcoxj.zip, the arcade game set, in Download"
+        },
+        "platform": "arcade"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download"
+    },
+    "verify": [
+      {
+        "path": "deathcoxj.zip"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README : Download/deathcoxj.zip et naomi.zip, sauf si le BIOS est déjà dans deathcoxj.zip. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/death-crimson-ox-vr/cover.jpg",
+      "sha256": "9c40a3fa185c748003eb6ddf244d71c38fcfa4720b8914cbac4d7ac592a27efe",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Quake3Quest",
   "summary": {
-    "fr": "Quake III Arena sur casque Quest.",
+    "fr": "Quake III Arena en réalité virtuelle.",
     "en": "Quake III Arena on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Quake III Arena. À fournir : les pak*.pk3 (baseq3).",
-    "en": "A Quest headset port: Quake III Arena. You provide: the pak*.pk3 files (baseq3)."
+    "fr": "Port en réalité virtuelle de Quake III Arena. À fournir : les pak*.pk3 (baseq3).",
+    "en": "A virtual reality port of Quake III Arena. Needed: the pak*.pk3 files (baseq3)."
   },
   "category": "source-port",
   "status": "beta",

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "descent-3-vr",
+  "revision": 1,
+  "name": "Descent 3 VR",
+  "summary": {
+    "fr": "Descent 3 en réalité virtuelle.",
+    "en": "Descent 3 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Descent 3. À fournir : tous les fichiers .hog de Descent 3 (dont d3.hog) et le dossier missions. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Descent 3. Needed: all the .hog files of Descent 3 (d3.hog among them) and the missions folder. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/Descent3-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/Descent3-VR"
+    },
+    "assetPattern": "Descent3-VR-*.apk",
+    "packageName": "com.descentdevelopers.descent3",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Dossier de Descent 3 (fichiers .hog, missions)",
+          "en": "Folder of Descent 3 (.hog files, missions)"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "d3.hog"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/com.descentdevelopers.descent3/files"
+    },
+    "verify": [
+      {
+        "path": "d3.hog"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Désinstaller le port efface aussi les fichiers du jeu.",
+        "en": "Uninstalling the port also deletes the game files."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "quest/README.md lignes 40-60 : Android/data/com.descentdevelopers.descent3/files, d3.hog au moins. Seule une pré-version existe. Pico jamais essayé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/descent-3-vr/cover.jpg",
+      "sha256": "e2fe46821e4938fc28d506489ce63b7ec8ffe343a26d0a1401b7686b04652bc4",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "rtcwquest",
+  "revision": 1,
+  "name": "RTCWQuest (Return to Castle Wolfenstein)",
+  "summary": {
+    "fr": "Return to Castle Wolfenstein en réalité virtuelle.",
+    "en": "Return to Castle Wolfenstein in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Return to Castle Wolfenstein. À fournir : le dossier Main du jeu, avec ses fichiers .pk3. La démo est incluse. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Return to Castle Wolfenstein. Needed: the Main folder of the game, with its .pk3 files. The demo is included. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "released",
+  "author": "Team Beef",
+  "links": {
+    "repo": "https://github.com/Team-Beef-Studios/RTCWQuest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest",
+        "Quest 2"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "L'application déclare les Quest et Quest 2, les modèles suivants ne sont pas nommés.",
+        "en": "The app declares the Quest and Quest 2, the later models are not named."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Team-Beef-Studios/RTCWQuest"
+    },
+    "assetPattern": "rtcwquest-*.apk",
+    "packageName": "com.drbeef.rtcwquest",
+    "signerSha256": "cb8c4dc47094b956c347c0706ae76798bca2a0e8134ff65f510910a55d0a9be1"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "include": [
+          "Main/**"
+        ],
+        "required": true,
+        "label": {
+          "fr": "Dossier Main du jeu (fichiers .pk3)",
+          "en": "Main folder of the game (.pk3 files)"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "Main/sp_pak1.pk3"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/RTCWQuest"
+    },
+    "verify": [
+      {
+        "path": "Main/sp_pak1.pk3"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "GLES3JNIActivity.java:235-241 et README ligne 27 : /sdcard/RTCWQuest/Main. Le port écrit lui-même un pak0.pk3 de démo, sp_pak1.pk3 prouve le jeu complet. Les chemins vérifiés n'avaient pas le dossier Main. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/rtcwquest/cover.jpg",
+      "sha256": "c5747833c463f8e8c5376e1e8fa34252590dfe6b0322ff2b7ab1878730e438c0",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/rtcwquest/icon.png",
+      "sha256": "b9dc7d4a88de0a89e1dfc6cb0bca5a462136152407193ddd6c55f4311d6c9852",
+      "width": 144,
+      "height": 144
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

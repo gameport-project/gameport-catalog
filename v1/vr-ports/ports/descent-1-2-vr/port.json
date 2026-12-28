@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "descent-1-2-vr",
+  "revision": 1,
+  "name": "Descent VR",
+  "summary": {
+    "fr": "Descent en réalité virtuelle.",
+    "en": "Descent in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Descent. À fournir : DESCENT.HOG et DESCENT.PIG, ou la démo gratuite desc14sw.zip, dans Download. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Descent. Needed: DESCENT.HOG and DESCENT.PIG, or the free demo desc14sw.zip, in Download. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "vcmatias",
+  "links": {
+    "repo": "https://github.com/vcmatias/DescentVR-Quest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "vcmatias/DescentVR-Quest"
+    },
+    "assetPattern": "DescentVR-Quest-*.apk",
+    "packageName": "org.dxx.quest",
+    "signerSha256": "58f5663a234400156432d597de07e4e93b34f01afc5359688a77acf5856fe64d"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^(descent\\.(hog|pig)|desc14sw\\.zip)$",
+        "label": {
+          "fr": "DESCENT.HOG et DESCENT.PIG",
+          "en": "DESCENT.HOG and DESCENT.PIG"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier les fichiers dans Download, puis dans le port : « Pick files... ».",
+        "en": "Copy the files to Download, then in the port: “Pick files...”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 3-39 : Descent 1 uniquement, le nom précédent annonçait aussi Descent 2. Recherche dans Download ou « Pick files... ». Paquet et signature relevés sur DescentVR-Quest-0.1.apk. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/descent-1-2-vr/cover.jpg",
+      "sha256": "76d262fb7966fd1e5d0886a5c0604e7faae578df0df32dc085a64a10ff4a1271",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

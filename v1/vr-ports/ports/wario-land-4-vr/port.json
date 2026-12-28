@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "wario-land-4-vr",
+  "revision": 1,
+  "name": "Wario Land 4 VR",
+  "summary": {
+    "fr": "Wario Land 4 en réalité virtuelle.",
+    "en": "Wario Land 4 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Wario Land 4. À fournir : la ROM USA, Europe du jeu, choisie dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Wario Land 4. Needed: the USA, Europe ROM of the game, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "mrchrisster",
+  "links": {
+    "repo": "https://github.com/mrchrisster/wario-land-4-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "mrchrisster/wario-land-4-vr"
+    },
+    "assetPattern": "wario-land-4-vr-quest.apk",
+    "packageName": "com.wl4recomp.quest",
+    "signerSha256": "7c6d0a434f537d652f1326ffae08ed9f2c12eeb1c18bdecca1fe1650feca2ca9"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.gba$",
+        "label": {
+          "fr": "ROM de Wario Land 4, USA, Europe",
+          "en": "Wario Land 4 ROM, USA, Europe"
+        },
+        "platform": "gba",
+        "help": {
+          "fr": "SHA-1 attendu : b9fe05a8080e124b67bce6a623234ee3b518a2c1",
+          "en": "Expected SHA-1: b9fe05a8080e124b67bce6a623234ee3b518a2c1"
+        }
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier la ROM dans Download, puis la choisir dans la fenêtre de démarrage du port.",
+        "en": "Copy the ROM to Download, then choose it in the start window of the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README ligne 56 : fichier .gba choisi dans le port, contrôlé par SHA-1, aucun BIOS. APK : quest2, questpro, quest3, quest3s. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/wario-land-4-vr/cover.jpg",
+      "sha256": "741f58c60a186991ebdf424daae0f015bd3463114113ce6aefcee6b372cb6ea7",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

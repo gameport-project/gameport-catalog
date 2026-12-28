@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Futurama Quest",
   "summary": {
-    "fr": "Futurama (Xbox) sur casque Quest.",
+    "fr": "Futurama (Xbox) en réalité virtuelle.",
     "en": "Futurama (Xbox) on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Futurama (Xbox). À fournir : ton disque Xbox (NTSC-U ou PAL).",
-    "en": "A Quest headset port: Futurama (Xbox). You provide: your Xbox disc (NTSC-U or PAL)."
+    "fr": "Port en réalité virtuelle de Futurama (Xbox). À fournir : le disque Xbox (NTSC-U ou PAL).",
+    "en": "A virtual reality port of Futurama (Xbox). Needed: the Xbox disc (NTSC-U or PAL)."
   },
   "category": "decomp",
   "status": "beta",
@@ -62,10 +62,10 @@
         "type": "user-file",
         "required": true,
         "label": {
-          "fr": "Ton disque Xbox (NTSC-U ou PAL)",
-          "en": "Your Xbox disc (NTSC-U or PAL)"
+          "fr": "Le disque Xbox (NTSC-U ou PAL)",
+          "en": "The Xbox disc (NTSC-U or PAL)"
         },
-        "platform": "pc-other",
+        "platform": "xbox",
         "filenamePattern": "(?i).*\\.(iso)$"
       }
     ],

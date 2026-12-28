@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "warioware-twisted-vr",
+  "revision": 1,
+  "name": "WarioWare: Twisted! VR",
+  "summary": {
+    "fr": "WarioWare: Twisted! en réalité virtuelle.",
+    "en": "WarioWare: Twisted! in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de WarioWare: Twisted! À fournir : la ROM américaine du jeu (.gba), choisie dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of WarioWare: Twisted! Needed: the USA ROM of the game (.gba), chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "mrchrisster",
+  "links": {
+    "repo": "https://github.com/mrchrisster/WarioWareTwistedRecomp"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "mrchrisster/WarioWareTwistedRecomp"
+    },
+    "assetPattern": "warioware_twisted-quest-release.apk",
+    "packageName": "com.wariowaretwistedrecomp.quest",
+    "signerSha256": "7c6d0a434f537d652f1326ffae08ed9f2c12eeb1c18bdecca1fe1650feca2ca9"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.gba$",
+        "label": {
+          "fr": "ROM de WarioWare: Twisted!, USA (.gba)",
+          "en": "WarioWare: Twisted! ROM, USA (.gba)"
+        },
+        "platform": "gba",
+        "help": {
+          "fr": "SHA-1 attendu : f0102d0d6f7596fe853d5d0a94682718278e083a",
+          "en": "Expected SHA-1: f0102d0d6f7596fe853d5d0a94682718278e083a"
+        }
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier la ROM dans Download, puis dans le port : « Select ROM ».",
+        "en": "Copy the ROM to Download, then in the port: “Select ROM”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README lignes 26 et 43 : aucun BIOS GBA à fournir sur Quest. Bouton « Select ROM », l'APK n'a aucun droit de stockage. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/warioware-twisted-vr/cover.jpg",
+      "sha256": "da3b04d333104c26b14919777daedaf9366dbf6f9b9515b1cfec7faee04e4d32",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

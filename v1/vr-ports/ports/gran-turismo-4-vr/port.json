@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "gran-turismo-4-vr",
+  "revision": 1,
+  "name": "Gran Turismo 4 VR (GT4 Revisited)",
+  "summary": {
+    "fr": "Gran Turismo 4 en réalité virtuelle, à partir d'un disque PS2 personnel.",
+    "en": "Gran Turismo 4 in virtual reality, from a personal PS2 disc."
+  },
+  "description": {
+    "fr": "Réimplémentation native de Gran Turismo 4. Elle lit directement une image .iso ou .chd du disque. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A native reimplementation of Gran Turismo 4. It reads an .iso or .chd image of the disc directly. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "matt-pulsipher",
+  "license": "MIT",
+  "links": {
+    "repo": "https://github.com/matt-pulsipher/GT4-revisited"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "matt-pulsipher/GT4-revisited"
+    },
+    "assetPattern": "gt4r-quest.apk",
+    "packageName": "org.gt4revisited.gt4r",
+    "signerSha256": "18a1bbdc451f00ce41a4781042be3b2caa60a16995424d594598a6c13c0def87"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "disc",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(iso|chd)$",
+        "label": {
+          "fr": "Disque Gran Turismo 4 (PS2)",
+          "en": "Gran Turismo 4 disc (PS2)"
+        },
+        "platform": "ps2",
+        "help": {
+          "fr": "Disques acceptés : US SCUS-97328, Europe SCES-51719, Japon SCPS-17001, entre autres.",
+          "en": "Accepted discs: US SCUS-97328, Europe SCES-51719, Japan SCPS-17001, among others."
+        }
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier l'image dans Download, puis dans le port : « Open disc image ».",
+        "en": "Copy the image to Download, then in the port: “Open disc image”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README de GT4-revisited : « Open disc image », image .iso ou .chd, disques acceptés relus. Paquet et signature relus sur l'APK. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/gran-turismo-4-vr/cover.jpg",
+      "sha256": "fe88b5ce8ed736b684f659dc224f95119b16408233e228301f57b42dd7b1d9e7",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/gran-turismo-4-vr/icon.png",
+      "sha256": "03023c79824efa26f3e8c4b2b57939e9f49571b230cc4bc926cb12565248eaf7",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

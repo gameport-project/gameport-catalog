@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "gran-turismo-3-vr",
+  "revision": 1,
+  "name": "Gran Turismo 3 VR (GT3 Revisited)",
+  "summary": {
+    "fr": "Gran Turismo 3 en réalité virtuelle, à partir d'un disque PS2 personnel.",
+    "en": "Gran Turismo 3 in virtual reality, from a personal PS2 disc."
+  },
+  "description": {
+    "fr": "Réimplémentation native de Gran Turismo 3. Elle lit directement une image .iso ou .chd du disque. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A native reimplementation of Gran Turismo 3. It reads an .iso or .chd image of the disc directly. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "matt-pulsipher",
+  "license": "MIT",
+  "links": {
+    "repo": "https://github.com/matt-pulsipher/GT3-revisited"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Vérifié sur Quest 3 seulement.",
+        "en": "Verified on Quest 3 only."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "matt-pulsipher/GT3-revisited"
+    },
+    "assetPattern": "gt3r-quest.apk",
+    "packageName": "org.gt3revisited.gt3r",
+    "signerSha256": "edf9fb6062ac9b9dc8724924c972dbb5882d3aecdd49f33255f971a8d3d1b90f"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "disc",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(iso|chd)$",
+        "label": {
+          "fr": "Disque Gran Turismo 3 (PS2)",
+          "en": "Gran Turismo 3 disc (PS2)"
+        },
+        "platform": "ps2",
+        "help": {
+          "fr": "Disques vérifiés : US SCUS-97102, PAL SCES-50294.",
+          "en": "Verified discs: US SCUS-97102, PAL SCES-50294."
+        }
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier l'image dans Download, puis dans le port : « Open disc image ».",
+        "en": "Copy the image to Download, then in the port: “Open disc image”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README de GT3-revisited : « Open disc image », image .iso ou .chd, disques acceptés relus. Paquet et signature relus sur l'APK. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/gran-turismo-3-vr/cover.jpg",
+      "sha256": "28eb9af803cb5a20a68c873d62a4a1f2cce34f8fc15a4431192c53f0fe7367a5",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/gran-turismo-3-vr/icon.png",
+      "sha256": "8dabaf1f1c610858107613360089c0339ab7c359400bdb76b6769983343daa67",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

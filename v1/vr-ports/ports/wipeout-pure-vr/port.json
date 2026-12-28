@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "wipeout-pure-vr",
+  "revision": 1,
+  "name": "Wipeout Pure VR",
+  "summary": {
+    "fr": "Wipeout Pure en réalité virtuelle.",
+    "en": "Wipeout Pure in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Wipeout Pure. À fournir : l'image .iso de l'édition US Greatest Hits, UCUS-98612 version 2.00. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Wipeout Pure. Needed: the .iso image of the US Greatest Hits edition, UCUS-98612 version 2.00. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/WipeoutPure-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur les Quest 3 et Quest 3S.",
+        "en": "Tested by the author on the Quest 3 and Quest 3S."
+      }
+    },
+    {
+      "family": "pico",
+      "models": [
+        "PICO 4",
+        "PICO 4 Ultra",
+        "PICO Neo 3"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/WipeoutPure-VR"
+    },
+    "assetPattern": "WipeoutPure-VR-v*-beta.apk",
+    "packageName": "online.portroyale.wipeoutpurevr",
+    "signerSha256": "0efb8b987f8af0e45f8c5f8a89f2a14801a7e6ecacb21517d186c23eeb2ad553"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.iso$",
+        "label": {
+          "fr": "Image du disque de Wipeout Pure, UCUS-98612, .iso",
+          "en": "Wipeout Pure disc image, UCUS-98612, .iso"
+        },
+        "platform": "psp"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/online.portroyale.wipeoutpurevr/files/import"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Le port doit avoir été lancé une fois pour créer son dossier.",
+        "en": "The port must have been started once to create its folder."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README-QUEST lignes 17-46 : un .iso, quel que soit son nom, dans Android/data/online.portroyale.wipeoutpurevr/files/import, après un premier lancement. C'est un fichier, pas un dossier. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/wipeout-pure-vr/cover.jpg",
+      "sha256": "bad9b92c1cf8d8a3375458e404f5d0e6c16365821351acdffff2976fa86f2de2",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/wipeout-pure-vr/icon.png",
+      "sha256": "41bebbfc3d701ea8bcab5658a907a9da04437c669acba31918b975e964cc9ea9",
+      "width": 432,
+      "height": 432
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

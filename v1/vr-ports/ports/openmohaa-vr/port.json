@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "openmohaa-vr",
+  "revision": 1,
+  "name": "OpenMoHAA VR (Medal of Honor: Allied Assault)",
+  "summary": {
+    "fr": "Medal of Honor: Allied Assault en réalité virtuelle.",
+    "en": "Medal of Honor: Allied Assault in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Medal of Honor: Allied Assault. À fournir : tous les .pk3 du dossier main du jeu, et le fichier autoexec.cfg de la version publiée par le projet. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Medal of Honor: Allied Assault. Needed: all the .pk3 files of the main folder of the game, and the autoexec.cfg file of the release of the project. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "bearstonem",
+  "links": {
+    "repo": "https://github.com/bearstonem/openmohaa-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "bearstonem/openmohaa-vr"
+    },
+    "assetPattern": "openmohaa-vr-quest3-*.apk",
+    "packageName": "org.openmoh.openmohaa",
+    "signerSha256": "9eaf5dac86461ab9165663c4394287b49c5021cb78f293d5d37514797e480f24"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "filenamePattern": "(?i).*\\.pk3$",
+        "label": {
+          "fr": "Dossier main du jeu (fichiers .pk3)",
+          "en": "main folder of the game (.pk3 files)"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/org.openmoh.openmohaa/files/main"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Le port doit avoir été lancé une fois pour créer son dossier.",
+        "en": "The port must have been started once to create its folder."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Notes de version : tous les .pk3 de main/ dans Android/data/org.openmoh.openmohaa/files/main/, avec autoexec.cfg. Seule une pré-version existe. Essayé par l'auteur sur Quest 3 uniquement. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/openmohaa-vr/cover.jpg",
+      "sha256": "c2e7ae1c3e28789bcc6799661b2c6cb9488232de6977d77f77aaccf305fd2203",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/openmohaa-vr/icon.png",
+      "sha256": "0cb3b57f8c5750752e0dd668d6113a078d2000994fd5a5c79697620b006da974",
+      "width": 100,
+      "height": 100
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

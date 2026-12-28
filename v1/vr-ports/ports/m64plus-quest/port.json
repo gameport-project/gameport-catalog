@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "m64plus-quest",
+  "revision": 1,
+  "name": "M64Plus Quest (N64 Emulator)",
+  "summary": {
+    "fr": "Les jeux Nintendo 64 en réalité virtuelle (émulateur).",
+    "en": "Nintendo 64 games in virtual reality (emulator)."
+  },
+  "description": {
+    "fr": "Un émulateur Nintendo 64 pour les appareils de réalité virtuelle. À fournir : des ROM Nintendo 64, dans un dossier choisi dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A Nintendo 64 emulator for virtual reality devices. Needed: Nintendo 64 ROMs, in a folder chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "maxnau89",
+  "links": {
+    "repo": "https://github.com/maxnau89/mupen64plus-ae-quest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "maxnau89/mupen64plus-ae-quest"
+    },
+    "assetPattern": "M64PlusQuest-*.apk",
+    "packageName": "org.mupen64plusae.v3.quest",
+    "signerSha256": "e8331d771035121a7827f39b89e5b5ab6a92193ebeeb21272cbcb724932a524a"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "ROM Nintendo 64",
+          "en": "Nintendo 64 ROMs"
+        },
+        "platform": "n64"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download/M64Plus"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Dans le port : « Add ROMs », puis Download/M64Plus.",
+        "en": "In the port: “Add ROMs”, then Download/M64Plus."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Le motif ne prenait que la version d'essai 1.2.1-test. Dernière version : M64PlusQuest-1.2.apk, même paquet et même signature. README : « Add ROMs », dossier au choix. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/m64plus-quest/cover.jpg",
+      "sha256": "08b6e00332f3a786cc1617f34093fcd7c118eecbdf1b071b6712b126b55bb516",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "redriver-vr-enhanced",
+  "revision": 1,
+  "name": "REDRIVER: VR Enhanced",
+  "summary": {
+    "fr": "Driver et Driver 2 en réalité virtuelle, à partir de disques PS1.",
+    "en": "Driver and Driver 2 in virtual reality, from PS1 discs."
+  },
+  "description": {
+    "fr": "Port fondé sur REDRIVER2. Les deux disques de Driver 2 sont nécessaires, le disque américain de Driver (SLUS_008.42) est facultatif. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A port based on REDRIVER2. Both Driver 2 discs are needed, the US Driver disc (SLUS_008.42) is optional. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "released",
+  "author": "zobnin",
+  "license": "MIT",
+  "links": {
+    "repo": "https://github.com/zobnin/redriver-vr-enhanced"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "zobnin/redriver-vr-enhanced"
+    },
+    "assetPattern": "redriver-vr-enhanced-quest3-*.apk",
+    "packageName": "io.github.opendriver2.quest",
+    "signerSha256": "47a53647b5da1a98bee748fffdac8f706f9c94133810cf289980bf8f1f6b5f39"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "d2-1",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*driver.?2.*(disc ?1|cd ?1).*\\.(bin|img|iso)$",
+        "label": {
+          "fr": "Driver 2, disque 1",
+          "en": "Driver 2, disc 1"
+        },
+        "platform": "ps1"
+      },
+      {
+        "id": "d2-2",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*driver.?2.*(disc ?2|cd ?2).*\\.(bin|img|iso)$",
+        "label": {
+          "fr": "Driver 2, disque 2",
+          "en": "Driver 2, disc 2"
+        },
+        "platform": "ps1"
+      },
+      {
+        "id": "d1",
+        "type": "user-file",
+        "required": false,
+        "filenamePattern": "(?i)(?!.*driver.?2).*driver.*\\.(bin|img|iso)$",
+        "label": {
+          "fr": "Driver (USA), facultatif",
+          "en": "Driver (USA), optional"
+        },
+        "platform": "ps1"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier les images dans Download, puis « Select Driver 2 discs ».",
+        "en": "Copy the images to Download, then “Select Driver 2 discs”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README : les deux disques de Driver 2 dans Download, choisis dans le port. Driver USA SLUS_008.42 facultatif. APK v0.3.3 : quest3. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/redriver-vr-enhanced/cover.jpg",
+      "sha256": "44e34f2ec4f65a5bc2762d1bdbf402d82da75d9f034ecab533e476482a86eca3",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/redriver-vr-enhanced/icon.png",
+      "sha256": "8c18bac627f61a1f6afa6596b17eaec29c86ca8325d2dfcd429c3234f1d85655",
+      "width": 288,
+      "height": 288
+    },
+    "hero": {
+      "path": "ports/redriver-vr-enhanced/hero.jpg",
+      "sha256": "3dba6314761bf38b37a4b7c6443f912030bab9df6972ce71338da10c5dbede59",
+      "width": 1280,
+      "height": 720
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

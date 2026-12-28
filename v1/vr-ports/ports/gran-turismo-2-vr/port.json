@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "gran-turismo-2-vr",
+  "revision": 1,
+  "name": "Gran Turismo 2 VR",
+  "summary": {
+    "fr": "Gran Turismo 2 en réalité virtuelle.",
+    "en": "Gran Turismo 2 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Gran Turismo 2. À fournir : les disques de Gran Turismo 2, préparés depuis un ordinateur avec l'installateur du projet. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Gran Turismo 2. Needed: the discs of Gran Turismo 2, prepared from a computer with the installer of the project. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "dubrovskiy-yevhen-stakelogic",
+  "license": "MIT",
+  "links": {
+    "repo": "https://github.com/dubrovskiy-yevhen-stakelogic/gt-2-pc"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "dubrovskiy-yevhen-stakelogic/gt-2-pc"
+    },
+    "assetPattern": "GT2-VR-*.apk",
+    "packageName": "io.github.gt2pc.quest",
+    "signerSha256": "69d9f4ddc4fa8706f6df7ab9bce2288c3c5bbc3e87ed08f1855cdcf5052ad4f9"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(bin|cue)$",
+        "label": {
+          "fr": "Disques de Gran Turismo 2, BIN/CUE (PS1)",
+          "en": "Gran Turismo 2 discs, BIN/CUE (PS1)"
+        },
+        "platform": "ps1"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/io.github.gt2pc.quest/files"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Code du jeu écrit à la main en C++ d'après l'exécutable d'origine (src/game), pas recompilé. PLAYER-INSTALL.md lignes 73-80 et QUEST.md ligne 107 : l'APK n'a pas les disques, les scripts du projet (INSTALL-QUEST.bat ou INSTALL-LINUX.sh) les préparent par USB dans Android/data/io.github.gt2pc.quest/files. Copier les images à la main ne suffit pas. APK 1.3.1 : quest3 et quest3s. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/gran-turismo-2-vr/cover.jpg",
+      "sha256": "da05fcb0a81739687d313fafda99cd00c77ee367e1b682ea81b4d490ccae4931",
+      "width": 600,
+      "height": 900
+    },
+    "hero": {
+      "path": "ports/gran-turismo-2-vr/hero.jpg",
+      "sha256": "0a23c6b57e7064a66a6a7cf58e71f8745dfe4f1d58011ab3988c2069ded66a5f",
+      "width": 1280,
+      "height": 716
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

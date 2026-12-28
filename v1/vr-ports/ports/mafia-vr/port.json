@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "mafia-vr",
+  "revision": 1,
+  "name": "Mafia VR",
+  "summary": {
+    "fr": "Mafia: The City of Lost Heaven en réalité virtuelle.",
+    "en": "Mafia: The City of Lost Heaven in virtual reality."
+  },
+  "description": {
+    "fr": "Port autonome du Mafia de 2002, jouable du début à la fin en VR. Il demande la version Steam de Mafia 1.2 et environ 3 Go libres en plus. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A standalone port of the 2002 Mafia, playable from start to finish in VR. It needs the Steam version of Mafia 1.2 and about 3 GB of extra free space. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "released",
+  "author": "zobnin",
+  "license": "MIT",
+  "links": {
+    "repo": "https://github.com/zobnin/mafia-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "zobnin/mafia-vr"
+    },
+    "assetPattern": "TheFamilia-Quest-*-arm64-v8a.apk",
+    "packageName": "io.github.thefamilia.quest",
+    "signerSha256": "92cd9d3dba562fae0bdb49f5f6f50b6ae274cf3d5840827aab502a6e46991a1c"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 40990,
+        "os": "windows",
+        "depots": [
+          40996,
+          746465
+        ],
+        "include": [
+          "**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Mafia (Steam)",
+          "en": "Mafia (Steam)"
+        },
+        "platform": "pc-steam"
+      },
+      {
+        "id": "own",
+        "type": "user-folder",
+        "required": false,
+        "label": {
+          "fr": "Dossier ou ZIP de Mafia 1.2, version Steam",
+          "en": "Mafia 1.2 folder or ZIP, Steam version"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "anyOf": [
+      "steam",
+      "own"
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download/Mafia"
+    },
+    "verify": [
+      {
+        "path": "Game.exe"
+      },
+      {
+        "path": "a1.dta"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Dans le port : « Choose folder », puis Download/Mafia.",
+        "en": "In the port: “Choose folder”, then Download/Mafia."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README : copie Steam de Mafia 1.2, dossier ou ZIP dans Download, « Choose folder ». Dépôts Steam publics de l'app 40990 : 746465 (sans langue) et 40996 (anglais), le jeu n'existe que dans les dépôts de langue. Game.exe et a1.dta figurent dans les listes de fichiers attendus de l'APK (assets/modules.json et steam.json). Contenu des dépôts non vérifié. quest/README.md : le port compare les fichiers à ceux de la version Steam 1.2 et refuse les autres. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/mafia-vr/cover.jpg",
+      "sha256": "d7f60b570504b3e30a5665e6981c0ddf927fc851edd92435c8784b2708d338e9",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/mafia-vr/icon.png",
+      "sha256": "6fc26aa31035075b4142fc4a3325c2290d4993355e3fe75c7bbb0b0d3c2db3ec",
+      "width": 512,
+      "height": 512
+    },
+    "hero": {
+      "path": "ports/mafia-vr/hero.jpg",
+      "sha256": "4b725332b1e551c0970a8ff7b04e3a70e6baac168e6d6ea6d994098b2069b020",
+      "width": 1280,
+      "height": 720
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

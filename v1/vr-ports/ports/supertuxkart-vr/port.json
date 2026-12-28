@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "supertuxkart-vr",
+  "revision": 1,
+  "name": "SuperTuxKart VR",
+  "summary": {
+    "fr": "SuperTuxKart en réalité virtuelle.",
+    "en": "SuperTuxKart in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de SuperTuxKart. Il n'y a aucun fichier de jeu à fournir. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of SuperTuxKart. There is no game file to bring. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/SuperTuxKart-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé pour les Meta Quest, sans nommer les modèles.",
+        "en": "Announced for the Meta Quest, without naming the models."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/SuperTuxKart-VR"
+    },
+    "assetPattern": "SuperTuxKart-VR-*.apk",
+    "packageName": "portroyale.online.supertuxkart",
+    "signerSha256": "4ade09d57aff19ec55eb579a89549203e4358e0faa96b3829dfd91b4efbde1c7"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Notes de la v1.0.1 : tout le jeu est dans l'APK. Jeu libre. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/supertuxkart-vr/cover.jpg",
+      "sha256": "2289a8cb786c8b0407097508b77c3e5480392f48252ee0d9efae44d1dd82a484",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/supertuxkart-vr/icon.png",
+      "sha256": "c8783e888486c5c2cf4f8a7009cf555b8148f9d2982d3cb6acbaf786eeeb64d8",
+      "width": 432,
+      "height": 432
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

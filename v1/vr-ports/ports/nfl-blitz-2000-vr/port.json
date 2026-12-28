@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "nfl-blitz-2000-vr",
+  "revision": 1,
+  "name": "NFL Blitz 2000 VR",
+  "summary": {
+    "fr": "NFL Blitz 2000 en réalité virtuelle.",
+    "en": "NFL Blitz 2000 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de NFL Blitz 2000. À fournir : la ROM américaine, Rev 1 du jeu, choisie dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of NFL Blitz 2000. Needed: the USA, Rev 1 ROM of the game, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "VistaLargaGames",
+  "links": {
+    "repo": "https://github.com/VistaLargaGames/NFL-Blitz-2000-Quest-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "VistaLargaGames/NFL-Blitz-2000-Quest-VR"
+    },
+    "assetPattern": "NFL-Blitz-VR-*.apk",
+    "packageName": "com.blitz2000.recompiled",
+    "signerSha256": "411ccb8063e0f0e4bb36ede8ce2c71c3c1e27d4502c125cfa5c1e8958f1ffa3d"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(z64|n64|v64)$",
+        "label": {
+          "fr": "ROM de NFL Blitz 2000, américaine, Rev 1",
+          "en": "NFL Blitz 2000 ROM, USA, Rev 1"
+        },
+        "platform": "n64"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier la ROM dans Download, puis la choisir dans la fenêtre de démarrage du port.",
+        "en": "Copy the ROM to Download, then choose it in the start window of the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README lignes 5 et 24 : ROM USA Rev 1 choisie dans la fenêtre de démarrage. L'APK déclare aussi la Quest 3S. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/nfl-blitz-2000-vr/cover.jpg",
+      "sha256": "04cb7b5d1c4e4c6098d483f0a6bf2509de4ef604fe4a7cc10731a4ad7ef6e5c6",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Resident Evil Code: Veronica X VR",
   "summary": {
-    "fr": "Resident Evil Code: Veronica X sur casque Quest.",
+    "fr": "Resident Evil Code: Veronica X en réalité virtuelle.",
     "en": "Resident Evil Code: Veronica X on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Resident Evil Code: Veronica X. À fournir : ton disque PS2 (SLUS-20184).",
-    "en": "A Quest headset port: Resident Evil Code: Veronica X. You provide: your PS2 disc (SLUS-20184)."
+    "fr": "Port en réalité virtuelle de Resident Evil Code: Veronica X. À fournir : le disque PS2 (SLUS-20184).",
+    "en": "A virtual reality port of Resident Evil Code: Veronica X. Needed: the PS2 disc (SLUS-20184)."
   },
   "category": "decomp",
   "status": "beta",
@@ -70,10 +70,10 @@
         "type": "user-file",
         "required": true,
         "label": {
-          "fr": "Ton disque PS2 (SLUS-20184)",
-          "en": "Your PS2 disc (SLUS-20184)"
+          "fr": "Le disque PS2 (SLUS-20184)",
+          "en": "The PS2 disc (SLUS-20184)"
         },
-        "platform": "pc-other",
+        "platform": "ps2",
         "filenamePattern": "(?i).*\\.(iso)$"
       }
     ],

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "xrkart-64",
+  "revision": 1,
+  "name": "XRKart 64 (Mario Kart 64)",
+  "summary": {
+    "fr": "Mario Kart 64 en réalité virtuelle.",
+    "en": "Mario Kart 64 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Mario Kart 64. À fournir : la ROM américaine du jeu, choisie dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Mario Kart 64. Needed: the USA ROM of the game, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "ArtfulRascal8",
+  "links": {
+    "repo": "https://github.com/ArtfulRascal8/XRKart-64"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest",
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur les Quest 2 et Quest 3.",
+        "en": "Tested by the author on the Quest 2 and Quest 3."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "ArtfulRascal8/XRKart-64"
+    },
+    "assetPattern": "XRKart-64-v*-Quest.apk",
+    "packageName": "com.n64vr.spaghettikart",
+    "signerSha256": "d9937fff162a62dce3dbee957b0997d95b8943568c425da562f37b0981734fd9"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(z64|n64|v64)$",
+        "label": {
+          "fr": "ROM de Mario Kart 64, américaine",
+          "en": "Mario Kart 64 ROM, USA"
+        },
+        "platform": "n64"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier la ROM dans Download, puis dans le port : « Select legally dumped ROM ».",
+        "en": "Copy the ROM to Download, then in the port: “Select legally dumped ROM”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 24-57 : « Select legally dumped ROM », ROM américaine de 12 Mio. Essayé par l'auteur sur Quest 2 et Quest 3. Paquet et signature relevés sur XRKart-64-v0.2.0-Quest.apk. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/xrkart-64/cover.jpg",
+      "sha256": "13f189de0f17f94756ac270c5ad03b6b066fe236e6697f9f8809dc2b07224678",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

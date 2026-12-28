@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "bully-vr",
+  "revision": 1,
+  "name": "Bully VR",
+  "summary": {
+    "fr": "Bully: Scholarship Edition en réalité virtuelle.",
+    "en": "Bully: Scholarship Edition in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Bully: Scholarship Edition. À fournir : la copie Wii américaine du jeu (RB7E54), dans un dossier choisi dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Bully: Scholarship Edition. Needed: the USA Wii copy of the game (RB7E54), in a folder chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "crtx01",
+  "links": {
+    "repo": "https://github.com/crtx01/BullyVR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "crtx01/BullyVR"
+    },
+    "assetPattern": "BullyVR-RecoveryPlus-r*.apk",
+    "packageName": "org.dolphinemu.dolphinemu.quest.bully.recover2",
+    "signerSha256": "f64aeca91697920fcbbcb08d4e59739ecdcc7fda0bd80299ff621a186c089354"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Bully: Scholarship Edition, Wii, USA (RB7E54)",
+          "en": "Bully: Scholarship Edition, Wii, USA (RB7E54)"
+        },
+        "platform": "wii"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Bully VR"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Dans le port : « Add folder », puis le dossier Bully VR.",
+        "en": "In the port: “Add folder”, then the Bully VR folder."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 11-13 : copie Wii RB7E54 dans un dossier « Bully VR », choisi par le sélecteur de Dolphin. Motif élargi à la série RecoveryPlus. Une version de test intermédiaire était signée d'une autre clé. Seules des pré-versions existent. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/bully-vr/cover.jpg",
+      "sha256": "ff51246a077889df440bb0a3afa0b488e9b4a2f09e304e5aad6571e57b2542c7",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/bully-vr/icon.png",
+      "sha256": "aceb73fe0bcd8fd9d33969cd81e2babb2b442016f3f9c4975c3a4d1b8bb8793a",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

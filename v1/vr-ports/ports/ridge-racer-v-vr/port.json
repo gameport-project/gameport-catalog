@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "ridge-racer-v-vr",
+  "revision": 1,
+  "name": "Ridge Racer V VR",
+  "summary": {
+    "fr": "Ridge Racer V en réalité virtuelle.",
+    "en": "Ridge Racer V in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Ridge Racer V. À fournir : l'image du disque américain SLUS-20002, en .iso. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Ridge Racer V. Needed: the USA disc image SLUS-20002, as .iso. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/ridgeracer5-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/ridgeracer5-vr"
+    },
+    "assetPattern": "RidgeRacerV-VR-*.apk",
+    "packageName": "com.bilko.rr5vr",
+    "signerSha256": "fa53c4b1ab88c0f7ef9498024769729d10b7fdd2bd5a938f4bc22edf74c4129d"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.iso$",
+        "label": {
+          "fr": "Disque de Ridge Racer V, PS2, USA (SLUS-20002), .iso",
+          "en": "Ridge Racer V disc, PS2, USA (SLUS-20002), .iso"
+        },
+        "platform": "ps2"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/RidgeRacerV"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 15-27 : un fichier .iso, quel que soit son nom, dans /sdcard/RidgeRacerV. C'est un fichier, pas un dossier. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/ridge-racer-v-vr/cover.jpg",
+      "sha256": "bb938427bfcfa543a9c6303106ae758ece92224978d8013b7971e6761c3484c3",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/ridge-racer-v-vr/icon.png",
+      "sha256": "fc75034bc56de19f613ad6ec74c36420bad2536d2a6d8a16dc340678738d118f",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

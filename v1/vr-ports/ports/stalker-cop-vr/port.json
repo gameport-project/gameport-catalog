@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "stalker-cop-vr",
+  "revision": 1,
+  "name": "S.T.A.L.K.E.R.: Call of Pripyat VR",
+  "summary": {
+    "fr": "S.T.A.L.K.E.R.: Call of Pripyat en réalité virtuelle.",
+    "en": "S.T.A.L.K.E.R.: Call of Pripyat in virtual reality."
+  },
+  "description": {
+    "fr": "Version alpha autonome fondée sur OpenXRay. Elle demande l'édition classique 1.6.02 (Steam ou GOG). Attendre des plantages et des chutes d'images. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A standalone alpha based on OpenXRay. It needs the classic 1.6.02 edition (Steam or GOG). Expect crashes and frame drops. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "zondy1i",
+  "links": {
+    "repo": "https://github.com/zondy1i/stalker-cop-vr-quest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur Quest 3S.",
+        "en": "Tried by the author on Quest 3S."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "zondy1i/stalker-cop-vr-quest"
+    },
+    "assetPattern": "CoPVR-Quest-*.apk",
+    "packageName": "org.openxray",
+    "signerSha256": "acd998d45bcdaad98dc7c7266bc3c1ff8fa4ba0086f6bcf175f6206606ad8243"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 41700,
+        "os": "windows",
+        "depots": [
+          41701,
+          41703,
+          41704
+        ],
+        "include": [
+          "**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "S.T.A.L.K.E.R.: Call of Pripyat (Steam)",
+          "en": "S.T.A.L.K.E.R.: Call of Pripyat (Steam)"
+        },
+        "platform": "pc-steam",
+        "keyFiles": [
+          "fsgame.ltx"
+        ]
+      },
+      {
+        "id": "own",
+        "type": "user-folder",
+        "required": false,
+        "label": {
+          "fr": "Dossier du jeu (GOG)",
+          "en": "Game folder (GOG)"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "anyOf": [
+      "steam",
+      "own"
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download/STALKER-CoP"
+    },
+    "verify": [
+      {
+        "path": "fsgame.ltx"
+      },
+      {
+        "path": "resources/configs.db"
+      },
+      {
+        "path": "resources/resources.db0"
+      },
+      {
+        "path": "resources/resources.db1"
+      },
+      {
+        "path": "resources/resources.db2"
+      },
+      {
+        "path": "resources/resources.db3"
+      },
+      {
+        "path": "resources/resources.db4"
+      },
+      {
+        "path": "levels/levels.db0"
+      },
+      {
+        "path": "levels/levels.db1"
+      },
+      {
+        "path": "patches/xpatch_02.db"
+      },
+      {
+        "path": "localization/base_sounds.db"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Si le lanceur ne trouve pas le jeu : « Choose folder », puis Download/STALKER-CoP.",
+        "en": "If the launcher does not find the game: “Choose folder”, then Download/STALKER-CoP."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "GameFolder.java:15,33,48-58 : le jeu est cherché aussi dans Download, un niveau plus bas, et le port refuse de démarrer sans la liste vérifiée ici et sans localization/x*.db, qui vient du dépôt de langue. Dépôts publics de l'app 41700 : 41701 et 41703 (sans langue), 41704 (anglais). Seule une pré-version existe. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/stalker-cop-vr/cover.jpg",
+      "sha256": "390d3aed493dfea069347987c9b0ea616fd31d9769b46ea898847bc24abb8c8e",
+      "width": 600,
+      "height": 900
+    },
+    "hero": {
+      "path": "ports/stalker-cop-vr/hero.jpg",
+      "sha256": "09ec378743de50a1c9d5008db5d66b3303244b3f806baf8db45dc67a19ed5011",
+      "width": 1025,
+      "height": 575
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

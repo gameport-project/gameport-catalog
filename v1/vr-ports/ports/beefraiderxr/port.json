@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "beefraiderxr",
+  "revision": 1,
+  "name": "Beef Raider XR (Tomb Raider 1)",
+  "summary": {
+    "fr": "Tomb Raider (1996) en réalité virtuelle.",
+    "en": "Tomb Raider (1996) in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Tomb Raider (1996). À fournir : le dossier DATA de Tomb Raider (1996), préparé sur un ordinateur avec l'outil du projet. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Tomb Raider (1996). Needed: the DATA folder of Tomb Raider (1996), prepared on a computer with the tool of the project. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "released",
+  "author": "Team Beef",
+  "links": {
+    "repo": "https://github.com/Team-Beef-Studios/BeefRaiderXR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest",
+        "Quest 2"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "L'application déclare les Quest et Quest 2, les modèles suivants ne sont pas nommés.",
+        "en": "The app declares the Quest and Quest 2, the later models are not named."
+      }
+    },
+    {
+      "family": "pico",
+      "models": [
+        "PICO 4 Ultra"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Team-Beef-Studios/BeefRaiderXR"
+    },
+    "assetPattern": "beefraiderxr-*0.apk",
+    "variants": [
+      {
+        "family": "pico",
+        "assetPattern": "beefraiderxr-*-Pico-4-Ultra.apk"
+      }
+    ],
+    "packageName": "com.drbeef.beefraiderxr",
+    "signerSha256": "cb8c4dc47094b956c347c0706ae76798bca2a0e8134ff65f510910a55d0a9be1"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "include": [
+          "DATA/**"
+        ],
+        "required": true,
+        "label": {
+          "fr": "Dossier DATA de Tomb Raider (1996)",
+          "en": "DATA folder of Tomb Raider (1996)"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "DATA/LEVEL1.PHD"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/BeefRaiderXR"
+    },
+    "verify": [
+      {
+        "path": "DATA/LEVEL1.PHD"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Release 1.0.0 : deux APK, même paquet et même signature. Le motif précédent prenait l'APK Pico 4 Ultra pour les Quest. GLES3JNIActivity.java:203,230 : /sdcard/BeefRaiderXR, contrôle de DATA/LEVEL1.PHD. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/beefraiderxr/cover.jpg",
+      "sha256": "1b33079ce07bdf021465efbe6fc7bc2d2945db5dfa64d7ddc0574f2b0d53d98e",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

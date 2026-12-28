@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "xonotic-vr",
+  "revision": 1,
+  "name": "Xonotic VR",
+  "summary": {
+    "fr": "Xonotic en réalité virtuelle.",
+    "en": "Xonotic in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Xonotic. Il n'y a aucun fichier de jeu à fournir. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Xonotic. There is no game file to bring. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/Xonotic-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/Xonotic-VR"
+    },
+    "assetPattern": "Xonotic-VR-*.apk",
+    "packageName": "com.sgtbilko.xonoticquest",
+    "signerSha256": "b7cec855aa97268abe806a9dfca8d8abcf323bd6b088dcdc97007df204f3c052"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Jeu libre, données dans l'APK. Seule une pré-version existe. Pico annoncé, non essayé par l'auteur. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/xonotic-vr/cover.jpg",
+      "sha256": "9488ba36468a75b964e12e4fd2230d246b3658fd17406c9fb4d132ba5bf285f8",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/xonotic-vr/icon.png",
+      "sha256": "5b806b9e93bd131266cbbc596a887a77000c9259b1080aa11e1187a67b2c8776",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Ocarina of Time VR",
   "summary": {
-    "fr": "Ocarina of Time sur casque Quest.",
+    "fr": "Ocarina of Time en réalité virtuelle.",
     "en": "Ocarina of Time on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Ocarina of Time. À fournir : le dump de ta cartouche.",
-    "en": "A Quest headset port: Ocarina of Time. You provide: the dump of your cartridge."
+    "fr": "Port en réalité virtuelle d'Ocarina of Time. À fournir : la ROM tirée de la cartouche du jeu.",
+    "en": "A virtual reality port of Ocarina of Time. Needed: the ROM dumped from the game cartridge."
   },
   "category": "source-port",
   "status": "beta",
@@ -59,10 +59,10 @@
         "type": "user-file",
         "required": true,
         "label": {
-          "fr": "Le dump de ta cartouche",
-          "en": "The dump of your cartridge"
+          "fr": "La ROM tirée de la cartouche du jeu",
+          "en": "The ROM dumped from the game cartridge"
         },
-        "platform": "pc-other",
+        "platform": "n64",
         "filenamePattern": "(?i).*\\.(z64)$"
       }
     ],

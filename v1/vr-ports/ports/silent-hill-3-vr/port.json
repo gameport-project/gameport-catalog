@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Silent Hill 3 VR",
   "summary": {
-    "fr": "Silent Hill 3 sur casque Quest.",
+    "fr": "Silent Hill 3 en réalité virtuelle.",
     "en": "Silent Hill 3 on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Silent Hill 3. À fournir : le dossier ou .zip de ta copie PC.",
-    "en": "A Quest headset port: Silent Hill 3. You provide: your PC copy folder or .zip."
+    "fr": "Port en réalité virtuelle de Silent Hill 3. À fournir : le dossier ou un .zip de la version PC.",
+    "en": "A virtual reality port of Silent Hill 3. Needed: the folder of the PC version or a .zip of it."
   },
   "category": "decomp",
   "status": "beta",
@@ -71,8 +71,8 @@
         "type": "user-file",
         "required": true,
         "label": {
-          "fr": "Le dossier ou .zip de ta copie PC",
-          "en": "Your PC copy folder or .zip"
+          "fr": "Le dossier ou un .zip de la version PC",
+          "en": "The folder of the PC version or a .zip of it"
         },
         "platform": "pc-other",
         "filenamePattern": "(?i).*\\.(zip|exe)$"

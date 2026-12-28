@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "sin-and-punishment-vr",
+  "revision": 1,
+  "name": "Sin & Punishment VR",
+  "summary": {
+    "fr": "Sin and Punishment en réalité virtuelle.",
+    "en": "Sin and Punishment in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Sin and Punishment. À fournir : la ROM japonaise du jeu, choisie dans le port. Une ROM avec la traduction anglaise des fans convient aussi. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Sin and Punishment. Needed: the Japanese ROM of the game, chosen in the port. A ROM with the English fan translation works too. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "VistaLargaGames",
+  "links": {
+    "repo": "https://github.com/VistaLargaGames/Sin-and-Punishment-Quest-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "VistaLargaGames/Sin-and-Punishment-Quest-VR"
+    },
+    "assetPattern": "Sin-and-Punishment-VR-*.apk",
+    "packageName": "com.sinandpunishment.recompiled",
+    "signerSha256": "411ccb8063e0f0e4bb36ede8ce2c71c3c1e27d4502c125cfa5c1e8958f1ffa3d"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(z64|n64|v64)$",
+        "label": {
+          "fr": "ROM de Sin and Punishment, japonaise",
+          "en": "Sin and Punishment ROM, Japanese"
+        },
+        "platform": "n64"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier la ROM dans Download, puis la choisir dans la fenêtre de démarrage du port.",
+        "en": "Copy the ROM to Download, then choose it in the start window of the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README lignes 23 et 49 : ROM japonaise, ou avec la traduction anglaise des fans, choisie dans la fenêtre de démarrage. L'APK déclare aussi la Quest 3S, mais le README réserve l'application à la Quest 3 : seule la Quest 3 est annoncée. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/sin-and-punishment-vr/cover.jpg",
+      "sha256": "9aad3f6a05e9a6f57078110a250bafacab92350c4e5ac863f2ffb4e8b949ba21",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "umbrella-chronicles-vr",
+  "revision": 1,
+  "name": "Resident Evil: The Umbrella Chronicles VR",
+  "summary": {
+    "fr": "Resident Evil: The Umbrella Chronicles en réalité virtuelle.",
+    "en": "Resident Evil: The Umbrella Chronicles in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Resident Evil: The Umbrella Chronicles. À fournir : l'image du disque Wii NTSC-U (RBUE08) en .wbfs ou .iso, et la clé commune de la Wii en common-key.bin à côté. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Resident Evil: The Umbrella Chronicles. Needed: the NTSC-U Wii disc image (RBUE08) as .wbfs or .iso, and the Wii common key as common-key.bin beside it. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "Lialan",
+  "links": {
+    "repo": "https://github.com/lialan/reuc-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "lialan/reuc-vr"
+    },
+    "assetPattern": "UmbrellaChroniclesVR-*.apk",
+    "packageName": "org.uc.umbrellachronicles.vr",
+    "signerSha256": "8cbb26aa5786df93d06b23f56ae52105ca7244a39b7fe1098a6fc6f9d84a09e8"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(wbfs|iso)$",
+        "label": {
+          "fr": "Image du disque Wii NTSC-U (RBUE08), .wbfs ou .iso",
+          "en": "Wii disc image, NTSC-U (RBUE08), .wbfs or .iso"
+        },
+        "platform": "wii",
+        "help": {
+          "fr": "Les formats .rvz, .ciso, .wia et .wbf1 découpé ne sont pas lus.",
+          "en": "The .rvz, .ciso, .wia and split .wbf1 formats are not read."
+        }
+      },
+      {
+        "id": "key",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^common-key\\.bin$",
+        "label": {
+          "fr": "Clé commune de la Wii, common-key.bin (16 octets)",
+          "en": "Wii common key, common-key.bin (16 bytes)"
+        },
+        "platform": "wii",
+        "help": {
+          "fr": "Dans le même dossier que l'image du disque.",
+          "en": "In the same folder as the disc image."
+        }
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/UmbrellaChronicles"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README lignes 267-283 (version Quest 0.1.6) : une image .wbfs ou .iso et common-key.bin dans /sdcard/UmbrellaChronicles ou Download. Le disque extrait n'est plus la forme demandée. UmbrellaChroniclesVR.java:86-106. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/umbrella-chronicles-vr/cover.jpg",
+      "sha256": "2d63422a85443c30f07c213414d715049b761049de0661958e4d71d8f5abea8c",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/umbrella-chronicles-vr/icon.png",
+      "sha256": "00447f19c9715748ca639e81b9fa3890396210150c3f78db170ea3c842031728",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

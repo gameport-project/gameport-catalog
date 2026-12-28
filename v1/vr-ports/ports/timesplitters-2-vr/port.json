@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "timesplitters-2-vr",
+  "revision": 1,
+  "name": "TimeSplitters 2 VR",
+  "summary": {
+    "fr": "TimeSplitters 2 en réalité virtuelle, à partir de la version Xbox USA.",
+    "en": "TimeSplitters 2 in virtual reality, from the US Xbox release."
+  },
+  "description": {
+    "fr": "Recompilation statique de la version Xbox, en VR complète. La version PAL n'est pas prise en charge. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A static recompilation of the Xbox game, in full VR. The PAL release is not supported. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "released",
+  "author": "koolandfresh",
+  "license": "GPL-3.0",
+  "links": {
+    "repo": "https://github.com/koolandfresh/TimeSplitters-2-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S",
+        "Quest Pro"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Testé surtout sur Quest 3.",
+        "en": "Tested mainly on Quest 3."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "koolandfresh/TimeSplitters-2-VR"
+    },
+    "assetPattern": "ts2vr-*.apk",
+    "packageName": "org.ts2vr.timesplitters2",
+    "signerSha256": "305540eece9ad1e583f75692364ccf2d6ddea882c1f57889abac18a15051e173"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "disc",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.iso$",
+        "label": {
+          "fr": "TimeSplitters 2 Xbox (USA)",
+          "en": "TimeSplitters 2 Xbox (USA)"
+        },
+        "platform": "xbox",
+        "help": {
+          "fr": "SHA-1 attendu de default.xbe : 3ec95fe3ae9e7794d83a5b489ad8583f352e0c18",
+          "en": "Expected SHA-1 of default.xbe: 3ec95fe3ae9e7794d83a5b489ad8583f352e0c18"
+        }
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier l'image dans Download, puis la choisir dans le port.",
+        "en": "Copy the image to Download, then choose it in the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README : image .iso Xbox américaine choisie dans le port, PAL refusé. Paquet et signature relus sur ts2vr-1.4.1.apk. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/timesplitters-2-vr/cover.jpg",
+      "sha256": "30a477b63d419325f3bb1f0c12fd1045ff0cb2f894845169d9daab39e6c9c259",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/timesplitters-2-vr/icon.png",
+      "sha256": "af371020f00a5063d50dc9afeffdbe76f452dda350f44747c073ad2396dc04d9",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "smash-remix-vr",
+  "revision": 1,
+  "name": "Smash Remix VR",
+  "summary": {
+    "fr": "Super Smash Bros. et Smash Remix en réalité virtuelle.",
+    "en": "Super Smash Bros. and Smash Remix in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Super Smash Bros. et Smash Remix. À fournir : la ROM américaine du jeu, choisie dans le port. Smash Remix 2.0.1 demande cette ROM patchée au préalable. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Super Smash Bros. and Smash Remix. Needed: the USA ROM of the game, chosen in the port. Smash Remix 2.0.1 needs that ROM patched beforehand. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "VistaLargaGames",
+  "links": {
+    "repo": "https://github.com/VistaLargaGames/Smash-Remix-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "VistaLargaGames/Smash-Remix-VR"
+    },
+    "assetPattern": "SmashRemixVR-Quest-*.apk",
+    "packageName": "com.ssb64.recompiled",
+    "signerSha256": "411ccb8063e0f0e4bb36ede8ce2c71c3c1e27d4502c125cfa5c1e8958f1ffa3d"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(z64|n64|v64)$",
+        "label": {
+          "fr": "ROM de Super Smash Bros. ou Smash Remix, américaine",
+          "en": "Super Smash Bros. or Smash Remix ROM, USA"
+        },
+        "platform": "n64"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier la ROM dans Download, puis la choisir dans la fenêtre de démarrage du port.",
+        "en": "Copy the ROM to Download, then choose it in the start window of the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README lignes 5 et 31 : ROM américaine de Super Smash Bros., et ROM Smash Remix 2.0.1 obtenue en la patchant. Paquet et signature relevés sur SmashRemixVR-Quest-0.8.5.apk. L'APK déclare aussi la Quest 3S. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/smash-remix-vr/cover.jpg",
+      "sha256": "4d2d3f654f782152151b8e6e561edbfffef4e532ec68f2bd4d546da124b13e7f",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

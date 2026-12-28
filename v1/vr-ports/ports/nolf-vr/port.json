@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "nolf-vr",
+  "revision": 1,
+  "name": "No One Lives ForeVR",
+  "summary": {
+    "fr": "No One Lives Forever en réalité virtuelle.",
+    "en": "No One Lives Forever in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de No One Lives Forever. À fournir : NOLF.REZ, NOLF2.REZ, nolfu003.rez et nolfu003cres.rez, du jeu mis à jour en 1.003. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of No One Lives Forever. Needed: NOLF.REZ, NOLF2.REZ, nolfu003.rez and nolfu003cres.rez, from the game patched to 1.003. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "alex.nax",
+  "links": {
+    "repo": "https://github.com/alex-nax/relith"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "alex-nax/relith"
+    },
+    "assetPattern": "relith-nolf-quest-*.apk",
+    "packageName": "net.relith.nolf",
+    "signerSha256": "3523c21a712392f02144fa4c86829bc0336991b90c82c0523223140ff4f97d63"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "include": [
+          "*.rez"
+        ],
+        "required": true,
+        "label": {
+          "fr": "Dossier du jeu (fichiers .REZ)",
+          "en": "Folder of the game (.REZ files)"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "NOLF.REZ"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/nolf"
+    },
+    "verify": [
+      {
+        "path": "NOLF.REZ"
+      },
+      {
+        "path": "NOLF2.REZ"
+      },
+      {
+        "path": "nolfu003.rez"
+      },
+      {
+        "path": "nolfu003cres.rez"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Le port doit avoir été lancé une fois, avec l'accès à tous les fichiers autorisé.",
+        "en": "The port must have been started once, with access to all files allowed."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "INSTALL-QUEST.md lignes 95-140 : /sdcard/nolf, quatre fichiers obligatoires. APK 0.4.0 : quest3, quest2, questpro, signature différente de 0.3.1-legacy. La 0.4.1 n'a pas d'APK. FontData.fnt est facultatif, non copié. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/nolf-vr/cover.jpg",
+      "sha256": "ad9b116c10a00fe707fdc1ef1d147f5a3367071f2bbb5f925fce39da0a888462",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/nolf-vr/icon.png",
+      "sha256": "b66879a723ae1d723af44ba2b8a2a437f360f0becb79e5337a22fc61b47de234",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

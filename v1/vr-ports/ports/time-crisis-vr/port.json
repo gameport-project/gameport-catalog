@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "time-crisis-vr",
+  "revision": 1,
+  "name": "Time Crisis VR (Port0r)",
+  "summary": {
+    "fr": "Time Crisis en réalité virtuelle.",
+    "en": "Time Crisis in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Time Crisis. À fournir : timecris.zip et namcoc71.zip (MAME 0.289), le jeu arcade, dans Download. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Time Crisis. Needed: timecris.zip and namcoc71.zip (MAME 0.289), the arcade game set, in Download. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "jacquesdupontd (Port0r)",
+  "links": {
+    "repo": "https://github.com/jacquesdupontd/port0r"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "jacquesdupontd/port0r"
+    },
+    "assetPattern": "Port0r-TimeCrisisVR-v*-quest3.apk",
+    "packageName": "io.port0r.timecrisis",
+    "signerSha256": "b46d8e344201ef9064ebbfb34214006dd4e1773df703e3b2cf04735e1215d28c"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^(timecris|namcoc71)\\.zip$",
+        "label": {
+          "fr": "timecris.zip et namcoc71.zip (MAME 0.289), le jeu arcade, dans Download",
+          "en": "timecris.zip and namcoc71.zip (MAME 0.289), the arcade game set, in Download"
+        },
+        "platform": "arcade"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download"
+    },
+    "verify": [
+      {
+        "path": "timecris.zip"
+      },
+      {
+        "path": "namcoc71.zip"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 353-392 et 659-664 : timecris.zip et namcoc71.zip, ensembles MAME 0.289, dans Download, zips non extraits. Paquet et signature relevés sur l'APK Port0r-TimeCrisisVR-v*-quest3.apk. Le dépôt sert plusieurs jeux et sa dernière version peut être celle d'un autre. L'APK ne contient aucune ROM (liste des fichiers lue). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/time-crisis-vr/cover.jpg",
+      "sha256": "fff18a4f284c8eef94db3daf4fc5d902c58d8fbeb3e5b4a41d938a0fbfa1e8bf",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/time-crisis-vr/icon.png",
+      "sha256": "cb2049eecae3c8b09411307e0c51228d6d93719514c7491aea8339d8d226dd87",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

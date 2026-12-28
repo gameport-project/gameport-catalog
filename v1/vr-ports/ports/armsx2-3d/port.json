@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "armsx2-3d",
+  "revision": 1,
+  "name": "ARMSX2-3D (PS2 Emulator)",
+  "summary": {
+    "fr": "Les jeux PlayStation 2 en relief (émulateur).",
+    "en": "PlayStation 2 games in 3D (emulator)."
+  },
+  "description": {
+    "fr": "Un émulateur PlayStation 2 qui affiche les jeux en relief. À fournir : un BIOS PS2 et des images de jeux PS2, choisis dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A PlayStation 2 emulator that shows the games in 3D. Needed: a PS2 BIOS and images of PS2 games, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/ARMSX2-3D"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/ARMSX2-3D"
+    },
+    "assetPattern": "ARMSX2-3D-*.apk",
+    "packageName": "com.armsx2",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "bios",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(bin|rom0)$",
+        "label": {
+          "fr": "BIOS PS2",
+          "en": "PS2 BIOS"
+        },
+        "platform": "ps2"
+      },
+      {
+        "id": "games",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(iso|chd)$",
+        "label": {
+          "fr": "Images de jeux PS2",
+          "en": "Images of PS2 games"
+        },
+        "platform": "ps2"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README ligne 44 : un BIOS PS2 est obligatoire, il n'était pas annoncé. MainActivityRuntime.kt : sélecteur de fichiers. Seule une pré-version existe. Pico jamais essayé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/armsx2-3d/cover.jpg",
+      "sha256": "eee71ec1848bf8d9f902fca710c9be29a91fc49506cee7b9e468207167def5d9",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/armsx2-3d/icon.png",
+      "sha256": "fc75034bc56de19f613ad6ec74c36420bad2536d2a6d8a16dc340678738d118f",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

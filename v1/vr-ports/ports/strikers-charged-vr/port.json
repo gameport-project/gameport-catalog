@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Mario Strikers Charged VR",
   "summary": {
-    "fr": "Mario Strikers Charged sur casque Quest.",
+    "fr": "Mario Strikers Charged en réalité virtuelle.",
     "en": "Mario Strikers Charged on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Mario Strikers Charged. À fournir : ton disque USA R4QE01 rév. 1.",
-    "en": "A Quest headset port: Mario Strikers Charged. You provide: your USA R4QE01 rev 1 disc."
+    "fr": "Port en réalité virtuelle de Mario Strikers Charged. À fournir : le disque USA R4QE01 rév. 1.",
+    "en": "A virtual reality port of Mario Strikers Charged. Needed: the USA R4QE01 rev 1 disc."
   },
   "category": "decomp",
   "status": "beta",
@@ -69,10 +69,10 @@
         "type": "user-file",
         "required": true,
         "label": {
-          "fr": "Ton disque USA R4QE01 rév. 1",
-          "en": "Your USA R4QE01 rev 1 disc"
+          "fr": "Le disque USA R4QE01 rév. 1",
+          "en": "The USA R4QE01 rev 1 disc"
         },
-        "platform": "pc-other",
+        "platform": "wii",
         "filenamePattern": "(?i).*\\.(iso|rvz|wia)$"
       }
     ],

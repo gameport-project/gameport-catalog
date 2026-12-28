@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "nfsu-vr",
+  "revision": 1,
+  "name": "Need for Speed: Underground VR",
+  "summary": {
+    "fr": "Need for Speed: Underground en réalité virtuelle.",
+    "en": "Need for Speed: Underground in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Need for Speed: Underground. À fournir : le disque de la première Xbox, USA / NTSC-U, en .iso ou .xiso, ou un .zip ou .7z de ses fichiers, choisi dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Need for Speed: Underground. Needed: the original Xbox disc, USA / NTSC-U, as .iso or .xiso, or a .zip or .7z of its files, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "experimental",
+  "author": "DR-89",
+  "links": {
+    "repo": "https://github.com/DR-89/nfsu-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "DR-89/nfsu-vr"
+    },
+    "assetPattern": "NFSU-VR-Quest3-v*.apk",
+    "packageName": "org.nfsu1.quest",
+    "signerSha256": "e3bb767a62063eb445413b7e306c286830072e13d272729f1da3759a0a63c802"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(iso|xiso|zip|7z)$",
+        "label": {
+          "fr": "Disque de Need for Speed: Underground (Xbox, USA)",
+          "en": "Need for Speed: Underground disc (Xbox, USA)"
+        },
+        "platform": "xbox"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier le fichier dans Download, puis l'importer dans le port.",
+        "en": "Copy the file to Download, then import it in the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README lignes 58-101 : import dans l'application d'un .iso, .xiso, .zip ou .7z, version Xbox américaine seulement. Seules des pré-versions existent. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/nfsu-vr/cover.jpg",
+      "sha256": "3969741682fb0757d217e0d3a42c348ef88b2643f5a51d3e18e458f13ee9e38d",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

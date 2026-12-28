@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Jak and Daxter VR",
   "summary": {
-    "fr": "Jak and Daxter sur casque Quest.",
+    "fr": "Jak and Daxter en réalité virtuelle.",
     "en": "Jak and Daxter on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Jak and Daxter. À fournir : ton disque du jeu.",
-    "en": "A Quest headset port: Jak and Daxter. You provide: your game disc."
+    "fr": "Port en réalité virtuelle de Jak and Daxter. À fournir : le disque du jeu.",
+    "en": "A virtual reality port of Jak and Daxter. Needed: the game disc."
   },
   "category": "decomp",
   "status": "beta",
@@ -64,10 +64,10 @@
         "type": "user-file",
         "required": true,
         "label": {
-          "fr": "Ton disque du jeu",
-          "en": "Your game disc"
+          "fr": "Le disque du jeu",
+          "en": "The game disc"
         },
-        "platform": "pc-other",
+        "platform": "ps2",
         "filenamePattern": "(?i).*\\.(iso)$"
       }
     ],

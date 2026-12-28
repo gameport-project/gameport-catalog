@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "questcarnage",
+  "revision": 1,
+  "name": "QuestCarNage (Carmageddon VR)",
+  "summary": {
+    "fr": "Carmageddon en réalité virtuelle.",
+    "en": "Carmageddon in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Carmageddon. À fournir : les fichiers de Carmageddon, avec le dossier DATA. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Carmageddon. Needed: the files of Carmageddon, with the DATA folder. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "maranone",
+  "links": {
+    "repo": "https://github.com/maranone/carnage"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé pour les Meta Quest, sans nommer les modèles.",
+        "en": "Announced for the Meta Quest, without naming the models."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "maranone/carnage"
+    },
+    "assetPattern": "QuestCarnage-Meta-Quest-release.apk",
+    "packageName": "com.github.maranone.questcarnage",
+    "signerSha256": "d2caf6d41e83a727b24ad57b9527e19544d5165c1c7534bb99ec27066aeabb85"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "include": [
+          "DATA/**"
+        ],
+        "required": true,
+        "label": {
+          "fr": "Dossier de Carmageddon (avec DATA)",
+          "en": "Folder of Carmageddon (with DATA)"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "DATA/GENERAL.TXT"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/questcarnage"
+    },
+    "verify": [
+      {
+        "path": "DATA/GENERAL.TXT"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "APK Quest dans b001 et b003. b002 et b004 n'ont que des ZIP pour PC, et la dernière version, pico-test, n'a qu'un APK Pico. QuestCarnageActivity.java:40,247,285-304 : /sdcard/questcarnage, contrôle de DATA/GENERAL.TXT, accès à tous les fichiers déclaré. L'APK Pico est laissé de côté : il n'a pas l'accès à tous les fichiers et lit Android/data/com.github.maranone.questcarnage/files, alors qu'un manifeste n'a qu'une destination (/questcarnage). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/questcarnage/cover.jpg",
+      "sha256": "ebca6b5b7c64c83ca59aa04066eef304d3db21967963a0e3e23025554dc88f1f",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

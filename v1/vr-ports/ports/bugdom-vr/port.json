@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "bugdom-vr",
+  "revision": 1,
+  "name": "Bugdom VR",
+  "summary": {
+    "fr": "Bugdom en réalité virtuelle.",
+    "en": "Bugdom in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Bugdom. Il n'y a aucun fichier de jeu à fournir. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Bugdom. There is no game file to bring. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/Bugdom"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "models": [
+        "PICO 4",
+        "PICO Neo 3"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/Bugdom"
+    },
+    "assetPattern": "Bugdom-VR-*.apk",
+    "packageName": "io.jor.bugdom",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Notes de version : essayé sur Quest 3. Données dans l'APK, sous licence CC BY-NC-SA 4.0. Seule une pré-version existe. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/bugdom-vr/cover.jpg",
+      "sha256": "f47fefd5464ae9d5ae6deb26065307522ac45f3df186157c95c3dbce86617887",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/bugdom-vr/icon.png",
+      "sha256": "4a5be3281480e909aca0b4b5a5c82d2893a78f400adb3bb3cb58c388837eb1f3",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "wc-saga-vr",
+  "revision": 1,
+  "name": "Wing Commander Saga VR",
+  "summary": {
+    "fr": "Wing Commander Saga en réalité virtuelle.",
+    "en": "Wing Commander Saga in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Wing Commander Saga, un jeu gratuit. Au premier lancement, le port télécharge lui-même les données du jeu, environ 3,6 Go. L'installation demande environ 9 Go d'espace libre. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Wing Commander Saga, a free game. On the first start, the port downloads the game data itself, about 3.6 GB. The installation needs about 9 GB of free space. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/WCSaga-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/WCSaga-VR"
+    },
+    "assetPattern": "WCSaga-VR-v*.apk",
+    "packageName": "com.bilko.wcsagavr",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Depuis la v0.1.5-beta, l'installateur « One-Tap » intégré télécharge les données gratuites (3,6 Go) depuis FSNebula et les décompresse dans /sdcard/WCSaga (6,7 Go, environ 9 Go libres pendant l'installation) : README-QUEST lignes 10-20 et notes de version. Seule une pré-version existe. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/wc-saga-vr/cover.jpg",
+      "sha256": "f415fb28a790157a665b8d398be93e7667af48589017f155869b0bfa49a6c620",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/wc-saga-vr/icon.png",
+      "sha256": "588317ad8a6756cfd0bfd1bf63eea0b51ba1309de4083c000b0246bd5f8da2dc",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

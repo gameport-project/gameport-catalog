@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "unreal-gold-vr",
+  "revision": 1,
+  "name": "Unreal Gold VR",
+  "summary": {
+    "fr": "Unreal Gold en réalité virtuelle.",
+    "en": "Unreal Gold in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle d'Unreal Gold. Au premier lancement, le port propose de télécharger le disque d'origine gratuit, 645 Mo, depuis OldUnreal. Une copie déjà possédée convient aussi : les dossiers System, Maps, Textures, Sounds, Music et Help, avec les fichiers System d'origine (226b). La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Unreal Gold. On the first start, the port offers to download the free original disc, 645 MB, from OldUnreal. An existing copy works too: the System, Maps, Textures, Sounds, Music and Help folders, with the original 226b System files. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/Unreal-Gold-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "models": [
+        "PICO 4",
+        "PICO Neo 3"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/Unreal-Gold-VR"
+    },
+    "assetPattern": "UnrealGoldVR-*.apk",
+    "packageName": "com.dpjudas.surrealengine",
+    "signerSha256": "8ba104f5bffe8b7f06e766c0698812544e17c8c64ae21e2fd2bc2958900ca6d0"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "include": [
+          "System/**",
+          "Maps/**",
+          "Textures/**",
+          "Sounds/**",
+          "Music/**",
+          "Help/**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Dossier d'Unreal Gold",
+          "en": "Folder of Unreal Gold"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/SurrealEngine"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 6-62 : dossiers du jeu dans /sdcard/SurrealEngine, accès à tous les fichiers. Paquet et signature relevés sur UnrealGoldVR-1.0.0-beta12.apk. Pico non essayé. Le port propose de télécharger le disque chez OldUnreal quand aucun fichier de jeu n'est trouvé (README lignes 52-55, GameSetupActivity.java, notes de la beta12) : la copie est donc facultative. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/unreal-gold-vr/cover.jpg",
+      "sha256": "e00bf1d1eb5d32e1450e11d8fadaae2260e6fc4a0f2bb90fab7b165492dbd858",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

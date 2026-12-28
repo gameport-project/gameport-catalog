@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "timesplitters-future-perfect-vr",
+  "revision": 1,
+  "name": "TimeSplitters: Future Perfect VR",
+  "summary": {
+    "fr": "TimeSplitters: Future Perfect en réalité virtuelle.",
+    "en": "TimeSplitters: Future Perfect in virtual reality."
+  },
+  "description": {
+    "fr": "Port expérimental de la version Xbox USA (title ID 45410066). Garder la place pour l'image et environ 4 Go de fichiers extraits. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "An experimental port of the US Xbox release (title ID 45410066). Keep room for the image and about 4 GB of extracted files. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "Yurgil",
+  "license": "GPL-3.0",
+  "links": {
+    "repo": "https://github.com/Yurgil/timesplitters-future-perfect-quest3"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Quest 2 et 3S non vérifiées, un écran noir a été signalé sur Quest 2.",
+        "en": "Quest 2 and 3S unverified, a black screen was reported on Quest 2."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Yurgil/timesplitters-future-perfect-quest3"
+    },
+    "assetPattern": "timesplitters-quest3-release.apk",
+    "packageName": "org.tsfp.quest",
+    "signerSha256": "d1b79c9d95731836eddbfe2504925415602f9a11b3b3d7111b44b7707cce48d9"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "disc",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.iso$",
+        "label": {
+          "fr": "TimeSplitters: Future Perfect Xbox (USA)",
+          "en": "TimeSplitters: Future Perfect Xbox (USA)"
+        },
+        "platform": "xbox"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/org.tsfp.quest/files"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Lancer une fois avant la copie, puis « Import » à côté de l'image.",
+        "en": "Start once before copying, then “Import” next to the image."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. README : .iso Xbox américain dans Android/data/org.tsfp.quest/files, puis « Import ». Paquet et signature relus sur l'APK. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/timesplitters-future-perfect-vr/cover.jpg",
+      "sha256": "6901bb88d0e751d0a158f74f0b06db7e723fbda6b90d9537f6c63ee9931a8a39",
+      "width": 600,
+      "height": 900
+    },
+    "hero": {
+      "path": "ports/timesplitters-future-perfect-vr/hero.jpg",
+      "sha256": "12aaecbf11432ba7d2c2f438952705bf377c00d2669021f3374a437ddc9c03f0",
+      "width": 1280,
+      "height": 720
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "astroquest",
+  "revision": 1,
+  "name": "AstroQuest (ASTRO BOT Rescue Mission)",
+  "summary": {
+    "fr": "ASTRO BOT Rescue Mission en réalité virtuelle.",
+    "en": "ASTRO BOT Rescue Mission in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle d'ASTRO BOT Rescue Mission. À fournir : le dossier extrait du jeu PS4 CUSA12392 (ou CUSA12431), avec son eboot.bin, environ 13 Go. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of ASTRO BOT Rescue Mission. Needed: the extracted PS4 game folder CUSA12392 (or CUSA12431), with its eboot.bin, about 13 GB. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "bigmak94",
+  "links": {
+    "repo": "https://github.com/bigmak94/AstroQuest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Testé par l'auteur sur la Quest 3, la Quest 3S n'a pas été essayée.",
+        "en": "Tested by the author on the Quest 3, the Quest 3S has not been tried."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "bigmak94/AstroQuest"
+    },
+    "assetPattern": "AstroQuest-*-Quest3.apk",
+    "packageName": "com.astrobotquest.vrhost",
+    "signerSha256": "82fc483c6b1420ae69507042aff9b7c706c250440c24d722a50515210c42a7cf"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Dossier du jeu PS4 CUSA12392 ou CUSA12431",
+          "en": "PS4 game folder CUSA12392 or CUSA12431"
+        },
+        "platform": "ps4"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/AstroQuest"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 87-95 et MainActivity.java:794 : dossier CUSA dans /sdcard/AstroQuest. APK 0.25 : quest3 et quest3s, pas de Quest Pro. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/astroquest/cover.jpg",
+      "sha256": "c64ad6d073ca06f8d0eeb28c11e3a020975dec8675d2ace8459f96d871277990",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

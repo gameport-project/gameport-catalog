@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "warzone-2100-vr",
+  "revision": 1,
+  "name": "Warzone 2100 VR",
+  "summary": {
+    "fr": "Warzone 2100 en réalité virtuelle.",
+    "en": "Warzone 2100 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Warzone 2100. Il n'y a aucun fichier de jeu à fournir. Le premier lancement décompresse les données, pendant environ une minute. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Warzone 2100. There is no game file to bring. The first start unpacks the game data, for about a minute. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/Warzone2100-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "models": [
+        "PICO 4"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur, avec PICO OS 5.9.0 ou plus récent.",
+        "en": "Tested by the author, with PICO OS 5.9.0 or newer."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/Warzone2100-VR"
+    },
+    "assetPattern": "Warzone2100-VR-Quest-v*.apk",
+    "packageName": "net.wz2100.warzone2100.quest",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Notes de la v0.1.1-beta : jeu complet dans l'APK, jeu libre. Essayé sur Quest 3 et PICO. Seule une pré-version existe. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/warzone-2100-vr/cover.jpg",
+      "sha256": "86bd9a3f2b302b04a3e8e5846931a3113e072658b3c660ecd15d9b6808c7f962",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/warzone-2100-vr/icon.png",
+      "sha256": "cdba3a44f7475c288cf2684b2992410a3862d15b2a866bc865bcdf7d673ac44e",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "preyvr",
+  "revision": 1,
+  "name": "Prey VR (Prey 2006 Quest Port)",
+  "summary": {
+    "fr": "Prey (2006) en réalité virtuelle.",
+    "en": "Prey (2006) in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Prey (2006). À fournir : le dossier « base » de Prey (2006), mis à jour en 1.4, avec pak000.pk4 à pak004.pk4. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Prey (2006). Needed: the “base” folder of Prey (2006), patched to 1.4, with pak000.pk4 to pak004.pk4. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "Luboš & Team Beef",
+  "links": {
+    "repo": "https://github.com/Team-Beef-Studios/PreyVR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Team-Beef-Studios/PreyVR"
+    },
+    "assetPattern": "preyvr-v*.apk",
+    "packageName": "com.lvonasek.preyvr",
+    "signerSha256": "2559de0328c65536a42906a31697514b508dbd72dfa030a313b31a444cfe767e"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "include": [
+          "base/**"
+        ],
+        "rename": {
+          "base": "preybase"
+        },
+        "required": true,
+        "label": {
+          "fr": "Dossier « base » de Prey 1.4",
+          "en": "“base” folder of Prey 1.4"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "base/pak000.pk4"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/PreyVR"
+    },
+    "verify": [
+      {
+        "path": "preybase/pak000.pk4"
+      },
+      {
+        "path": "preybase/pak004.pk4"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Dépôt déplacé vers Team-Beef-Studios. Motif élargi pour suivre les versions. GLES3JNIActivity.java:55-58 et README lignes 30-33. APK v124 : quest2, questpro, quest3, quest3s. Le dossier du jeu s'appelle Prey/base chez Steam, le port le lit sous le nom preybase (README lignes 32-33). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/preyvr/cover.jpg",
+      "sha256": "bda6da69e1438999be3b2ad18889fd3c77d0b2cb62688a0b4fedfae39829ba6b",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/preyvr/icon.png",
+      "sha256": "9d58939ee1d3df93f97290506adb3d334c6edd81a98bc7c03ff76fb60ef5a305",
+      "width": 256,
+      "height": 256
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

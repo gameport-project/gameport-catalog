@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "starship-vr",
+  "revision": 1,
+  "name": "Starship-VR (Star Fox 64)",
+  "summary": {
+    "fr": "Star Fox 64 en réalité virtuelle.",
+    "en": "Star Fox 64 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Star Fox 64. À fournir : l'archive sf64.o2r, faite sur un ordinateur avec Starship à partir de la ROM américaine (1.0 ou 1.1). La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Star Fox 64. Needed: the sf64.o2r archive, made on a computer with Starship from the USA ROM (1.0 or 1.1). Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/Starship-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/Starship-VR"
+    },
+    "assetPattern": "Starship-VR-*.apk",
+    "packageName": "com.starship.vr",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^sf64\\.o2r$",
+        "label": {
+          "fr": "Archive sf64.o2r, faite à partir de la ROM",
+          "en": "sf64.o2r archive, made from the ROM"
+        },
+        "platform": "n64"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/com.starship.vr/files"
+    },
+    "verify": [
+      {
+        "path": "sf64.o2r"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Notes de la v1.0-beta1 et StarshipActivity.java:16-32 : la ROM seule ne suffit pas, il faut sf64.o2r dans Android/data/com.starship.vr/files. Seule une pré-version existe. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/starship-vr/cover.jpg",
+      "sha256": "7dcc38f31f471406ee24d0bde3301e80fb53411b3291a21257418f48ea6190c0",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/starship-vr/icon.png",
+      "sha256": "8f9b40dc54a3a7979a53cb0364343f04af68157f8628e4264e19b29fdaba472e",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

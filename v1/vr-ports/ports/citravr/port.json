@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "CitraVR",
   "summary": {
-    "fr": "L'émulateur 3DS CitraVR sur casque Quest.",
+    "fr": "L'émulateur 3DS CitraVR en réalité virtuelle.",
     "en": "The CitraVR 3DS emulator on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : l'émulateur 3DS CitraVR. À fournir : tes jeux 3DS.",
-    "en": "A Quest headset port: the CitraVR 3DS emulator. You provide: your 3DS games."
+    "fr": "L'émulateur 3DS CitraVR en réalité virtuelle. À fournir : des jeux 3DS.",
+    "en": "The CitraVR 3DS emulator in virtual reality. Needed: 3DS games."
   },
   "category": "emulator",
   "status": "released",
@@ -65,8 +65,8 @@
         "type": "user-folder",
         "required": true,
         "label": {
-          "fr": "Tes jeux 3DS",
-          "en": "Your 3DS games"
+          "fr": "Les jeux 3DS",
+          "en": "3DS games"
         },
         "platform": "pc-other"
       }

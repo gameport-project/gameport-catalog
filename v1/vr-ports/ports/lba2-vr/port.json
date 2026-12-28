@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "lba2-vr",
+  "revision": 1,
+  "name": "Little Big Adventure 2 Classic Quest",
+  "summary": {
+    "fr": "Little Big Adventure 2 en réalité virtuelle.",
+    "en": "Little Big Adventure 2 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Little Big Adventure 2. À fournir : les données du jeu, dont lba2.hqr, ress.hqr et les autres fichiers .hqr. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Little Big Adventure 2. Needed: the data of the game, lba2.hqr, ress.hqr and the other .hqr files among them. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "simsas-experiments",
+  "links": {
+    "repo": "https://github.com/simsas-experiments/lba2-classic-quest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "simsas-experiments/lba2-classic-quest"
+    },
+    "assetPattern": "lba2cc-*-quest-arm64-v8a.apk",
+    "packageName": "org.lbalab.lba2cc",
+    "signerSha256": "54361e3ab6db14e7fd7a5e7f354c4c47d959a338676c8ac055426e348eb84ebc"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Dossier du jeu (fichiers .hqr)",
+          "en": "Folder of the game (.hqr files)"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "lba2.hqr"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/lba2cc"
+    },
+    "verify": [
+      {
+        "path": "lba2.hqr"
+      },
+      {
+        "path": "ress.hqr"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "docs/ANDROID.md lignes 93-100 et RES_DISCOVERY.CPP:426-442 : /sdcard/lba2cc, fichiers .hqr directement dedans. README ligne 32 : Quest 2, 3 et Pro. APK lba2cc-0.0.4-quest-arm64-v8a, signature différente de la 0.0.1. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/lba2-vr/cover.jpg",
+      "sha256": "029d379742e0dc5c4fe9cf2103fe03fec38352a254c7b835576812a8673c5248",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/lba2-vr/icon.png",
+      "sha256": "a37e47944c0dd7e0042ab7f7705b412de322e369aa4b858b25ec707b24525a89",
+      "width": 256,
+      "height": 256
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "teraburst-vr",
+  "revision": 1,
+  "name": "Teraburst VR",
+  "summary": {
+    "fr": "Teraburst en réalité virtuelle.",
+    "en": "Teraburst in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Teraburst. À fournir : terabrst.zip (17 juillet 1998, US UEL), le jeu arcade, dans Download. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Teraburst. Needed: terabrst.zip (July 17, 1998, US UEL), the arcade game set, in Download. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "vr4all-standalone",
+  "links": {
+    "repo": "https://github.com/vr4all-standalone/teraburst-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "vr4all-standalone/teraburst-vr"
+    },
+    "assetPattern": "teraburst-vr-quest.apk",
+    "packageName": "com.vrlightgunhub.teraburst",
+    "signerSha256": "886ac8befd76cd6f801a909e59b26adbc3cbabd57aabbb5ea3384dd7e1262bf2"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^terabrst\\.zip$",
+        "label": {
+          "fr": "terabrst.zip (17 juillet 1998, US UEL), le jeu arcade, dans Download",
+          "en": "terabrst.zip (July 17, 1998, US UEL), the arcade game set, in Download"
+        },
+        "platform": "arcade"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download"
+    },
+    "verify": [
+      {
+        "path": "terabrst.zip"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 69-74 : Download/terabrst.zip, sans CHD ni BIOS à part. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/teraburst-vr/cover.jpg",
+      "sha256": "dd87acac748f2d86b7d6e004577cbe7d1f6f1599cfcd10f7be56aeb7d405a4a6",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

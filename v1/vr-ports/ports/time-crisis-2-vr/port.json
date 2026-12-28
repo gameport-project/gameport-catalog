@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "time-crisis-2-vr",
+  "revision": 1,
+  "name": "Time Crisis II VR (Port0r)",
+  "summary": {
+    "fr": "Time Crisis II en réalité virtuelle.",
+    "en": "Time Crisis II in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Time Crisis II. À fournir : timecrs2.zip (MAME 0.289), le jeu arcade, dans Download. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Time Crisis II. Needed: timecrs2.zip (MAME 0.289), the arcade game set, in Download. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "jacquesdupontd (Port0r)",
+  "links": {
+    "repo": "https://github.com/jacquesdupontd/port0r"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "jacquesdupontd/port0r"
+    },
+    "assetPattern": "Port0r-TimeCrisisIIVR-v*-quest3.apk",
+    "packageName": "io.port0r.timecrisis2",
+    "signerSha256": "b46d8e344201ef9064ebbfb34214006dd4e1773df703e3b2cf04735e1215d28c"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^(timecrs2)\\.zip$",
+        "label": {
+          "fr": "timecrs2.zip (MAME 0.289), le jeu arcade, dans Download",
+          "en": "timecrs2.zip (MAME 0.289), the arcade game set, in Download"
+        },
+        "platform": "arcade"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/Download"
+    },
+    "verify": [
+      {
+        "path": "timecrs2.zip"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 353-392 et 659-664 : timecrs2.zip, ensembles MAME 0.289, dans Download, zips non extraits. Paquet et signature relevés sur l'APK Port0r-TimeCrisisIIVR-v*-quest3.apk. Le dépôt sert plusieurs jeux et sa dernière version peut être celle d'un autre. L'APK ne contient aucune ROM (liste des fichiers lue). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/time-crisis-2-vr/cover.jpg",
+      "sha256": "6a2398d2e1c64c2d69d346ddd7d2104dc9c9e0c866dee45318eafbc65e05a77e",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

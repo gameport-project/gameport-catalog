@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "ctr-turbocharged-vr",
+  "revision": 1,
+  "name": "CTR: Turbocharged VR (Crash Team Racing)",
+  "summary": {
+    "fr": "Crash Team Racing en réalité virtuelle.",
+    "en": "Crash Team Racing in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Crash Team Racing. À fournir : le disque NTSC-U SCUS-94426 en .bin brut, nommé ctr-u.bin. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Crash Team Racing. Needed: the NTSC-U disc SCUS-94426 as a raw .bin, named ctr-u.bin. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/CTR-Turbocharged-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/CTR-Turbocharged-VR"
+    },
+    "assetPattern": "CTR-Turbocharged-VR-v*.apk",
+    "packageName": "com.bilko.ctrvr",
+    "signerSha256": "0efb8b987f8af0e45f8c5f8a89f2a14801a7e6ecacb21517d186c23eeb2ad553"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^ctr-u\\.bin$",
+        "label": {
+          "fr": "Disque de Crash Team Racing, PS1, NTSC-U, ctr-u.bin",
+          "en": "Crash Team Racing disc, PS1, NTSC-U, ctr-u.bin"
+        },
+        "platform": "ps1"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/CTR/assets"
+    },
+    "verify": [
+      {
+        "path": "ctr-u.bin"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README-QUEST lignes 10-23 et notes de la v0.1.0 : /sdcard/CTR/assets/ctr-u.bin, accès à tous les fichiers. Paquet et signature relevés sur CTR-Turbocharged-VR-v0.1.0.apk. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/ctr-turbocharged-vr/cover.jpg",
+      "sha256": "cbc16924dc659994e3207b3c41ce19717bf0f465218e758d75ca594301cef7d5",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

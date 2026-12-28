@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "0ad-vr",
+  "revision": 1,
+  "name": "0 A.D. VR",
+  "summary": {
+    "fr": "0 A.D. en réalité virtuelle.",
+    "en": "0 A.D. in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de 0 A.D. À fournir : les données gratuites de 0 A.D., une archive d'environ 2 Go jointe à la version publiée par le projet, à décompresser dans le dossier 0AD. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of 0 A.D. Needed: the free data of 0 A.D., an archive of about 2 GB attached to the release of the project, unpacked into the 0AD folder. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/0AD-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/0AD-VR"
+    },
+    "assetPattern": "0AD-VR-Quest-v*.apk",
+    "packageName": "com.bilko.zeroadvr",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Données de 0 A.D. (archive 0AD-VR-Quest-data, décompressée)",
+          "en": "Data of 0 A.D. (0AD-VR-Quest-data archive, unpacked)"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/0AD"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "ZeroADActivity.java:63 lit /sdcard/0AD. Archive 0AD-VR-Quest-data-v0.1.0-beta.zip dans la release. APK v0.1.0-beta : quest2, questpro, quest3, quest3s. Seule une pré-version existe. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/0ad-vr/cover.jpg",
+      "sha256": "482c60db46556c7cf57bdc2bc068996c23771e6c8354205ffb29093f95b197c8",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/0ad-vr/icon.png",
+      "sha256": "07854bb0ce2492a2d2c37ddd4f6c5d20c40d0e029103f16fa223f60d716b3d3e",
+      "width": 512,
+      "height": 512
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

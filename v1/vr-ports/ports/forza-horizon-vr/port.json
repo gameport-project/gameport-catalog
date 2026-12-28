@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "forza-horizon-vr",
+  "revision": 1,
+  "name": "Forza Horizon VR",
+  "summary": {
+    "fr": "Forza Horizon (2012) en réalité virtuelle.",
+    "en": "Forza Horizon (2012) in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Forza Horizon (2012). À fournir : le dossier extrait du disque Xbox 360, USA MS-2505, avec default.xex, choisi dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Forza Horizon (2012). Needed: the extracted folder of the Xbox 360 disc, USA MS-2505, with default.xex, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/ForzaHorizon-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "models": [
+        "PICO 4 Ultra"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/ForzaHorizon-VR"
+    },
+    "assetPattern": "ForzaHorizon-VR-*.apk",
+    "packageName": "studio.deimos.pinyonshift",
+    "signerSha256": "1a925f54aab1fe037d821d666a12afe97dec9113d31b9f1bac2348a351abf099"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Disque de Forza Horizon extrait (Xbox 360, USA)",
+          "en": "Extracted Forza Horizon disc (Xbox 360, USA)"
+        },
+        "platform": "xbox360",
+        "keyFiles": [
+          "default.xex"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier le dossier sur cet appareil, puis le choisir dans le port.",
+        "en": "Copy the folder to this device, then choose it in the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "SetupActivity.java:39,317 : choix du dossier qui contient default.xex. C'est un dossier, pas un fichier. README ligne 117 : disque USA MS-2505. README-QUEST ligne 3 : Quest 3 et PICO 4 Ultra. Seule une pré-version existe. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/forza-horizon-vr/cover.jpg",
+      "sha256": "6dab8d883354ef3e595f73305bad3e47fd867eae93045da5e314cb0b102bb306",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/forza-horizon-vr/icon.png",
+      "sha256": "9ae8feeae8cde937fd7e442c7ac8a6bb044d760ada18f5c4d3534027dbe0a6d5",
+      "width": 432,
+      "height": 432
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

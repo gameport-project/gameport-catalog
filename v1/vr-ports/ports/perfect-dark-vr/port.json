@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Perfect Dark VR",
   "summary": {
-    "fr": "Perfect Dark sur casque Quest.",
+    "fr": "Perfect Dark en réalité virtuelle.",
     "en": "Perfect Dark on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Perfect Dark. À fournir : la ROM NTSC du jeu (.z64), choisie dans le port.",
-    "en": "A Quest headset port: Perfect Dark. To provide: the NTSC ROM of the game (.z64), chosen in the port."
+    "fr": "Port en réalité virtuelle de Perfect Dark. À fournir : la ROM NTSC du jeu (.z64), choisie dans le port.",
+    "en": "A virtual reality port of Perfect Dark. Needed: the NTSC ROM of the game (.z64), chosen in the port."
   },
   "category": "decomp",
   "status": "beta",
@@ -74,7 +74,7 @@
           "fr": "ROM NTSC (.z64)",
           "en": "NTSC ROM (.z64)"
         },
-        "platform": "pc-other",
+        "platform": "n64",
         "filenamePattern": "(?i).*\\.(z64)$"
       }
     ],

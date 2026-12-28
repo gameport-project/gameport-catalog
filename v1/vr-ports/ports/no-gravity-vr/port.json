@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "no-gravity-vr",
+  "revision": 1,
+  "name": "No Gravity VR",
+  "summary": {
+    "fr": "No Gravity en réalité virtuelle.",
+    "en": "No Gravity in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de No Gravity. Il n'y a aucun fichier de jeu à fournir. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of No Gravity. There is no game file to bring. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/NoGravity-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "models": [
+        "PICO 4",
+        "PICO Neo 3"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/NoGravity-VR"
+    },
+    "assetPattern": "NoGravity-VR-v*-beta.apk",
+    "packageName": "com.bilko.nogravityvr",
+    "signerSha256": "0efb8b987f8af0e45f8c5f8a89f2a14801a7e6ecacb21517d186c23eeb2ad553"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README-QUEST lignes 4 et 55-57 : tout le jeu est dans l'APK, essayé sur Quest 3, Pico non essayé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/no-gravity-vr/cover.jpg",
+      "sha256": "f2b448c6637b29aadbb7c3dc609ea707857b7d219e355fd27cfb7e92e105ad44",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/no-gravity-vr/icon.png",
+      "sha256": "2bd93c7d1f39e699888fdd5be086a842006c6e86139a86c226fb19e3b7ed3721",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "Ghost Squad Evolution VR",
   "summary": {
-    "fr": "Ghost Squad Evolution sur casque Quest.",
+    "fr": "Ghost Squad Evolution en réalité virtuelle.",
     "en": "Ghost Squad Evolution on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Ghost Squad Evolution. À fournir : ta copie du jeu (vsg_l).",
-    "en": "A Quest headset port: Ghost Squad Evolution. You provide: your copy of the game (vsg_l)."
+    "fr": "Port en réalité virtuelle de Ghost Squad Evolution. À fournir : la copie du jeu (vsg_l).",
+    "en": "A virtual reality port of Ghost Squad Evolution. Needed: the copy of the game (vsg_l)."
   },
   "category": "decomp",
   "status": "beta",
@@ -70,10 +70,10 @@
         "type": "user-folder",
         "required": true,
         "label": {
-          "fr": "Ta copie du jeu (vsg_l)",
-          "en": "Your copy of the game (vsg_l)"
+          "fr": "La copie du jeu (vsg_l)",
+          "en": "The copy of the game (vsg_l)"
         },
-        "platform": "pc-other",
+        "platform": "arcade",
         "include": [
           "vsg_l/**"
         ],

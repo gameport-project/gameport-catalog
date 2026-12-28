@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "silent-scope-vr",
+  "revision": 1,
+  "name": "Silent Scope VR",
+  "summary": {
+    "fr": "Silent Scope en réalité virtuelle.",
+    "en": "Silent Scope in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Silent Scope. À fournir : le disque Dreamcast, US V1.000, en un fichier .cue et ses trois pistes .bin, choisis ensemble dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Silent Scope. Needed: the Dreamcast disc, US V1.000, as one .cue file and its three .bin tracks, chosen together in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "emulator",
+  "status": "beta",
+  "author": "vr4all-standalone",
+  "links": {
+    "repo": "https://github.com/vr4all-standalone/silent-scope-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "vr4all-standalone/silent-scope-vr"
+    },
+    "assetPattern": "silent-scope-vr-quest.apk",
+    "packageName": "com.vrlightgunhub.silentscope",
+    "signerSha256": "762a8b76662868be492cf224780f238a6b7dbc30ccca4310ca9c97366664ccc8"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(cue|bin)$",
+        "label": {
+          "fr": "Disque de Silent Scope (Dreamcast, US V1.000), .cue et trois .bin",
+          "en": "Silent Scope disc (Dreamcast, US V1.000), .cue and three .bin"
+        },
+        "platform": "dreamcast"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier les quatre fichiers dans Download, puis dans le port : « Choose disc files ».",
+        "en": "Copy the four files to Download, then in the port: “Choose disc files”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 58-75 : le .cue et les trois .bin choisis ensemble. Les formats .gdi, .chd et .zip écrits auparavant ne sont pas acceptés. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/silent-scope-vr/cover.jpg",
+      "sha256": "7f6be3e2cf376841434055a59cf83fc78f47db236f32beb594ea1e8f17bc1cb8",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/silent-scope-vr/icon.png",
+      "sha256": "c86d684f1e04ce1011573c93adb10f19c090ecc5626d66355103cd6aa64e493c",
+      "width": 144,
+      "height": 144
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

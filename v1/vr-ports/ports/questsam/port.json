@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "questsam",
+  "revision": 1,
+  "name": "Serious Sam Classic VR (QuestSam)",
+  "summary": {
+    "fr": "Serious Sam Classic en réalité virtuelle.",
+    "en": "Serious Sam Classic in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Serious Sam Classic. À fournir : les archives .gro du jeu, dont SE1_00.gro. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Serious Sam Classic. Needed: the .gro archives of the game, SE1_00.gro among them. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "maranone",
+  "links": {
+    "repo": "https://github.com/maranone/QuestSam"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé pour les Meta Quest, sans nommer les modèles.",
+        "en": "Announced for the Meta Quest, without naming the models."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "maranone/QuestSam"
+    },
+    "assetPattern": "questsam.apk",
+    "packageName": "com.github.maranone.questsam",
+    "signerSha256": "d2caf6d41e83a727b24ad57b9527e19544d5165c1c7534bb99ec27066aeabb85"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "filenamePattern": "(?i)^SE1_00\\.gro$",
+        "label": {
+          "fr": "Dossier du jeu (archives .gro)",
+          "en": "Folder of the game (.gro archives)"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/questsam"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Versions b001 à b004 : APK Quest (la plus récente est questsam.apk dans b004). La dernière version du dépôt, pico-test, n'a qu'un APK Pico. Même paquet et même signature. README « Without ADB » et QuestActivity.java:35,45,181,247 : /sdcard/questsam, SE1_00.gro, accès à tous les fichiers déclaré dans l'APK Quest. L'APK Pico est laissé de côté : il n'a pas l'accès à tous les fichiers et lit Android/data/com.github.maranone.questsam/files, alors qu'un manifeste n'a qu'une destination (/questsam). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/questsam/cover.jpg",
+      "sha256": "7ff09176efba209e48eebabacc10a0f972acf12b5229d7f30cc8fedeb9377349",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/questsam/icon.png",
+      "sha256": "2a4acc4dce0aaee6c01dbc49e9f6c1b6c3cd70a111c4b63ccbe49bdca5d6054d",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

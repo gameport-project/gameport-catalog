@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "scp-containment-breach-vr",
+  "revision": 1,
+  "name": "SCP: Containment Breach VR",
+  "summary": {
+    "fr": "SCP: Containment Breach en réalité virtuelle.",
+    "en": "SCP: Containment Breach in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de SCP: Containment Breach. Il n'y a aucun fichier de jeu à fournir. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of SCP: Containment Breach. There is no game file to bring. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "lauti8483",
+  "links": {
+    "repo": "https://github.com/lauti8483/SCP-CONTAINMENT-BREACH-VR-STANDALONE-ANDROID"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "lauti8483/SCP-CONTAINMENT-BREACH-VR-STANDALONE-ANDROID"
+    },
+    "assetPattern": "scp-cb-quest3-vr-*.apk",
+    "packageName": "org.scpcb.questvr",
+    "signerSha256": "04aa345e1f6629cfd241d3478665c2baf5f883487831162bcf2bd2b78c5211c2"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK VR scp-cb-quest3-vr-2.6.apk est dans la version VR1, la dernière version du dépôt (ANDROID1) est celle pour téléphone. Les fichiers du jeu, gratuit, sont dans l'APK (assets/scp/files). APK : quest3. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/scp-containment-breach-vr/cover.jpg",
+      "sha256": "7aaf94673333d76da746d39fddf784a5a679f32dfdbe2fd930184820c34e43ac",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

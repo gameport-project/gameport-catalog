@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "opencmr2-vr",
+  "revision": 1,
+  "name": "Colin McRae Rally 2.0 VR (OpenCMR2)",
+  "summary": {
+    "fr": "Colin McRae Rally 2.0 en réalité virtuelle.",
+    "en": "Colin McRae Rally 2.0 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Colin McRae Rally 2.0. À fournir : un .zip du jeu PC installé, choisi dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Colin McRae Rally 2.0. Needed: a .zip of the installed PC game, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "DR-89",
+  "links": {
+    "repo": "https://github.com/DR-89/opencmr2-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "DR-89/opencmr2-vr"
+    },
+    "assetPattern": "OpenCMR2-VR-Quest-arm64-v*.apk",
+    "packageName": "org.opencmr2.vr",
+    "signerSha256": "e1ae728f10e9a1e38062ed4e95cb021180e53ab31af80302e371eea28ac0818e"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.zip$",
+        "label": {
+          "fr": ".zip du jeu PC installé",
+          "en": ".zip of the installed PC game"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier le .zip dans Download, puis dans le port : « Select game data ZIP ».",
+        "en": "Copy the .zip to Download, then in the port: “Select game data ZIP”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 29-112 : ZIP du dossier installé (Game, FrontEnd, Sounds) dans Download, puis « Select game data ZIP ». Paquet et signature relevés sur OpenCMR2-VR-Quest-arm64-v0.1.0.apk. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/opencmr2-vr/cover.jpg",
+      "sha256": "3b3955f8334da1148664fd3fdff3f6283729df332032616d7ea10b4cb865ea20",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

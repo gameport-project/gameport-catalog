@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "wipeout-rewrite-vr",
+  "revision": 1,
+  "name": "wipEout Rewrite VR",
+  "summary": {
+    "fr": "wipEout (1995) en réalité virtuelle.",
+    "en": "wipEout (1995) in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de wipEout (1995). À fournir : les données de la version PS1 NTSC de wipEout, envoyées depuis un ordinateur avec le script du projet. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of wipEout (1995). Needed: the data of the PS1 NTSC version of wipEout, sent from a computer with the script of the project. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/Wipeout-Rewrite-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "models": [
+        "PICO 4",
+        "PICO 4 Ultra",
+        "PICO Neo 3"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/Wipeout-Rewrite-VR"
+    },
+    "assetPattern": "WipeoutRewriteVR-*-quest.apk",
+    "variants": [
+      {
+        "family": "pico",
+        "assetPattern": "WipeoutRewriteVR-*-pico.apk"
+      }
+    ],
+    "packageName": "online.portroyale.wipeoutrewritevr",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i)^wipeout\\.tar$",
+        "label": {
+          "fr": "wipeout.tar, fait par le script du projet",
+          "en": "wipeout.tar, made by the script of the project"
+        },
+        "platform": "ps1"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/online.portroyale.wipeoutrewritevr/files"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 262-275 et android/push_data.sh : un seul fichier wipeout.tar dans Android/data/online.portroyale.wipeoutrewritevr/files, que le jeu décompresse. Un APK Quest et un APK Pico, même paquet et même signature. Seule une pré-version existe. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/wipeout-rewrite-vr/cover.jpg",
+      "sha256": "2baf26d28ec45547442607df6c295b8de4f024488d96dd8df6495a21dd942de6",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

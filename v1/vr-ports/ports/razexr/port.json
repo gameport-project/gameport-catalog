@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "razexr",
+  "revision": 1,
+  "name": "RazeXR (Duke Nukem 3D, Blood, Shadow Warrior)",
+  "summary": {
+    "fr": "Duke Nukem 3D, Blood et Shadow Warrior en réalité virtuelle.",
+    "en": "Duke Nukem 3D, Blood and Shadow Warrior in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Duke Nukem 3D, Blood et Shadow Warrior. À fournir : les fichiers de chaque jeu dans son dossier : raze/duke (DUKE3D.GRP), raze/blood (BLOOD.RFF), raze/shadowwarrior (SW.GRP). L'épisode shareware de Duke Nukem 3D est inclus. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Duke Nukem 3D, Blood and Shadow Warrior. Needed: the files of each game in its folder: raze/duke (DUKE3D.GRP), raze/blood (BLOOD.RFF), raze/shadowwarrior (SW.GRP). The shareware episode of Duke Nukem 3D is included. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "released",
+  "author": "Team Beef",
+  "links": {
+    "repo": "https://github.com/Team-Beef-Studios/RazeXR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest",
+        "Quest 2"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "L'application déclare les Quest et Quest 2, les modèles suivants ne sont pas nommés.",
+        "en": "The app declares the Quest and Quest 2, the later models are not named."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Team-Beef-Studios/RazeXR"
+    },
+    "assetPattern": "razexr-*.apk",
+    "packageName": "com.drbeef.razexr",
+    "signerSha256": "cb8c4dc47094b956c347c0706ae76798bca2a0e8134ff65f510910a55d0a9be1"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "include": [
+          "raze/**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Dossier raze avec les fichiers des jeux",
+          "en": "raze folder with the files of the games"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/RazeXR"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "GLES3JNIActivity.java:184-193 : /sdcard/RazeXR/raze/duke, blood, shadowwarrior, rampage, ridesagain, exhumed, ww2gi, nam. Le port y copie le shareware DUKE3D.GRP. APK 1.0.0 : quest et quest2. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/razexr/cover.jpg",
+      "sha256": "632d0c7c56f84c717a85aa0ee89f2e9dd942dc5693b8494860ec90129f35cd47",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/razexr/icon.png",
+      "sha256": "b9dc7d4a88de0a89e1dfc6cb0bca5a462136152407193ddd6c55f4311d6c9852",
+      "width": 144,
+      "height": 144
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

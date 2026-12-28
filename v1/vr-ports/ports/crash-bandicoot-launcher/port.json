@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "crash-bandicoot-launcher",
+  "revision": 1,
+  "name": "Crash Bandicoot Launcher",
+  "summary": {
+    "fr": "Crash Bandicoot (PS1) en réalité virtuelle.",
+    "en": "Crash Bandicoot (PS1) in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Crash Bandicoot (PS1). À fournir : le disque NTSC-U SCUS-94900, en .chd ou en .cue avec ses .bin, choisi dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Crash Bandicoot (PS1). Needed: the NTSC-U disc SCUS-94900, as .chd or as .cue with its .bin files, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/CrashBandicoot-Launcher"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/CrashBandicoot-Launcher"
+    },
+    "assetPattern": "CrashBandicoot-*.apk",
+    "packageName": "io.github.matteo842.crashlauncher.runtime",
+    "signerSha256": "beef557a67edd3d377592771d24968270845c73dc75287239f8ee2f7fbe920ef"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(chd|cue|bin)$",
+        "label": {
+          "fr": "Disque de Crash Bandicoot, NTSC-U (SCUS-94900)",
+          "en": "Crash Bandicoot disc, NTSC-U (SCUS-94900)"
+        },
+        "platform": "ps1"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier l'image dans Download, puis dans le port : « Select disc ».",
+        "en": "Copy the image to Download, then in the port: “Select disc”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README Quest : disque choisi dans le lanceur. Motif élargi pour suivre les versions. Seule une pré-version existe (v2.0.0-beta.1). Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/crash-bandicoot-launcher/cover.jpg",
+      "sha256": "1cbd887e21743affcd6fe31878d749ad169443483c131a38c59438e26afd1775",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/crash-bandicoot-launcher/icon.png",
+      "sha256": "9c1efe2a828484f09603b291de58d42aee7f125df4b59c06da85bbc8ddc4da17",
+      "width": 432,
+      "height": 432
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

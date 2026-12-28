@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "opentie-vr",
+  "revision": 1,
+  "name": "OpenTIE VR (Star Wars: TIE Fighter)",
+  "summary": {
+    "fr": "Star Wars: TIE Fighter en réalité virtuelle.",
+    "en": "Star Wars: TIE Fighter in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Star Wars: TIE Fighter. À fournir : le jeu possédé sur Steam (STAR WARS TIE Fighter Special Edition). La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Star Wars: TIE Fighter. Needed: the game owned on Steam (STAR WARS TIE Fighter Special Edition). Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/OpenTIE-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/OpenTIE-VR"
+    },
+    "assetPattern": "OpenTIE-VR-v*-beta.apk",
+    "packageName": "com.bilko.opentievr",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 355250,
+        "os": "windows",
+        "include": [
+          "collectors_cd/**",
+          "remastered/**"
+        ],
+        "rename": {
+          "collectors_cd": "TIE95",
+          "remastered": "TIE98"
+        },
+        "required": true,
+        "label": {
+          "fr": "STAR WARS TIE Fighter Special Edition (Steam)",
+          "en": "STAR WARS TIE Fighter Special Edition (Steam)"
+        },
+        "platform": "pc-steam"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/OpenTIE"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README-QUEST lignes 11-19 et OpenTIEActivity.java:23-25 : dossiers Steam collectors_cd vers /OpenTIE/TIE95 et remastered vers /OpenTIE/TIE98. appId donné par le README. Seule une pré-version existe. Pico : même APK, non essayé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/opentie-vr/cover.jpg",
+      "sha256": "b56388323bee3cd5fe6e3260252746944b3585cffd151eb9fe7694611ded353b",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/opentie-vr/icon.png",
+      "sha256": "26f0f61a4701ac36989ac6828cda95860bc14d509bbf4bf2a0d6b59d192bd9f2",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

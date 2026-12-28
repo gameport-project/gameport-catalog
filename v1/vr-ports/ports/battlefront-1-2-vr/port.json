@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "battlefront-1-2-vr",
+  "revision": 1,
+  "name": "Star Wars Battlefront 1 & 2 VR",
+  "summary": {
+    "fr": "Star Wars Battlefront 1 et 2 en réalité virtuelle.",
+    "en": "Star Wars Battlefront 1 and 2 in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Star Wars Battlefront 1 et 2. À fournir : des données d'environ 9 Go, fabriquées sur un ordinateur avec l'outil du projet à partir des deux jeux. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Star Wars Battlefront 1 and 2. Needed: data of about 9 GB, built on a computer with the tool of the project from both games. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/openbf-vr"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/openbf-vr"
+    },
+    "assetPattern": "Battlefront-1-2-VR-v*-beta.apk",
+    "packageName": "com.bilko.openbfvr",
+    "signerSha256": "0efb8b987f8af0e45f8c5f8a89f2a14801a7e6ecacb21517d186c23eeb2ad553"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Données fabriquées à partir de Battlefront et Battlefront II",
+          "en": "Data built from Battlefront and Battlefront II"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "adb-only",
+      "path": "Android/data/com.bilko.openbfvr/files"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README-QUEST lignes 16-60 : les deux jeux sont obligatoires, le script Install-Battlefront-VR.bat ou scripts/pack.py fabrique les données, copiées dans Android/data/com.bilko.openbfvr/files. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/battlefront-1-2-vr/cover.jpg",
+      "sha256": "c897da7481a712a7029c0f105c95564f186b2ca55ab43191d8ee8a4720a8d348",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/battlefront-1-2-vr/icon.png",
+      "sha256": "26e284784cf4707f223747f075bf9f94e31044bebfeb3772fea2df72d4ac97d3",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "lets-go-jungle-vr",
+  "revision": 1,
+  "name": "Let's Go Jungle! VR",
+  "summary": {
+    "fr": "Let's Go Jungle! en réalité virtuelle.",
+    "en": "Let's Go Jungle! in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Let's Go Jungle! À fournir : les éléments lgj_final, data, shader et extraShader du jeu arcade. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Let's Go Jungle! Needed: the lgj_final, data, shader and extraShader items of the arcade game. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "lialan",
+  "links": {
+    "repo": "https://github.com/lialan/lindbergh-recomp-ports"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "lialan/lindbergh-recomp-ports"
+    },
+    "assetPattern": "LetsGoJungleVR-v*-quest3.apk",
+    "packageName": "org.lindbergh.lgj.vr",
+    "signerSha256": "99bc98f9db8c8cf44ade1be50b05d76afff3a087e796b33cda32e2e08cdfbb01"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Éléments lgj_final, data, shader et extraShader du jeu",
+          "en": "lgj_final, data, shader and extraShader items of the game"
+        },
+        "platform": "arcade",
+        "keyFiles": [
+          "lgj_final"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/LetsGoJungle"
+    },
+    "verify": [
+      {
+        "path": "lgj_final"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "L'APK contient le code du jeu recompilé pour ARM64, sans ses données. Le motif, le paquet et la signature étaient ceux de Ghost Squad Evolution. L'APK a quitté la dernière version : le plus récent est LetsGoJungleVR-v0.2.7-quest3.apk (release v0.2.7). README lignes 88-90 : /sdcard/LetsGoJungle. docs/QUEST-RELEASE.md lignes 82-84 et 102 : lgj_final. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/lets-go-jungle-vr/cover.jpg",
+      "sha256": "dc4fd8400b98aaaf06f141339645adb61531dc88f72acbdcfbadc8061f7807b7",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/lets-go-jungle-vr/icon.png",
+      "sha256": "fefc8644a3d41fc781f98d36439bd0f1ae5313c2ff968686820007af52668702",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

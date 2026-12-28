@@ -4,12 +4,12 @@
   "revision": 1,
   "name": "QuestCraft (Minecraft: Java Edition)",
   "summary": {
-    "fr": "Minecraft: Java Edition sur casque Quest.",
+    "fr": "Minecraft: Java Edition en réalité virtuelle.",
     "en": "Minecraft: Java Edition on Quest headsets."
   },
   "description": {
-    "fr": "Port pour casque Quest : Minecraft: Java Edition. Aucun fichier de jeu à copier à la main. Un compte possédant Minecraft: Java Edition est nécessaire pour le jeu complet.",
-    "en": "A Quest headset port: Minecraft: Java Edition. No game file to copy by hand. An account that owns Minecraft: Java Edition is needed for the full game."
+    "fr": "Port en réalité virtuelle de Minecraft: Java Edition. Aucun fichier de jeu à copier à la main. Un compte possédant Minecraft: Java Edition est nécessaire pour le jeu complet.",
+    "en": "A virtual reality port of Minecraft: Java Edition. No game file to copy by hand. An account that owns Minecraft: Java Edition is needed for the full game."
   },
   "category": "source-port",
   "status": "released",

@@ -8,8 +8,8 @@
     "en": "Fate of the Galaxy, a free Star Wars total conversion, in virtual reality."
   },
   "description": {
-    "fr": "Simulateur spatial Star Wars gratuit porté sur le moteur FreeSpace Open. L'application télécharge elle-même les données au premier lancement (environ 2,6 Go, 4,6 Go sur le casque).",
-    "en": "A free Star Wars space sim on the FreeSpace Open engine. The app downloads its own game data on first start (about 2.6 GB, 4.6 GB on the headset)."
+    "fr": "Simulateur spatial Star Wars gratuit porté sur le moteur FreeSpace Open. L'application télécharge elle-même les données au premier lancement (environ 2,6 Go, 4,6 Go sur cet appareil).",
+    "en": "A free Star Wars space sim on the FreeSpace Open engine. The app downloads its own game data on first start (about 2.6 GB, 4.6 GB on this device)."
   },
   "category": "source-port",
   "status": "released",

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "strikers-quest-mr",
+  "revision": 1,
+  "name": "Quest 3 Strikers (Super Mario Strikers MR)",
+  "summary": {
+    "fr": "Super Mario Strikers en réalité virtuelle.",
+    "en": "Super Mario Strikers in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Super Mario Strikers. À fournir : l'image du disque GameCube, en .iso, .rvz ou .wia, dans Download. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Super Mario Strikers. Needed: the GameCube disc image, as .iso, .rvz or .wia, in Download. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "experimental",
+  "author": "LanceSweatpants",
+  "links": {
+    "repo": "https://github.com/LanceSweatpants/Strikers-Quest-MR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3, la Quest 3S n'a pas été essayée.",
+        "en": "Tested by the author on the Quest 3, the Quest 3S has not been tried."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "LanceSweatpants/Strikers-Quest-MR"
+    },
+    "assetPattern": "QuestStrikers-alpha*.apk",
+    "packageName": "io.github.newcoke.strikers",
+    "signerSha256": "46182b24baf4440d6f36903c3f038a89ba40807c1ceb093ae1ce4b0b4931c014"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(iso|rvz|wia)$",
+        "label": {
+          "fr": "Disque de Super Mario Strikers (GameCube)",
+          "en": "Super Mario Strikers disc (GameCube)"
+        },
+        "platform": "gamecube"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier l'image dans Download. Si le port ne la trouve pas : « Choose game file ».",
+        "en": "Copy the image to Download. If the port does not find it: “Choose game file”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README lignes 204-262 : image dans Download, trouvée seule ou par « Choose game file ». Paquet et signature relevés sur QuestStrikers-alpha1.20.apk. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/strikers-quest-mr/cover.jpg",
+      "sha256": "8442f63c3172bb2c136888c9e1170e82ba95c049ccfebf28028368a508944874",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}

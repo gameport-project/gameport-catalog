@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "openxvt-vr",
+  "revision": 1,
+  "name": "OpenXvT VR (X-Wing vs. TIE Fighter)",
+  "summary": {
+    "fr": "Star Wars: X-Wing vs. TIE Fighter en réalité virtuelle.",
+    "en": "Star Wars: X-Wing vs. TIE Fighter in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Star Wars: X-Wing vs. TIE Fighter. À fournir : le jeu possédé sur Steam (STAR WARS X-Wing vs TIE Fighter: Balance of Power Campaigns). La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Star Wars: X-Wing vs. TIE Fighter. Needed: the game owned on Steam (STAR WARS X-Wing vs TIE Fighter: Balance of Power Campaigns). Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/OpenXvT-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/OpenXvT-VR"
+    },
+    "assetPattern": "OpenXvT-VR-v*-beta.apk",
+    "packageName": "com.bilko.openxvtvr",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 361690,
+        "os": "windows",
+        "include": [
+          "**"
+        ],
+        "required": true,
+        "label": {
+          "fr": "STAR WARS X-Wing vs TIE Fighter: Balance of Power Campaigns (Steam)",
+          "en": "STAR WARS X-Wing vs TIE Fighter: Balance of Power Campaigns (Steam)"
+        },
+        "platform": "pc-steam"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/OpenXvT"
+    }
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README-QUEST : tout le dossier Steam du jeu dans /sdcard/OpenXvT (environ 400 Mo). appId donné par le README. Seule une pré-version existe. Pico : même APK, non essayé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/openxvt-vr/cover.jpg",
+      "sha256": "4c8d3fd9f961d651342d7daa49d677d66531b35f781ce2698c7a8db46df2c1d7",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/openxvt-vr/icon.png",
+      "sha256": "4f23a352838498868b5f25e983dbe0bbaf87d32ad2d8386d83b1c2a1e27f5529",
+      "width": 192,
+      "height": 192
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

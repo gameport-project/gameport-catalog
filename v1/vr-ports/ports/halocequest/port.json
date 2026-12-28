@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "halocequest",
+  "revision": 1,
+  "name": "Halo CE Quest VR",
+  "summary": {
+    "fr": "Halo: Combat Evolved en réalité virtuelle.",
+    "en": "Halo: Combat Evolved in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Halo: Combat Evolved. À fournir : une image .iso ou .xiso du disque Xbox, choisie dans le port. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Halo: Combat Evolved. Needed: an .iso or .xiso image of the Xbox disc, chosen in the port. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "moistman42069",
+  "links": {
+    "repo": "https://github.com/MeWhenINameMyself/HaloCE-DecompRemix-VR-PC-Android"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest",
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur, qui ne l'a pas essayé sur cette famille.",
+        "en": "Announced by the author, who has not tried it on this family."
+      }
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "MeWhenINameMyself/HaloCE-DecompRemix-VR-PC-Android"
+    },
+    "assetPattern": "HaloCE-Quest-*.apk",
+    "packageName": "com.halo.decomp.vr",
+    "signerSha256": "53d416f7e123cc62b749940983209bc9a400002e033fd5f50900d4ffad8e2aa4"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-file",
+        "required": true,
+        "filenamePattern": "(?i).*\\.(iso|xiso)$",
+        "label": {
+          "fr": "Image du disque de Halo: Combat Evolved (Xbox)",
+          "en": "Halo: Combat Evolved disc image (Xbox)"
+        },
+        "platform": "xbox"
+      }
+    ],
+    "destination": {
+      "strategy": "app-picker"
+    }
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Copier l'image dans Download, puis la choisir dans le port.",
+        "en": "Copy the image to Download, then choose it in the port."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "Dépôt renommé (l'ancienne adresse redirige). LauncherActivity.java:30-37 importe un .iso ou .xiso choisi. L'APK 1.0.41 n'a aucun droit de stockage : /Documents/HaloCE ne peut pas être lu. Pico : même APK, non essayé par l'auteur. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/halocequest/cover.jpg",
+      "sha256": "cfe7b6384be8a8c8880b9be179089536fbbcb31c32b5b6b7cb0eebf76fdefa93",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/halocequest/icon.png",
+      "sha256": "0808d4df2d3e594a25c5ab259ac758d905a182d4e49d946f080ec9d8bca2fb8f",
+      "width": 432,
+      "height": 432
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

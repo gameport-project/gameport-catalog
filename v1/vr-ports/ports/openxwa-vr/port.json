@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "openxwa-vr",
+  "revision": 1,
+  "name": "OpenXWA VR (Star Wars: X-Wing Alliance)",
+  "summary": {
+    "fr": "Star Wars: X-Wing Alliance en réalité virtuelle.",
+    "en": "Star Wars: X-Wing Alliance in virtual reality."
+  },
+  "description": {
+    "fr": "Port en réalité virtuelle de Star Wars: X-Wing Alliance. À fournir : le jeu possédé sur Steam. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A virtual reality port of Star Wars: X-Wing Alliance. Needed: the game owned on Steam. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "source-port",
+  "status": "beta",
+  "author": "SgtBilko76",
+  "links": {
+    "repo": "https://github.com/SgtBilko76/OpenXWA-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 3"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "SgtBilko76/OpenXWA-VR"
+    },
+    "assetPattern": "OpenXWA-VR-v*.apk",
+    "packageName": "com.bilko.openxwavr",
+    "signerSha256": "92f08e026d4584065d7104b14818a7f2b8d1b1a5c44140bc8f586323be04c859"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 361670,
+        "os": "windows",
+        "include": [
+          "**"
+        ],
+        "required": true,
+        "label": {
+          "fr": "STAR WARS X-Wing Alliance (Steam)",
+          "en": "STAR WARS X-Wing Alliance (Steam)"
+        },
+        "platform": "pc-steam",
+        "keyFiles": [
+          "STRINGS.TXT"
+        ]
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/OpenXWA"
+    },
+    "verify": [
+      {
+        "path": "STRINGS.TXT"
+      }
+    ]
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2026-12-28",
+    "notes": "README-QUEST lignes 5-24 : tout le dossier du jeu dans /sdcard/OpenXWA, avec STRINGS.TXT. appId donné par le dépôt. Seule une pré-version existe. Le brouillon citait Android/obb/org.openxwa.quest, une autre application dont le dépôt n'a pas été trouvé. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/openxwa-vr/cover.jpg",
+      "sha256": "0cb9b96109d4c67b2f38d02131f9ee0ff7fb023a49ff3d7c158bfa89e9891e2b",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  }
+}
