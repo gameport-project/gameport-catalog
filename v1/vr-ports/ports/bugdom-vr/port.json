@@ -78,6 +78,13 @@
     "credit": {
       "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
       "en": "Icon taken from the APK, cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/SgtBilko76/Bugdom/7d7ad9979a86a7a149a85611bb01b06a339f4805/docs/screenshot.webp",
+        "width": 1337,
+        "height": 1003
+      }
+    ]
   }
 }

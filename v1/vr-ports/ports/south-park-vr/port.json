@@ -81,6 +81,13 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/VistaLargaGames/South-Park-Quest-VR/57c5b729ed1e194a1a1844a2e5e5f95323699fb2/gameplay.gif",
+        "width": 800,
+        "height": 450
+      }
+    ]
   }
 }

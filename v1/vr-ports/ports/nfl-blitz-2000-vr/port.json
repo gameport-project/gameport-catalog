@@ -81,6 +81,13 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/VistaLargaGames/NFL-Blitz-2000-Quest-VR/a4d7140996cda64ded9f189a6d5c141eff32681d/gameplay.gif",
+        "width": 800,
+        "height": 450
+      }
+    ]
   }
 }

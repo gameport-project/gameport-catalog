@@ -115,6 +115,13 @@
     "credit": {
       "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
       "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
-    }
+    },
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=FafBt4-Owts",
+        "title": "Driver 2 in VR!",
+        "thumbnail": "https://i.ytimg.com/vi/FafBt4-Owts/hqdefault.jpg"
+      }
+    ]
   }
 }

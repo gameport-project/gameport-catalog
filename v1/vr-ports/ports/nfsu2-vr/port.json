@@ -80,6 +80,13 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=MHHi2G6Lixk",
+        "title": "Need for Speed Underground 2 VR – Full Cockpit, Motion Steering & Working Mirrors!",
+        "thumbnail": "https://i.ytimg.com/vi/MHHi2G6Lixk/hqdefault.jpg"
+      }
+    ]
   }
 }

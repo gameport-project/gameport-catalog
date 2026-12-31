@@ -80,6 +80,38 @@
     "credit": {
       "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
       "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/dubrovskiy-yevhen-stakelogic/gt-2-pc/f3ed711b725ed3d839aa646e4092f1b1aa5505c5/docs/images/cockpit-1.0.0.png",
+        "width": 2855,
+        "height": 1620
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dubrovskiy-yevhen-stakelogic/gt-2-pc/f3ed711b725ed3d839aa646e4092f1b1aa5505c5/docs/images/gt4-paris-grid.png",
+        "width": 3382,
+        "height": 1872
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dubrovskiy-yevhen-stakelogic/gt-2-pc/f3ed711b725ed3d839aa646e4092f1b1aa5505c5/docs/images/arcade-16-cars-seattle.png",
+        "width": 3347,
+        "height": 1847
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dubrovskiy-yevhen-stakelogic/gt-2-pc/f3ed711b725ed3d839aa646e4092f1b1aa5505c5/docs/images/multiplayer-1.0.0.png",
+        "width": 3800,
+        "height": 1995
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dubrovskiy-yevhen-stakelogic/gt-2-pc/f3ed711b725ed3d839aa646e4092f1b1aa5505c5/docs/images/headlights-clio-night.png",
+        "width": 3837,
+        "height": 2157
+      },
+      {
+        "url": "https://raw.githubusercontent.com/dubrovskiy-yevhen-stakelogic/gt-2-pc/f3ed711b725ed3d839aa646e4092f1b1aa5505c5/docs/images/headlights-viper-damage.png",
+        "width": 3835,
+        "height": 2157
+      }
+    ]
   }
 }

@@ -77,6 +77,13 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=JEYKmI-9PBE",
+        "title": "The House of the Dead (1996 arcade) in REAL 3D VR on Quest 3 | Port0r",
+        "thumbnail": "https://i.ytimg.com/vi/JEYKmI-9PBE/hqdefault.jpg"
+      }
+    ]
   }
 }

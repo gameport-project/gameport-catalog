@@ -100,6 +100,20 @@
     "credit": {
       "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
       "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/Bassquake/Aliens-Versus-Predator-VR/9c7a97a7f5f8a40b3c65506081143bd40b317b04/captures/avpvr-quest-marine.jpg",
+        "width": 3328,
+        "height": 1872
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=IxnrIYhSEMs",
+        "title": "Aliens Versus Predator (1999) ported as VR to Meta Quest",
+        "thumbnail": "https://i.ytimg.com/vi/IxnrIYhSEMs/hqdefault.jpg"
+      }
+    ]
   }
 }

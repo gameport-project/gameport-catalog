@@ -80,6 +80,13 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/VistaLargaGames/Sin-and-Punishment-Quest-VR/c1526fcee62f43cdc020cfcfa8cac09cc25d5579/gameplay.gif",
+        "width": 800,
+        "height": 450
+      }
+    ]
   }
 }

@@ -108,6 +108,18 @@
     "credit": {
       "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
       "en": "Icon taken from the APK, cover composed by GamePort."
-    }
+    },
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=6NsGBkCp9ro",
+        "title": "The Operative - No One Lives Forever VR(Quest 3) - Playtest",
+        "thumbnail": "https://i.ytimg.com/vi/6NsGBkCp9ro/hqdefault.jpg"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RvH04wH5Si0",
+        "title": "The Operative: No One Lives ForeVR - Unexpected Turbulence & Rendezvous in Hamburg Slice",
+        "thumbnail": "https://i.ytimg.com/vi/RvH04wH5Si0/hqdefault.jpg"
+      }
+    ]
   }
 }

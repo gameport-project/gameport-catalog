@@ -91,6 +91,20 @@
     "credit": {
       "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
       "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/Bassquake/Black-VR/84eb666c92ec09b9630288befda726f5154d39f1/captures/com.bassquake.black.vr-20261206-135625.jpg",
+        "width": 2160,
+        "height": 2160
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=xVwFgBVxQNE",
+        "title": "Black (2006) Xbox game standalone in VR on Quest",
+        "thumbnail": "https://i.ytimg.com/vi/xVwFgBVxQNE/hqdefault.jpg"
+      }
+    ]
   }
 }

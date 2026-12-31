@@ -68,7 +68,19 @@
     "credit": {
       "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
       "en": "Icon taken from the APK, cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/SgtBilko76/wc1-re-vr/7d7624b53ac968023357602775b3ab770fc5b35b/screenshots/enhanced-space-objects.webp",
+        "width": 2642,
+        "height": 1487
+      },
+      {
+        "url": "https://raw.githubusercontent.com/SgtBilko76/wc1-re-vr/7d7624b53ac968023357602775b3ab770fc5b35b/screenshots/enhanced-cockpit-combat.webp",
+        "width": 2642,
+        "height": 1487
+      }
+    ]
   },
   "data": {
     "sources": [

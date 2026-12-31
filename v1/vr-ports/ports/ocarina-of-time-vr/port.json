@@ -50,7 +50,50 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/gibranfelix/oot-vr/cdd5909756eb75e2deaa2d54788830659f969f17/docs/media/shield.webp",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gibranfelix/oot-vr/cdd5909756eb75e2deaa2d54788830659f969f17/docs/media/bow.webp",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gibranfelix/oot-vr/cdd5909756eb75e2deaa2d54788830659f969f17/docs/media/boss-rush.webp",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gibranfelix/oot-vr/cdd5909756eb75e2deaa2d54788830659f969f17/docs/media/string-pull.webp",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gibranfelix/oot-vr/cdd5909756eb75e2deaa2d54788830659f969f17/docs/media/boomerang.webp",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://raw.githubusercontent.com/gibranfelix/oot-vr/cdd5909756eb75e2deaa2d54788830659f969f17/docs/media/bombs.webp",
+        "width": 480,
+        "height": 270
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=kHN2fxl0lSU",
+        "title": "v0.6.0 Beta – Ocarina of Time in first person, native on Quest",
+        "thumbnail": "https://i.ytimg.com/vi/kHN2fxl0lSU/hqdefault.jpg"
+      },
+      {
+        "url": "https://github.com/gibranfelix/oot-vr/releases/download/v0.9.6-beta/oot-vr-string-pull.mp4",
+        "title": "Tir à l’arc (capture du jeu)"
+      }
+    ]
   },
   "data": {
     "sources": [

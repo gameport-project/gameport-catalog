@@ -113,6 +113,18 @@
     "credit": {
       "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
       "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/Charliebear31/borderlands2-vr-standalone/6ad3ebe322daca2ee19c0ee3bf000c3862c5caca/screenshots/quest-4.png",
+        "width": 1408,
+        "height": 792
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Charliebear31/borderlands2-vr-standalone/6ad3ebe322daca2ee19c0ee3bf000c3862c5caca/screenshots/quest-5.png",
+        "width": 1408,
+        "height": 792
+      }
+    ]
   }
 }

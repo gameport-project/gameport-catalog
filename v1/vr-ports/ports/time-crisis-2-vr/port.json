@@ -77,6 +77,13 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=_7ZEGjgzLc4",
+        "title": "Time Crisis II (1997 arcade) in REAL 3D VR on Quest 3 | Port0r",
+        "thumbnail": "https://i.ytimg.com/vi/_7ZEGjgzLc4/hqdefault.jpg"
+      }
+    ]
   }
 }

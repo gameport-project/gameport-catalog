@@ -81,6 +81,13 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://github.com/user-attachments/assets/80d4fc10-141f-42f3-9714-14371e02029c",
+        "width": 800,
+        "height": 450
+      }
+    ]
   }
 }

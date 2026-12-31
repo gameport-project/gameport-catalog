@@ -95,6 +95,13 @@
     "credit": {
       "fr": "Images tirées de l'APK du projet. La couverture est composée par GamePort à partir d'elles.",
       "en": "Images taken from the project's APK. The cover is composed by GamePort from them."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/bigmak94/GalaxyQuest/56da26182aa18348f7725031598fd0b14d17158e/docs/images/diorama.jpg",
+        "width": 1000,
+        "height": 714
+      }
+    ]
   }
 }

@@ -155,6 +155,28 @@
     "credit": {
       "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
       "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/zondy1i/stalker-cop-vr-quest/fce2b5c6b1078331c3575feb973dbf8038d45a55/media/quest-rifle.jpg",
+        "width": 1872,
+        "height": 1872
+      },
+      {
+        "url": "https://raw.githubusercontent.com/zondy1i/stalker-cop-vr-quest/fce2b5c6b1078331c3575feb973dbf8038d45a55/media/quest-sights.jpg",
+        "width": 1280,
+        "height": 1280
+      },
+      {
+        "url": "https://raw.githubusercontent.com/zondy1i/stalker-cop-vr-quest/fce2b5c6b1078331c3575feb973dbf8038d45a55/media/quest-zone.jpg",
+        "width": 1872,
+        "height": 1872
+      },
+      {
+        "url": "https://raw.githubusercontent.com/zondy1i/stalker-cop-vr-quest/fce2b5c6b1078331c3575feb973dbf8038d45a55/media/quest-watch.jpg",
+        "width": 1280,
+        "height": 1280
+      }
+    ]
   }
 }

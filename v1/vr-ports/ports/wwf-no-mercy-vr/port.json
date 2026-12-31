@@ -86,6 +86,13 @@
     "credit": {
       "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
       "en": "Icon taken from the APK, cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://github.com/user-attachments/assets/ad8fc09e-8f9b-4227-b715-8ef2fd89825d",
+        "width": 800,
+        "height": 450
+      }
+    ]
   }
 }

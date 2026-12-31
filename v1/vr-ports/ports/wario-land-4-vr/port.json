@@ -87,6 +87,13 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=fdBW9pHtGyo",
+        "title": "Wario Land 4 VR gameplay on Quest 3",
+        "thumbnail": "https://i.ytimg.com/vi/fdBW9pHtGyo/hqdefault.jpg"
+      }
+    ]
   }
 }

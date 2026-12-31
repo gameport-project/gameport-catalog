@@ -84,6 +84,13 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/SgtBilko76/OpenXWA-VR/02507c2a2ccfb79eefa0da710ad0e8ee1aa866ea/assets/openxwa_hangar.jpg",
+        "width": 3096,
+        "height": 1732
+      }
+    ]
   }
 }

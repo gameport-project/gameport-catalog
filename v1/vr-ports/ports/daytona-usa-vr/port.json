@@ -80,6 +80,30 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/jacquesdupontd/port0r/686dad3de38740d9675bf196630d7c93304289a6/assets/android-daytona/shot-finish-line.jpg",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jacquesdupontd/port0r/686dad3de38740d9675bf196630d7c93304289a6/assets/android-daytona/shot-beginner-start.jpg",
+        "width": 1600,
+        "height": 1200
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jacquesdupontd/port0r/686dad3de38740d9675bf196630d7c93304289a6/assets/android-daytona/shot-forest.jpg",
+        "width": 1600,
+        "height": 1200
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=toPG4va9joY",
+        "title": "Daytona USA (1994 arcade) standalone in VR, 4K, Logitech Racing wheel support, on Quest 3",
+        "thumbnail": "https://i.ytimg.com/vi/toPG4va9joY/hqdefault.jpg"
+      }
+    ]
   }
 }

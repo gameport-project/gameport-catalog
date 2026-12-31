@@ -98,6 +98,38 @@
     "credit": {
       "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
       "en": "Icon taken from the APK, cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://user-images.githubusercontent.com/8979271/177064323-ea84ed0e-3043-4a62-96cf-55fa67598b1b.jpeg",
+        "width": 1536,
+        "height": 1536
+      },
+      {
+        "url": "https://user-images.githubusercontent.com/8979271/177064326-e9cbf252-e53f-45bc-b423-f270f7e88e13.jpeg",
+        "width": 1536,
+        "height": 1536
+      },
+      {
+        "url": "https://user-images.githubusercontent.com/8979271/177064329-9d30fa02-7516-497a-a554-69456d10be02.jpeg",
+        "width": 1536,
+        "height": 1536
+      },
+      {
+        "url": "https://user-images.githubusercontent.com/8979271/177064316-fb6cd808-dde5-4dd8-a53f-146108d803cb.jpeg",
+        "width": 1536,
+        "height": 1536
+      },
+      {
+        "url": "https://user-images.githubusercontent.com/8979271/177064315-be7f3d3d-d46d-4309-91c3-fa963fcc5979.jpeg",
+        "width": 1536,
+        "height": 1536
+      },
+      {
+        "url": "https://user-images.githubusercontent.com/8979271/164576777-a6845f7d-7187-40f8-b3e1-670046022fa1.jpeg",
+        "width": 1536,
+        "height": 1536
+      }
+    ]
   }
 }

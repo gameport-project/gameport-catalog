@@ -80,6 +80,30 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/jacquesdupontd/port0r/686dad3de38740d9675bf196630d7c93304289a6/assets/android-dirtdash/shot-city.jpg",
+        "width": 1920,
+        "height": 1282
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jacquesdupontd/port0r/686dad3de38740d9675bf196630d7c93304289a6/assets/android-dirtdash/shot-city-bonnet-view.jpg",
+        "width": 1920,
+        "height": 1282
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jacquesdupontd/port0r/686dad3de38740d9675bf196630d7c93304289a6/assets/android-dirtdash/shot-hills.jpg",
+        "width": 1920,
+        "height": 1282
+      }
+    ],
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=PN8u_SZXYpQ",
+        "title": "Dirt Dash (1995 arcade) in REAL 3D VR on Quest 3 | Port0r",
+        "thumbnail": "https://i.ytimg.com/vi/PN8u_SZXYpQ/hqdefault.jpg"
+      }
+    ]
   }
 }

@@ -83,6 +83,28 @@
     "credit": {
       "fr": "Couverture typographique composée par GamePort.",
       "en": "Typographic cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/maxnau89/mupen64plus-ae-quest/c72eb929d0f596305a1b8ae51b42cc94b6d72259/docs/screenshots/immersive/mario64-castle.jpg",
+        "width": 1985,
+        "height": 1306
+      },
+      {
+        "url": "https://raw.githubusercontent.com/maxnau89/mupen64plus-ae-quest/c72eb929d0f596305a1b8ae51b42cc94b6d72259/docs/screenshots/vr/controller-in-hands.jpg",
+        "width": 1500,
+        "height": 1241
+      },
+      {
+        "url": "https://raw.githubusercontent.com/maxnau89/mupen64plus-ae-quest/c72eb929d0f596305a1b8ae51b42cc94b6d72259/docs/screenshots/immersive/racer-canyon.jpg",
+        "width": 1191,
+        "height": 642
+      },
+      {
+        "url": "https://raw.githubusercontent.com/maxnau89/mupen64plus-ae-quest/c72eb929d0f596305a1b8ae51b42cc94b6d72259/docs/screenshots/vr/game-with-dock.jpg",
+        "width": 1500,
+        "height": 1230
+      }
+    ]
   }
 }

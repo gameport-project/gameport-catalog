@@ -102,6 +102,13 @@
     "credit": {
       "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
       "en": "Icon taken from the APK, cover composed by GamePort."
-    }
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/SgtBilko76/OpenXW-VR/d18d356c2f13714212f83d9acdf4354388c62f6f/assets/openxw-002.jpg",
+        "width": 2590,
+        "height": 1912
+      }
+    ]
   }
 }
