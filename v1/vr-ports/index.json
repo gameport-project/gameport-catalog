@@ -546,7 +546,7 @@
       "id": "ocarina-of-time-vr",
       "path": "ports/ocarina-of-time-vr/port.json",
       "revision": 1,
-      "sha256": "40cf0c5c3e74f80a1b75d8ca2553ddf4c378f3d74e77a23d02e298c09cf9b561",
+      "sha256": "b6fceecc1d8a6cfad3e83ba2cbbcd20967fe3366e515b4eec3770f24060fe1cc",
       "sizes": {
         "oot-vr-v*-beta.apk": 33151126
       }
