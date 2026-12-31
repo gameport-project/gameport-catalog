@@ -14,6 +14,7 @@ Everything an app reads is under `v1/`, the version of the format. A published f
 | `v1/prices/` | The prices of those apps in every currency Steam bills in, and their history: see below. |
 | `v1/vr-ports/` | The community VR ports: `index.json` and one folder for each port. The format GamePort's loader reads. |
 | `ports_index.py` | Writes `v1/vr-ports/index.json` from the manifests: nobody edits it by hand. |
+| `ports_sizes.py` | Writes the size of the app of each port into `v1/vr-ports/index.json`. |
 | `refresh.py` | Rebuilds `v1/catalog.json`, `v1/text/` and `v1/media.json` from Steam. |
 | `prices.py` | Reads the prices and writes the files of `v1/prices/` that changed (`prices-pending.json` holds the changes waiting for a second reading). |
 | `backfill.py` | Reads the past prices (two years) from IsThereAnyDeal, for each game and country that has none yet (`prices-backfilled.json` notes the ones done). |
@@ -108,6 +109,8 @@ The script runs every six hours, so a sale of a few hours can still be missed. A
 ## v1/vr-ports/
 
 One folder for each port, `ports/<id>/port.json`, and the index the app reads first. To add or change a port, write its `port.json`: that is all. The index (the list and the fingerprint of each manifest, which the app checks before it trusts a manifest) is written by `ports_index.py`, which the workflow `ports.yml` runs on every change of a manifest; locally, `python3 ports_index.py`. Nothing is versioned by hand: the `revision` of the index is the one of the manifest, copied, and the app does not compare it, so it is not raised when a port changes. A port is updated when its fingerprint changes.
+
+An entry of the index also has `sizes`, the size in bytes of the app of a port that comes from a GitHub release: `{"<assetPattern>":<bytes>}`, one for `apk.assetPattern` and for each variant. `ports_sizes.py` reads it from the releases, choosing the asset as the app does, on every change of a manifest and every six hours (`GITHUB_TOKEN` in the environment). A size that cannot be read keeps its previous value, and the app shows a dash for a missing one.
 
 ## Running it
 

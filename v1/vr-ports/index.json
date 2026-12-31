@@ -5,739 +5,1111 @@
       "id": "0ad-vr",
       "path": "ports/0ad-vr/port.json",
       "revision": 1,
-      "sha256": "9dfaa62b07e66d61411188f66644a32cfae52d19fbdd36445df4a7aafccf9054"
+      "sha256": "9dfaa62b07e66d61411188f66644a32cfae52d19fbdd36445df4a7aafccf9054",
+      "sizes": {
+        "0AD-VR-Quest-v*.apk": 28521558
+      }
     },
     {
       "id": "armsx2-3d",
       "path": "ports/armsx2-3d/port.json",
       "revision": 1,
-      "sha256": "23a2ba784ee510deed71943f8bda62a663a5f5a386b564522599b5d99ab26de0"
+      "sha256": "23a2ba784ee510deed71943f8bda62a663a5f5a386b564522599b5d99ab26de0",
+      "sizes": {
+        "ARMSX2-3D-*.apk": 44692254
+      }
     },
     {
       "id": "astroquest",
       "path": "ports/astroquest/port.json",
       "revision": 1,
-      "sha256": "53af696f03f1fa890c3f8c65bf156d08fa77e17ec37852b4e452ccd86a2786da"
+      "sha256": "53af696f03f1fa890c3f8c65bf156d08fa77e17ec37852b4e452ccd86a2786da",
+      "sizes": {
+        "AstroQuest-*-Quest3.apk": 46854903
+      }
     },
     {
       "id": "avp-vr",
       "path": "ports/avp-vr/port.json",
       "revision": 1,
-      "sha256": "42c6dc57f136a4bd7a5d54b19f10e8cdf929105654fd9b7e595f9951232c2b40"
+      "sha256": "42c6dc57f136a4bd7a5d54b19f10e8cdf929105654fd9b7e595f9951232c2b40",
+      "sizes": {
+        "avpvr-*-quest-arm64-v8a-release.apk": 35032891
+      }
     },
     {
       "id": "battlefront-1-2-vr",
       "path": "ports/battlefront-1-2-vr/port.json",
       "revision": 1,
-      "sha256": "b4d094a4bb3346a10535f6320965a957ad2f0ba5a24b4ea24a134af8eaeb0059"
+      "sha256": "b4d094a4bb3346a10535f6320965a957ad2f0ba5a24b4ea24a134af8eaeb0059",
+      "sizes": {
+        "Battlefront-1-2-VR-v*-beta.apk": 50201561
+      }
     },
     {
       "id": "beefraiderxr",
       "path": "ports/beefraiderxr/port.json",
       "revision": 1,
-      "sha256": "faece3753ff5f5010550dc227cb61fb611db5eb7873f0735f2015b2aed6d6eec"
+      "sha256": "faece3753ff5f5010550dc227cb61fb611db5eb7873f0735f2015b2aed6d6eec",
+      "sizes": {
+        "beefraiderxr-*-Pico-4-Ultra.apk": 15003784,
+        "beefraiderxr-*0.apk": 14744151
+      }
     },
     {
       "id": "behind-enemy-lines-vr",
       "path": "ports/behind-enemy-lines-vr/port.json",
       "revision": 1,
-      "sha256": "0c009f0147d5df4f0bbe88428a194cf33c1457e893824d1b97d3817c92b7e4f4"
+      "sha256": "0c009f0147d5df4f0bbe88428a194cf33c1457e893824d1b97d3817c92b7e4f4",
+      "sizes": {
+        "behind-enemy-lines-vr-quest.apk": 23727422
+      }
     },
     {
       "id": "black-vr",
       "path": "ports/black-vr/port.json",
       "revision": 1,
-      "sha256": "cc93fc4842b46cac198f11cc9f3b5b508c60e5a6626cf424b6bac967ffcc7fd1"
+      "sha256": "cc93fc4842b46cac198f11cc9f3b5b508c60e5a6626cf424b6bac967ffcc7fd1",
+      "sizes": {
+        "black-vr-*-quest-arm64-v8a-release.apk": 24099261
+      }
     },
     {
       "id": "bomberman-hero-vr",
       "path": "ports/bomberman-hero-vr/port.json",
       "revision": 1,
-      "sha256": "4a8acc08b7b41f40043b6e1148caa096e81988dd5a2bba9df1d8c08baffb98fe"
+      "sha256": "4a8acc08b7b41f40043b6e1148caa096e81988dd5a2bba9df1d8c08baffb98fe",
+      "sizes": {
+        "BombermanHeroQuest3.apk": 8649182
+      }
     },
     {
       "id": "borderlands-2-vr-standalone",
       "path": "ports/borderlands-2-vr-standalone/port.json",
       "revision": 1,
-      "sha256": "e5b8e7e4df9a5ea04b482e3eb703c8b7f57c6182fb1df855b983d7f1dd103aee"
+      "sha256": "e5b8e7e4df9a5ea04b482e3eb703c8b7f57c6182fb1df855b983d7f1dd103aee",
+      "sizes": {
+        "Borderlands2VR-Standalone-*.apk": 79840486
+      }
     },
     {
       "id": "bugdom-2-vr",
       "path": "ports/bugdom-2-vr/port.json",
       "revision": 1,
-      "sha256": "02b8aa89b94619b00a22c958f3e3dcc0efe34a32c32b36d9040266777821e140"
+      "sha256": "02b8aa89b94619b00a22c958f3e3dcc0efe34a32c32b36d9040266777821e140",
+      "sizes": {
+        "Bugdom2-VR-*.apk": 145451335
+      }
     },
     {
       "id": "bugdom-vr",
       "path": "ports/bugdom-vr/port.json",
       "revision": 1,
-      "sha256": "ec7b03fec2bfcf6a94be9a8bbf6a80932861e0aa0bcdedbf81a5586069af81b9"
+      "sha256": "ec7b03fec2bfcf6a94be9a8bbf6a80932861e0aa0bcdedbf81a5586069af81b9",
+      "sizes": {
+        "Bugdom-VR-*.apk": 64780326
+      }
     },
     {
       "id": "bully-vr",
       "path": "ports/bully-vr/port.json",
       "revision": 1,
-      "sha256": "bb13d971fb1aec8c29411ccc09e9534295465093ca8b7fc311a450b3b112a989"
+      "sha256": "bb13d971fb1aec8c29411ccc09e9534295465093ca8b7fc311a450b3b112a989",
+      "sizes": {
+        "BullyVR-RecoveryPlus-r*.apk": 45304982
+      }
     },
     {
       "id": "carnevil-vr",
       "path": "ports/carnevil-vr/port.json",
       "revision": 1,
-      "sha256": "c004311869be8a71ebf6bafa89685eec5d6e01ef4fbf84b8cbcfeb856b29158a"
+      "sha256": "c004311869be8a71ebf6bafa89685eec5d6e01ef4fbf84b8cbcfeb856b29158a",
+      "sizes": {
+        "carnevil-vr-quest.apk": 23043633
+      }
     },
     {
       "id": "citravr",
       "path": "ports/citravr/port.json",
       "revision": 1,
-      "sha256": "be9ce0236b0084903d8cc21cff0aded1d5f15fab8783122d257692f7213e19be"
+      "sha256": "be9ce0236b0084903d8cc21cff0aded1d5f15fab8783122d257692f7213e19be",
+      "sizes": {
+        "CitraVR-v*.apk": 31880863
+      }
     },
     {
       "id": "confidential-mission-vr",
       "path": "ports/confidential-mission-vr/port.json",
       "revision": 1,
-      "sha256": "a9ba057543d2769d32e2d65820687dc2922df5fdd4700b3cf3003c2d4381ab10"
+      "sha256": "a9ba057543d2769d32e2d65820687dc2922df5fdd4700b3cf3003c2d4381ab10",
+      "sizes": {
+        "confidential-mission-vr-quest.apk": 22817016
+      }
     },
     {
       "id": "crash-bandicoot-launcher",
       "path": "ports/crash-bandicoot-launcher/port.json",
       "revision": 1,
-      "sha256": "487b9bd64292bf66746bb18292f108e3b97652e06853f0fda44aa629f47221db"
+      "sha256": "487b9bd64292bf66746bb18292f108e3b97652e06853f0fda44aa629f47221db",
+      "sizes": {
+        "CrashBandicoot-*.apk": 58428084
+      }
     },
     {
       "id": "ctr-turbocharged-vr",
       "path": "ports/ctr-turbocharged-vr/port.json",
       "revision": 1,
-      "sha256": "0c87c8af9a60fb84ffa578c4375c64c0ed38426551dba95457ce6800ce6ca8c7"
+      "sha256": "0c87c8af9a60fb84ffa578c4375c64c0ed38426551dba95457ce6800ce6ca8c7",
+      "sizes": {
+        "CTR-Turbocharged-VR-v*.apk": 3698443
+      }
     },
     {
       "id": "daggerfall-unity-vr",
       "path": "ports/daggerfall-unity-vr/port.json",
       "revision": 1,
-      "sha256": "4dd7236140bbdd77b453f669e5ae092ddce5a2522d0603a3c2f5b6c0666c82fa"
+      "sha256": "4dd7236140bbdd77b453f669e5ae092ddce5a2522d0603a3c2f5b6c0666c82fa",
+      "sizes": {
+        "DFU-Quest3VR-beta*.apk": 128351744
+      }
     },
     {
       "id": "daytona-usa-vr",
       "path": "ports/daytona-usa-vr/port.json",
       "revision": 1,
-      "sha256": "b465fddee2c3bcd6f801c05609ef5e0dff5dd482b5078ab599715d4e3cb3b077"
+      "sha256": "b465fddee2c3bcd6f801c05609ef5e0dff5dd482b5078ab599715d4e3cb3b077",
+      "sizes": {
+        "Port0r-DaytonaUSAVR-v*-quest3.apk": 79529625
+      }
     },
     {
       "id": "death-crimson-ox-vr",
       "path": "ports/death-crimson-ox-vr/port.json",
       "revision": 1,
-      "sha256": "950aff7339f4569fece9b9d7fb7a28bb4ec78cb6d4b99b0776130fd98be235f0"
+      "sha256": "950aff7339f4569fece9b9d7fb7a28bb4ec78cb6d4b99b0776130fd98be235f0",
+      "sizes": {
+        "death-crimson-ox-vr-quest.apk": 22808668
+      }
     },
     {
       "id": "descent-1-2-vr",
       "path": "ports/descent-1-2-vr/port.json",
       "revision": 1,
-      "sha256": "9c186064db35fb03ae4806fc4ecad702069051fc3c33d4098c1ee8065a0b32c2"
+      "sha256": "9c186064db35fb03ae4806fc4ecad702069051fc3c33d4098c1ee8065a0b32c2",
+      "sizes": {
+        "DescentVR-Quest-*.apk": 1745619
+      }
     },
     {
       "id": "descent-3-vr",
       "path": "ports/descent-3-vr/port.json",
       "revision": 1,
-      "sha256": "6dd04c040f0c894783a1e3e7e3261f516954c7b67aa244d5b99f2c0dcf3ffa9c"
+      "sha256": "6dd04c040f0c894783a1e3e7e3261f516954c7b67aa244d5b99f2c0dcf3ffa9c",
+      "sizes": {
+        "Descent3-VR-*.apk": 8774433
+      }
     },
     {
       "id": "dirt-dash-vr",
       "path": "ports/dirt-dash-vr/port.json",
       "revision": 1,
-      "sha256": "9d9a76f46cd99e1454f40fe7b701c989fdcb7b06747f8a43ea82c1f153e1c4bf"
+      "sha256": "9d9a76f46cd99e1454f40fe7b701c989fdcb7b06747f8a43ea82c1f153e1c4bf",
+      "sizes": {
+        "Port0r-DirtDashVR-v*-quest3.apk": 57058554
+      }
     },
     {
       "id": "dolphinxr",
       "path": "ports/dolphinxr/port.json",
       "revision": 1,
-      "sha256": "3a8a33266e817e3d8c4376ea053a1ea6a7fba160380d068f54eab6263d70d6c9"
+      "sha256": "3a8a33266e817e3d8c4376ea053a1ea6a7fba160380d068f54eab6263d70d6c9",
+      "sizes": {
+        "DolphinVR-Redux-*-Quest.apk": 41017740
+      }
     },
     {
       "id": "doom3quest",
       "path": "ports/doom3quest/port.json",
       "revision": 1,
-      "sha256": "61af19d6efe6a002a6d40ec2109b06c82d05b49d2ec9d45b5b65e3be36e8c184"
+      "sha256": "61af19d6efe6a002a6d40ec2109b06c82d05b49d2ec9d45b5b65e3be36e8c184",
+      "sizes": {
+        "doom3quest*.apk": 465109302
+      }
     },
     {
       "id": "flatout-2-vr",
       "path": "ports/flatout-2-vr/port.json",
       "revision": 1,
-      "sha256": "570794a51b731b60742b3176e0d03a521b69e72f5f021a232d66bc583f4f9fc9"
+      "sha256": "570794a51b731b60742b3176e0d03a521b69e72f5f021a232d66bc583f4f9fc9",
+      "sizes": {
+        "FlatOut2-VR-*-arm64-v8a.apk": 75474645
+      }
     },
     {
       "id": "forza-horizon-vr",
       "path": "ports/forza-horizon-vr/port.json",
       "revision": 1,
-      "sha256": "af8a09a0cfaafe3298d26d823e7b24a3f3465ec049e1193028a12de8d4a1751f"
+      "sha256": "af8a09a0cfaafe3298d26d823e7b24a3f3465ec049e1193028a12de8d4a1751f",
+      "sizes": {
+        "ForzaHorizon-VR-*.apk": 103383004
+      }
     },
     {
       "id": "fotg-vr",
       "path": "ports/fotg-vr/port.json",
       "revision": 1,
-      "sha256": "19ff939ea3381510d61e5d51a8a561ca1d0386807ef17ab04f567d0eb921020f"
+      "sha256": "19ff939ea3381510d61e5d51a8a561ca1d0386807ef17ab04f567d0eb921020f",
+      "sizes": {
+        "FotG-VR-*.apk": 23344086
+      }
     },
     {
       "id": "freespace2-vr",
       "path": "ports/freespace2-vr/port.json",
       "revision": 1,
-      "sha256": "a6642f35d9b72f63d18b2ee03ec4dcca0aa7803d2f3de5e24461b5679445b7aa"
+      "sha256": "a6642f35d9b72f63d18b2ee03ec4dcca0aa7803d2f3de5e24461b5679445b7aa",
+      "sizes": {
+        "FreeSpace2-VR-v*-beta.apk": 23523455
+      }
     },
     {
       "id": "futurama-quest",
       "path": "ports/futurama-quest/port.json",
       "revision": 1,
-      "sha256": "e4fadf39273a483b2bce364822c2f5e1ae308793f05d4d1fe6821d56d00f50e3"
+      "sha256": "e4fadf39273a483b2bce364822c2f5e1ae308793f05d4d1fe6821d56d00f50e3",
+      "sizes": {
+        "futurama-quest-v*.apk": 9647527
+      }
     },
     {
       "id": "galaxyquest",
       "path": "ports/galaxyquest/port.json",
       "revision": 1,
-      "sha256": "a4eee7954aad74e7bbe76a3576f94a11652ba242957010f040c02fcc1e36ae24"
+      "sha256": "a4eee7954aad74e7bbe76a3576f94a11652ba242957010f040c02fcc1e36ae24",
+      "sizes": {
+        "GalaxyQuest.apk": 5170020
+      }
     },
     {
       "id": "ghost-squad-evolution-vr",
       "path": "ports/ghost-squad-evolution-vr/port.json",
       "revision": 1,
-      "sha256": "234e9472fd61b603112d3dc3cda32932bd97690b9029b7e37e543dba4ee29e9e"
+      "sha256": "234e9472fd61b603112d3dc3cda32932bd97690b9029b7e37e543dba4ee29e9e",
+      "sizes": {
+        "GhostSquadEvolutionVR-v*-quest3.apk": 23498965
+      }
     },
     {
       "id": "goldeneye-vr",
       "path": "ports/goldeneye-vr/port.json",
       "revision": 1,
-      "sha256": "92ba4b2f212595308c94550be8217fed756af71150fa1a86ee9530e879cc6135"
+      "sha256": "92ba4b2f212595308c94550be8217fed756af71150fa1a86ee9530e879cc6135",
+      "sizes": {
+        "GoldenEye-VR-*.apk": 43703180
+      }
     },
     {
       "id": "gran-turismo-2-vr",
       "path": "ports/gran-turismo-2-vr/port.json",
       "revision": 1,
-      "sha256": "1c74dad62ac5f1688d2512cc2cac50060a587e2092ff36bf763e406b66018a8c"
+      "sha256": "1c74dad62ac5f1688d2512cc2cac50060a587e2092ff36bf763e406b66018a8c",
+      "sizes": {
+        "GT2-VR-*.apk": 19161831
+      }
     },
     {
       "id": "gran-turismo-3-vr",
       "path": "ports/gran-turismo-3-vr/port.json",
       "revision": 1,
-      "sha256": "2cef1effbb1c85148e72900714162da1134a29461d6490f112636715eb47e1ef"
+      "sha256": "2cef1effbb1c85148e72900714162da1134a29461d6490f112636715eb47e1ef",
+      "sizes": {
+        "gt3r-quest.apk": 28256147
+      }
     },
     {
       "id": "gran-turismo-4-vr",
       "path": "ports/gran-turismo-4-vr/port.json",
       "revision": 1,
-      "sha256": "b116d2a555223c38774052f39aab1d9681921c28e5a55c24253e9c77720a7e36"
+      "sha256": "b116d2a555223c38774052f39aab1d9681921c28e5a55c24253e9c77720a7e36",
+      "sizes": {
+        "gt4r-quest.apk": 40054555
+      }
     },
     {
       "id": "gunblade-ny-vr",
       "path": "ports/gunblade-ny-vr/port.json",
       "revision": 1,
-      "sha256": "15373f7761d0427ff67940585bbdb9ce4b326e9abb3d9b66d1b720a15146262d"
+      "sha256": "15373f7761d0427ff67940585bbdb9ce4b326e9abb3d9b66d1b720a15146262d",
+      "sizes": {
+        "gunblade-ny-vr-quest.apk": 23759740
+      }
     },
     {
       "id": "halocequest",
       "path": "ports/halocequest/port.json",
       "revision": 1,
-      "sha256": "b74adbd13281f9ce867f8ee6a629ddc37e48abf6022d4afdf8837d2b0b738e6d"
+      "sha256": "b74adbd13281f9ce867f8ee6a629ddc37e48abf6022d4afdf8837d2b0b738e6d",
+      "sizes": {
+        "HaloCE-Quest-*.apk": 76069753
+      }
     },
     {
       "id": "hotd-vr",
       "path": "ports/hotd-vr/port.json",
       "revision": 1,
-      "sha256": "4ba8de0d76f7223de70c18a997ee86046e58a9c84e48b42613cdf528776fdbc4"
+      "sha256": "4ba8de0d76f7223de70c18a997ee86046e58a9c84e48b42613cdf528776fdbc4",
+      "sizes": {
+        "Port0r-HouseOfTheDeadVR-v*-quest3.apk": 79418839
+      }
     },
     {
       "id": "hotd4-special-vr",
       "path": "ports/hotd4-special-vr/port.json",
       "revision": 1,
-      "sha256": "3fc637222219ce45a2f86b2a15455238d163b8d13c8414c1578d2ee4f4a86eb3"
+      "sha256": "3fc637222219ce45a2f86b2a15455238d163b8d13c8414c1578d2ee4f4a86eb3",
+      "sizes": {
+        "HouseOfTheDead4SpecialVR-v*-quest3.apk": 24087248
+      }
     },
     {
       "id": "hotd4-vr",
       "path": "ports/hotd4-vr/port.json",
       "revision": 1,
-      "sha256": "7ab1b9cddb80215a9523b0df584efd451581d011b424a6a34d4678f8d2edd1e9"
+      "sha256": "7ab1b9cddb80215a9523b0df584efd451581d011b424a6a34d4678f8d2edd1e9",
+      "sizes": {
+        "HouseOfTheDead4VR-v*-quest3.apk": 23803105
+      }
     },
     {
       "id": "jak-and-daxter-vr",
       "path": "ports/jak-and-daxter-vr/port.json",
       "revision": 1,
-      "sha256": "273dcf01723af4b56ca313e23eec8e3f37a4bb8c96b6bd720be660129ade1d6b"
+      "sha256": "273dcf01723af4b56ca313e23eec8e3f37a4bb8c96b6bd720be660129ade1d6b",
+      "sizes": {
+        "JakQuestVR-*.apk": 63571395
+      }
     },
     {
       "id": "jkxr",
       "path": "ports/jkxr/port.json",
       "revision": 1,
-      "sha256": "538821a8b7c57669fd7103c0767d46972ef528d1a93af25744de9998fa99d5c9"
+      "sha256": "538821a8b7c57669fd7103c0767d46972ef528d1a93af25744de9998fa99d5c9",
+      "sizes": {
+        "jkxr-*.apk": 54646966
+      }
     },
     {
       "id": "lambda1vr",
       "path": "ports/lambda1vr/port.json",
       "revision": 1,
-      "sha256": "928e8bdc310cf1f9c3af5825f48217987bb0bc9520393c7c1ee3fb62c5997e3c"
+      "sha256": "928e8bdc310cf1f9c3af5825f48217987bb0bc9520393c7c1ee3fb62c5997e3c",
+      "sizes": {
+        "lambda1vr-*.apk": 39233327
+      }
     },
     {
       "id": "lba2-vr",
       "path": "ports/lba2-vr/port.json",
       "revision": 1,
-      "sha256": "92f9cd8918ea1ce951c99fe9548bb170b8201ff244242b9f995dd74e1fdeb8d2"
+      "sha256": "92f9cd8918ea1ce951c99fe9548bb170b8201ff244242b9f995dd74e1fdeb8d2",
+      "sizes": {
+        "lba2cc-*-quest-arm64-v8a.apk": 26411786
+      }
     },
     {
       "id": "lets-go-jungle-vr",
       "path": "ports/lets-go-jungle-vr/port.json",
       "revision": 1,
-      "sha256": "6ab0640b2a17920a4241f081e8ff256649ad0303aaa3ecdfc7b62100c464dc65"
+      "sha256": "6ab0640b2a17920a4241f081e8ff256649ad0303aaa3ecdfc7b62100c464dc65",
+      "sizes": {
+        "LetsGoJungleVR-v*-quest3.apk": 16067019
+      }
     },
     {
       "id": "lupin-the-third-vr",
       "path": "ports/lupin-the-third-vr/port.json",
       "revision": 1,
-      "sha256": "7bc0775464b4237f9bda41ce24c41c1c78d7cebf1dc65595173908e4a1090875"
+      "sha256": "7bc0775464b4237f9bda41ce24c41c1c78d7cebf1dc65595173908e4a1090875",
+      "sizes": {
+        "lupin-the-third-vr-quest.apk": 22809724
+      }
     },
     {
       "id": "m64plus-quest",
       "path": "ports/m64plus-quest/port.json",
       "revision": 1,
-      "sha256": "fe2ef446b7f9418a2bd0a844caffbdf24ff2a8df54d69c9bb63dd12c10bc7cc6"
+      "sha256": "fe2ef446b7f9418a2bd0a844caffbdf24ff2a8df54d69c9bb63dd12c10bc7cc6",
+      "sizes": {
+        "M64PlusQuest-*.apk": 18808370
+      }
     },
     {
       "id": "mafia-vr",
       "path": "ports/mafia-vr/port.json",
       "revision": 1,
-      "sha256": "47a0d806bf14068bcc07c5a5119e9b4cf9f37d8b3c4e52e3363ef6845e3b7f39"
+      "sha256": "47a0d806bf14068bcc07c5a5119e9b4cf9f37d8b3c4e52e3363ef6845e3b7f39",
+      "sizes": {
+        "TheFamilia-Quest-*-arm64-v8a.apk": 62086236
+      }
     },
     {
       "id": "mareshine-quest",
       "path": "ports/mareshine-quest/port.json",
       "revision": 1,
-      "sha256": "44685ebd9e97c713e2fd659922265597a6f4deea9c5f84b47db50eb56544df72"
+      "sha256": "44685ebd9e97c713e2fd659922265597a6f4deea9c5f84b47db50eb56544df72",
+      "sizes": {
+        "mareshine-*.apk": 21847604
+      }
     },
     {
       "id": "metroid-prime-2-vr",
       "path": "ports/metroid-prime-2-vr/port.json",
       "revision": 1,
-      "sha256": "de86292d26f08f7be3309de78e694a0dcac8c649ce13d5553d543f55bd1359a9"
+      "sha256": "de86292d26f08f7be3309de78e694a0dcac8c649ce13d5553d543f55bd1359a9",
+      "sizes": {
+        "PrimedGunEchoes-v*-Quest.apk": 30203075
+      }
     },
     {
       "id": "mok-vr",
       "path": "ports/mok-vr/port.json",
       "revision": 1,
-      "sha256": "a781e8b382dc806d8f0fce15e797bf6d0d4259039c5f2fe82f7127691c882559"
+      "sha256": "a781e8b382dc806d8f0fce15e797bf6d0d4259039c5f2fe82f7127691c882559",
+      "sizes": {
+        "mok-vr-quest.apk": 22846608
+      }
     },
     {
       "id": "mystical-ninja-vr",
       "path": "ports/mystical-ninja-vr/port.json",
       "revision": 1,
-      "sha256": "6060464a223e7f8a6252b5b2fd9a32e1be539e8df7785932af68a8157437561a"
+      "sha256": "6060464a223e7f8a6252b5b2fd9a32e1be539e8df7785932af68a8157437561a",
+      "sizes": {
+        "MysticalNinjaVR-Quest-*.apk": 15628282
+      }
     },
     {
       "id": "nfl-blitz-2000-vr",
       "path": "ports/nfl-blitz-2000-vr/port.json",
       "revision": 1,
-      "sha256": "c4f3db186066073453d30cc9cf8dc14fda768dde5b93995fa27784c82fe441b6"
+      "sha256": "c4f3db186066073453d30cc9cf8dc14fda768dde5b93995fa27784c82fe441b6",
+      "sizes": {
+        "NFL-Blitz-VR-*.apk": 8117565
+      }
     },
     {
       "id": "nfsu-vr",
       "path": "ports/nfsu-vr/port.json",
       "revision": 1,
-      "sha256": "8528f135d6a40ff1370f5b68bbb309dad2eead3fda6af140275902cb75015cdf"
+      "sha256": "8528f135d6a40ff1370f5b68bbb309dad2eead3fda6af140275902cb75015cdf",
+      "sizes": {
+        "NFSU-VR-Quest3-v*.apk": 36293643
+      }
     },
     {
       "id": "nfsu2-vr",
       "path": "ports/nfsu2-vr/port.json",
       "revision": 1,
-      "sha256": "ba576e82700bf10faf21a9ea6e33295da3f43b3e26c83b7a75a696b5ae6ab2b1"
+      "sha256": "ba576e82700bf10faf21a9ea6e33295da3f43b3e26c83b7a75a696b5ae6ab2b1",
+      "sizes": {
+        "NFSU2VR-Quest3-dev-*.apk": 46275183
+      }
     },
     {
       "id": "ninja-assault-vr",
       "path": "ports/ninja-assault-vr/port.json",
       "revision": 1,
-      "sha256": "6560acc2d0d4474b3b64b0e52be63e4b305d634a40df60f1845b2a7bf75a83ab"
+      "sha256": "6560acc2d0d4474b3b64b0e52be63e4b305d634a40df60f1845b2a7bf75a83ab",
+      "sizes": {
+        "ninja-assault-vr-quest.apk": 22795392
+      }
     },
     {
       "id": "no-gravity-vr",
       "path": "ports/no-gravity-vr/port.json",
       "revision": 1,
-      "sha256": "f883437db0b714b5e30b2fa3d8e179a80574a4ef2a01fb87509857de0cf84297"
+      "sha256": "f883437db0b714b5e30b2fa3d8e179a80574a4ef2a01fb87509857de0cf84297",
+      "sizes": {
+        "NoGravity-VR-v*-beta.apk": 39840801
+      }
     },
     {
       "id": "nolf-vr",
       "path": "ports/nolf-vr/port.json",
       "revision": 1,
-      "sha256": "a2371e7f75b66a3a30846ab359388c4c3f87a8476973824cc356efb03f7ac757"
+      "sha256": "a2371e7f75b66a3a30846ab359388c4c3f87a8476973824cc356efb03f7ac757",
+      "sizes": {
+        "relith-nolf-quest-*.apk": 30169401
+      }
     },
     {
       "id": "ocarina-of-time-vr",
       "path": "ports/ocarina-of-time-vr/port.json",
       "revision": 1,
-      "sha256": "0ba6a7cf9bcca36c17fe38b56d2fc8b167194a43edb99c5e24ff7db4614ba029"
+      "sha256": "0ba6a7cf9bcca36c17fe38b56d2fc8b167194a43edb99c5e24ff7db4614ba029",
+      "sizes": {
+        "oot-vr-v*-beta.apk": 33151126
+      }
     },
     {
       "id": "openarena-vr",
       "path": "ports/openarena-vr/port.json",
       "revision": 1,
-      "sha256": "24ecd97a5f952e1444e21c5d524c24bf344592bfa7300278450c58a11d148452"
+      "sha256": "24ecd97a5f952e1444e21c5d524c24bf344592bfa7300278450c58a11d148452",
+      "sizes": {
+        "OpenArena-VR-v*.apk": 420509660
+      }
     },
     {
       "id": "opencmr2-vr",
       "path": "ports/opencmr2-vr/port.json",
       "revision": 1,
-      "sha256": "bad585216261a5b1e9a3f8019be885768e41136452d8354ba91e531c2206b0c2"
+      "sha256": "bad585216261a5b1e9a3f8019be885768e41136452d8354ba91e531c2206b0c2",
+      "sizes": {
+        "OpenCMR2-VR-Quest-arm64-v*.apk": 2848602
+      }
     },
     {
       "id": "openmohaa-vr",
       "path": "ports/openmohaa-vr/port.json",
       "revision": 1,
-      "sha256": "40fa060f59594207c943318816cfdee7f7a711bf5e7f6bb616e92d545213b9e2"
+      "sha256": "40fa060f59594207c943318816cfdee7f7a711bf5e7f6bb616e92d545213b9e2",
+      "sizes": {
+        "openmohaa-vr-quest3-*.apk": 22675991
+      }
     },
     {
       "id": "opentie-vr",
       "path": "ports/opentie-vr/port.json",
       "revision": 1,
-      "sha256": "05f4725f523b3e9abf3f24a723707e43484a7bdb96177c694f4f1302dc651d0f"
+      "sha256": "05f4725f523b3e9abf3f24a723707e43484a7bdb96177c694f4f1302dc651d0f",
+      "sizes": {
+        "OpenTIE-VR-v*-beta.apk": 42865810
+      }
     },
     {
       "id": "openxvt-vr",
       "path": "ports/openxvt-vr/port.json",
       "revision": 1,
-      "sha256": "f2e724e69d57b7174840c0bfbf6879adbb59edaa0ce755ba318910ca7c51639f"
+      "sha256": "f2e724e69d57b7174840c0bfbf6879adbb59edaa0ce755ba318910ca7c51639f",
+      "sizes": {
+        "OpenXvT-VR-v*-beta.apk": 15090977
+      }
     },
     {
       "id": "openxw-vr",
       "path": "ports/openxw-vr/port.json",
       "revision": 1,
-      "sha256": "8267167f8ffa5acb9b0fcd032d041bc239cbe9c0506e6ea8a1e8a223c316446c"
+      "sha256": "8267167f8ffa5acb9b0fcd032d041bc239cbe9c0506e6ea8a1e8a223c316446c",
+      "sizes": {
+        "OpenXW-VR-v*-beta.apk": 64570792
+      }
     },
     {
       "id": "openxwa-vr",
       "path": "ports/openxwa-vr/port.json",
       "revision": 1,
-      "sha256": "d2eb3697a2c58c005dacefc3adac2a4046e4cba8b3a38871d546763ff0b65c1a"
+      "sha256": "d2eb3697a2c58c005dacefc3adac2a4046e4cba8b3a38871d546763ff0b65c1a",
+      "sizes": {
+        "OpenXWA-VR-v*.apk": 92169281
+      }
     },
     {
       "id": "perfect-dark-vr",
       "path": "ports/perfect-dark-vr/port.json",
       "revision": 1,
-      "sha256": "a8ca15e964ef9a51e864a9e7499cf1c5dedd4f5c99d8c6f82cabb06f9894401a"
+      "sha256": "a8ca15e964ef9a51e864a9e7499cf1c5dedd4f5c99d8c6f82cabb06f9894401a",
+      "sizes": {
+        "Perfect_Dark_VR_Standalone_NTSC_v*.apk": 10453180
+      }
     },
     {
       "id": "preyvr",
       "path": "ports/preyvr/port.json",
       "revision": 1,
-      "sha256": "9294aa06b9877677fde8776077f4fe85c07ce2edb57989254a550774e3cf80ac"
+      "sha256": "9294aa06b9877677fde8776077f4fe85c07ce2edb57989254a550774e3cf80ac",
+      "sizes": {
+        "preyvr-v*.apk": 1187244730
+      }
     },
     {
       "id": "primedgun",
       "path": "ports/primedgun/port.json",
       "revision": 1,
-      "sha256": "b51e27303f0dfb2b7eb5491de2ebaf725219bab7639bf7e950f5f285034ba39a"
+      "sha256": "b51e27303f0dfb2b7eb5491de2ebaf725219bab7639bf7e950f5f285034ba39a",
+      "sizes": {
+        "PrimedGun-v*-Quest.apk": 31997657
+      }
     },
     {
       "id": "quake2quest",
       "path": "ports/quake2quest/port.json",
       "revision": 1,
-      "sha256": "6f0b08b1e3eb7674b5067cfa18078b44bd85f1faef82d88d9049873161a9c79b"
+      "sha256": "6f0b08b1e3eb7674b5067cfa18078b44bd85f1faef82d88d9049873161a9c79b",
+      "sizes": {
+        "quake2quest-*.apk": 182671166
+      }
     },
     {
       "id": "quake3quest",
       "path": "ports/quake3quest/port.json",
       "revision": 1,
-      "sha256": "c2e2074d5aade8d10fd2c5615123647c49028fbff4d09c9869fbdd5b00ee40c5"
+      "sha256": "c2e2074d5aade8d10fd2c5615123647c49028fbff4d09c9869fbdd5b00ee40c5",
+      "sizes": {
+        "ioq3quest-release-*.apk": 57174632
+      }
     },
     {
       "id": "quakequest",
       "path": "ports/quakequest/port.json",
       "revision": 1,
-      "sha256": "67ec04cc602cfa1c725bcbb1eef4f4d3fb4f578104815dd557cd936181917b13"
+      "sha256": "67ec04cc602cfa1c725bcbb1eef4f4d3fb4f578104815dd557cd936181917b13",
+      "sizes": {
+        "quakequest-*.apk": 11559585
+      }
     },
     {
       "id": "questcarnage",
       "path": "ports/questcarnage/port.json",
       "revision": 1,
-      "sha256": "94f337ef49a1a683306fe95f4df02cdf18af32272011aabe929a2cc00a9ad164"
+      "sha256": "94f337ef49a1a683306fe95f4df02cdf18af32272011aabe929a2cc00a9ad164",
+      "sizes": {
+        "QuestCarnage-Meta-Quest-release.apk": 7212825
+      }
     },
     {
       "id": "questcraft",
       "path": "ports/questcraft/port.json",
       "revision": 1,
-      "sha256": "16a49cba1d172df62bc515b289490986dd758c95ee63ee89e591ce4c1931ed85"
+      "sha256": "16a49cba1d172df62bc515b289490986dd758c95ee63ee89e591ce4c1931ed85",
+      "sizes": {
+        "QCXR-*.apk": 48300541
+      }
     },
     {
       "id": "questsam",
       "path": "ports/questsam/port.json",
       "revision": 1,
-      "sha256": "6c5c1fd47a1b92d809f8bd8f36896b00f16cdc095a0152954651de557b767c3c"
+      "sha256": "6c5c1fd47a1b92d809f8bd8f36896b00f16cdc095a0152954651de557b767c3c",
+      "sizes": {
+        "questsam.apk": 24521868
+      }
     },
     {
       "id": "questzdoom",
       "path": "ports/questzdoom/port.json",
       "revision": 1,
-      "sha256": "7d4f286997fd406fd69ad7a36c501f185c6dd43314d9301301a4d8756db75e4c"
+      "sha256": "7d4f286997fd406fd69ad7a36c501f185c6dd43314d9301301a4d8756db75e4c",
+      "sizes": {
+        "questzdoom-*.apk": 33630172
+      }
     },
     {
       "id": "rail-chase-2-vr",
       "path": "ports/rail-chase-2-vr/port.json",
       "revision": 1,
-      "sha256": "ae78dfd698f09042c71ee586db2db95c46408d3411aa4a90678726f06cba0d16"
+      "sha256": "ae78dfd698f09042c71ee586db2db95c46408d3411aa4a90678726f06cba0d16",
+      "sizes": {
+        "rail-chase-2-vr-quest.apk": 23743078
+      }
     },
     {
       "id": "ratchet-and-clank-vr",
       "path": "ports/ratchet-and-clank-vr/port.json",
       "revision": 1,
-      "sha256": "29b1e6e1ccc34af42947d2b392de34df13702254ac1c9490c2b19a3f4df3a151"
+      "sha256": "29b1e6e1ccc34af42947d2b392de34df13702254ac1c9490c2b19a3f4df3a151",
+      "sizes": {
+        "RatchetQuestVR-*.apk": 58375487
+      }
     },
     {
       "id": "razexr",
       "path": "ports/razexr/port.json",
       "revision": 1,
-      "sha256": "5210d830c817387a77ccc205f576d8f12c775ee5629085fda327f29f3663b427"
+      "sha256": "5210d830c817387a77ccc205f576d8f12c775ee5629085fda327f29f3663b427",
+      "sizes": {
+        "razexr-*.apk": 19631825
+      }
     },
     {
       "id": "re-code-veronica-x-vr",
       "path": "ports/re-code-veronica-x-vr/port.json",
       "revision": 1,
-      "sha256": "0bf8ccf70f651b95472f63354196bc485cadc7627d9f5e773e893f3c8edbef39"
+      "sha256": "0bf8ccf70f651b95472f63354196bc485cadc7627d9f5e773e893f3c8edbef39",
+      "sizes": {
+        "RE-Code-Veronica-X-VR-v*.apk": 6275788
+      }
     },
     {
       "id": "redriver-vr-enhanced",
       "path": "ports/redriver-vr-enhanced/port.json",
       "revision": 1,
-      "sha256": "069c037347a717ffbbef4164091d58208f6bc461696f697266a4bf4f6f679af5"
+      "sha256": "069c037347a717ffbbef4164091d58208f6bc461696f697266a4bf4f6f679af5",
+      "sizes": {
+        "redriver-vr-enhanced-quest3-*.apk": 13919196
+      }
     },
     {
       "id": "ridge-racer-v-vr",
       "path": "ports/ridge-racer-v-vr/port.json",
       "revision": 1,
-      "sha256": "72819741c00c118be3a1ccea1195724fa9a66a0385d8bc32b4e1f24751a398c6"
+      "sha256": "72819741c00c118be3a1ccea1195724fa9a66a0385d8bc32b4e1f24751a398c6",
+      "sizes": {
+        "RidgeRacerV-VR-*.apk": 21610612
+      }
     },
     {
       "id": "rtcwquest",
       "path": "ports/rtcwquest/port.json",
       "revision": 1,
-      "sha256": "8962c2b9bdda652103741fcd618cc65723b77decce8df7a8518256762d09d706"
+      "sha256": "8962c2b9bdda652103741fcd618cc65723b77decce8df7a8518256762d09d706",
+      "sizes": {
+        "rtcwquest-*.apk": 125411264
+      }
     },
     {
       "id": "scp-containment-breach-vr",
       "path": "ports/scp-containment-breach-vr/port.json",
       "revision": 1,
-      "sha256": "d0a8e9bfb47ad221030b99c2098f46ff24e0ccf64c941ad1264b9d02d9fa8543"
+      "sha256": "d0a8e9bfb47ad221030b99c2098f46ff24e0ccf64c941ad1264b9d02d9fa8543",
+      "sizes": {
+        "scp-cb-quest3-vr-*.apk": 256898505
+      }
     },
     {
       "id": "silent-hill-3-vr",
       "path": "ports/silent-hill-3-vr/port.json",
       "revision": 1,
-      "sha256": "b83e32300af491ac8f7d48deea03d67e0b45d6bffad04826059ed097ef9a00b8"
+      "sha256": "b83e32300af491ac8f7d48deea03d67e0b45d6bffad04826059ed097ef9a00b8",
+      "sizes": {
+        "SH3QuestVR-*.apk": 9858390
+      }
     },
     {
       "id": "silent-scope-vr",
       "path": "ports/silent-scope-vr/port.json",
       "revision": 1,
-      "sha256": "e18019a5a923ece66205e19e007a23273f22d314143e97ac4c77127526989d7c"
+      "sha256": "e18019a5a923ece66205e19e007a23273f22d314143e97ac4c77127526989d7c",
+      "sizes": {
+        "silent-scope-vr-quest.apk": 19886652
+      }
     },
     {
       "id": "sin-and-punishment-vr",
       "path": "ports/sin-and-punishment-vr/port.json",
       "revision": 1,
-      "sha256": "2311909cf7dbe43e8df46b7ebf1b762e4dd63722a2f5050ade42cf24a90f007e"
+      "sha256": "2311909cf7dbe43e8df46b7ebf1b762e4dd63722a2f5050ade42cf24a90f007e",
+      "sizes": {
+        "Sin-and-Punishment-VR-*.apk": 8786663
+      }
     },
     {
       "id": "smash-remix-vr",
       "path": "ports/smash-remix-vr/port.json",
       "revision": 1,
-      "sha256": "cf33735aa35a1092fe402327cfd2e5eb8d8ac80fd28a3a7033b1d96b3236cd1d"
+      "sha256": "cf33735aa35a1092fe402327cfd2e5eb8d8ac80fd28a3a7033b1d96b3236cd1d",
+      "sizes": {
+        "SmashRemixVR-Quest-*.apk": 14300717
+      }
     },
     {
       "id": "sourcevr",
       "path": "ports/sourcevr/port.json",
       "revision": 1,
-      "sha256": "c0b53ff36160f8e1cd0a35c790ff0514813be8a6bc4175ca4986696fd1d8a98f"
+      "sha256": "c0b53ff36160f8e1cd0a35c790ff0514813be8a6bc4175ca4986696fd1d8a98f",
+      "sizes": {
+        "SourceVR-0*.apk": 771974420,
+        "SourceVR-pico-*.apk": 771974420
+      }
     },
     {
       "id": "south-park-vr",
       "path": "ports/south-park-vr/port.json",
       "revision": 1,
-      "sha256": "5a76bdfc5e6290f304f0a8a2a535a08cdf55a19e96d4e596f9941617a70ecae1"
+      "sha256": "5a76bdfc5e6290f304f0a8a2a535a08cdf55a19e96d4e596f9941617a70ecae1",
+      "sizes": {
+        "SouthParkVR-Quest-*.apk": 16373607
+      }
     },
     {
       "id": "stalker-cop-vr",
       "path": "ports/stalker-cop-vr/port.json",
       "revision": 1,
-      "sha256": "52d8f0f4d5a8ee0d3e1b35c031b8b39d40f4e8614132909b2d6f5270ad5d0f69"
+      "sha256": "52d8f0f4d5a8ee0d3e1b35c031b8b39d40f4e8614132909b2d6f5270ad5d0f69",
+      "sizes": {
+        "CoPVR-Quest-*.apk": 54938292
+      }
     },
     {
       "id": "star-wars-arcade-vr",
       "path": "ports/star-wars-arcade-vr/port.json",
       "revision": 1,
-      "sha256": "f2d60bd1b79a7eef17c593e8721ac2f72a12f06a90df3cd0326461a67c53f66f"
+      "sha256": "f2d60bd1b79a7eef17c593e8721ac2f72a12f06a90df3cd0326461a67c53f66f",
+      "sizes": {
+        "StarWarsQuest.apk": 926260
+      }
     },
     {
       "id": "starship-vr",
       "path": "ports/starship-vr/port.json",
       "revision": 1,
-      "sha256": "424f4a6cbd0a8774dcfa769fb1e186aa74b182a49a2037fbf9d17b0b676603f7"
+      "sha256": "424f4a6cbd0a8774dcfa769fb1e186aa74b182a49a2037fbf9d17b0b676603f7",
+      "sizes": {
+        "Starship-VR-*.apk": 6407336
+      }
     },
     {
       "id": "strikers-charged-vr",
       "path": "ports/strikers-charged-vr/port.json",
       "revision": 1,
-      "sha256": "2d2d9fd517d3e5c77bc9cb6f5701dcd055097650ea4545badc06a65d90c2da85"
+      "sha256": "2d2d9fd517d3e5c77bc9cb6f5701dcd055097650ea4545badc06a65d90c2da85",
+      "sizes": {
+        "QuestStrikersCharged-alpha*.apk": 16377893
+      }
     },
     {
       "id": "strikers-quest-mr",
       "path": "ports/strikers-quest-mr/port.json",
       "revision": 1,
-      "sha256": "44b451a5de5cd22ebcf75b8a363e01be4c16bfd239832dc288db73b32766acb7"
+      "sha256": "44b451a5de5cd22ebcf75b8a363e01be4c16bfd239832dc288db73b32766acb7",
+      "sizes": {
+        "QuestStrikers-alpha*.apk": 257814925
+      }
     },
     {
       "id": "supertuxkart-vr",
       "path": "ports/supertuxkart-vr/port.json",
       "revision": 1,
-      "sha256": "f6222dda20372d81c3abc2568feef248619da03bf8cb99d63cc160227492b171"
+      "sha256": "f6222dda20372d81c3abc2568feef248619da03bf8cb99d63cc160227492b171",
+      "sizes": {
+        "SuperTuxKart-VR-*.apk": 736296958
+      }
     },
     {
       "id": "survivor2-code-veronica-vr",
       "path": "ports/survivor2-code-veronica-vr/port.json",
       "revision": 1,
-      "sha256": "bdcf5829d44f4672a0bb2d8abc25b8db873137b9e6b5cfdcbdce19be435dd53c"
+      "sha256": "bdcf5829d44f4672a0bb2d8abc25b8db873137b9e6b5cfdcbdce19be435dd53c",
+      "sizes": {
+        "survivor2-code-veronica-vr-quest.apk": 22866288
+      }
     },
     {
       "id": "teraburst-vr",
       "path": "ports/teraburst-vr/port.json",
       "revision": 1,
-      "sha256": "3818d3d089dfd656910e4660da1511223e64af3bbc2e9b25923b1397de044685"
+      "sha256": "3818d3d089dfd656910e4660da1511223e64af3bbc2e9b25923b1397de044685",
+      "sizes": {
+        "teraburst-vr-quest.apk": 23076830
+      }
     },
     {
       "id": "time-crisis-2-vr",
       "path": "ports/time-crisis-2-vr/port.json",
       "revision": 1,
-      "sha256": "0ef2e615cfe959d4f7d3abb3895874e4d1c3451b59c3361db8db14ae2840375a"
+      "sha256": "0ef2e615cfe959d4f7d3abb3895874e4d1c3451b59c3361db8db14ae2840375a",
+      "sizes": {
+        "Port0r-TimeCrisisIIVR-v*-quest3.apk": 71787834
+      }
     },
     {
       "id": "time-crisis-vr",
       "path": "ports/time-crisis-vr/port.json",
       "revision": 1,
-      "sha256": "e2ae9cceeefbb00f13f239b3952cefa375a24dbc12bf09c70b04c03b3f95804c"
+      "sha256": "e2ae9cceeefbb00f13f239b3952cefa375a24dbc12bf09c70b04c03b3f95804c",
+      "sizes": {
+        "Port0r-TimeCrisisVR-v*-quest3.apk": 67237178
+      }
     },
     {
       "id": "timesplitters-2-vr",
       "path": "ports/timesplitters-2-vr/port.json",
       "revision": 1,
-      "sha256": "63a46864c9fecb046ac871ea76817d1214bb52821f3884ef737c37355a535bfb"
+      "sha256": "63a46864c9fecb046ac871ea76817d1214bb52821f3884ef737c37355a535bfb",
+      "sizes": {
+        "ts2vr-*.apk": 91227576
+      }
     },
     {
       "id": "timesplitters-future-perfect-vr",
       "path": "ports/timesplitters-future-perfect-vr/port.json",
       "revision": 1,
-      "sha256": "1de7f0e6648c5c798b1456e56dd0ef883b5f87229a044b592fc049824699ee93"
+      "sha256": "1de7f0e6648c5c798b1456e56dd0ef883b5f87229a044b592fc049824699ee93",
+      "sizes": {
+        "timesplitters-quest3-release.apk": 180032117
+      }
     },
     {
       "id": "ultima-4-vr",
       "path": "ports/ultima-4-vr/port.json",
       "revision": 1,
-      "sha256": "ea18728119d2690439439d1836978c4300f6df47a0f5a0db7da221abd9e09891"
+      "sha256": "ea18728119d2690439439d1836978c4300f6df47a0f5a0db7da221abd9e09891",
+      "sizes": {
+        "ANHK-VR.apk": 24808423
+      }
     },
     {
       "id": "umbrella-chronicles-vr",
       "path": "ports/umbrella-chronicles-vr/port.json",
       "revision": 1,
-      "sha256": "bfa78534d0f7e16ae0a6e76fa89101e3d3ce82311757dc634008352fd9867131"
+      "sha256": "bfa78534d0f7e16ae0a6e76fa89101e3d3ce82311757dc634008352fd9867131",
+      "sizes": {
+        "UmbrellaChroniclesVR-*.apk": 38504502
+      }
     },
     {
       "id": "unreal-gold-vr",
       "path": "ports/unreal-gold-vr/port.json",
       "revision": 1,
-      "sha256": "0923c825b5a9a362dab6cde99ad15564dc218ac39047ee79334ba0061510c37b"
+      "sha256": "0923c825b5a9a362dab6cde99ad15564dc218ac39047ee79334ba0061510c37b",
+      "sizes": {
+        "UnrealGoldVR-*.apk": 12310475
+      }
     },
     {
       "id": "urbanterror-vr",
       "path": "ports/urbanterror-vr/port.json",
       "revision": 1,
-      "sha256": "64da6b648ca6d86161aac6488f27083d58b9d8beaab66f58eceb6cb14e0e7d90"
+      "sha256": "64da6b648ca6d86161aac6488f27083d58b9d8beaab66f58eceb6cb14e0e7d90",
+      "sizes": {
+        "UrbanTerror4-VR-v*.apk": 11224293
+      }
     },
     {
       "id": "virtua-cop-2-vr",
       "path": "ports/virtua-cop-2-vr/port.json",
       "revision": 1,
-      "sha256": "c6022d74e526878c0bb8d01ec7b20cb9feb04a3faef198864a9134c2ce22f380"
+      "sha256": "c6022d74e526878c0bb8d01ec7b20cb9feb04a3faef198864a9134c2ce22f380",
+      "sizes": {
+        "vcop2-vr-quest.apk": 23640722
+      }
     },
     {
       "id": "virtua-cop-vr",
       "path": "ports/virtua-cop-vr/port.json",
       "revision": 1,
-      "sha256": "9230954d60a25509c440d19a6de126d8b3017832e5f3e1246c782ea4be39ec08"
+      "sha256": "9230954d60a25509c440d19a6de126d8b3017832e5f3e1246c782ea4be39ec08",
+      "sizes": {
+        "vcop-vr-quest.apk": 23652369
+      }
     },
     {
       "id": "wakerquest",
       "path": "ports/wakerquest/port.json",
       "revision": 1,
-      "sha256": "b5190140253874f9440a353b5add1702a0e3f9812345195dec781dbf84f55821"
+      "sha256": "b5190140253874f9440a353b5add1702a0e3f9812345195dec781dbf84f55821",
+      "sizes": {
+        "WakerQuest-*.apk": 42127436
+      }
     },
     {
       "id": "wario-land-4-vr",
       "path": "ports/wario-land-4-vr/port.json",
       "revision": 1,
-      "sha256": "ca839b7cc64bcc9756a455c0dd3136455984405d522708a98ff98699749a7e07"
+      "sha256": "ca839b7cc64bcc9756a455c0dd3136455984405d522708a98ff98699749a7e07",
+      "sizes": {
+        "wario-land-4-vr-quest.apk": 61499543
+      }
     },
     {
       "id": "warioware-twisted-vr",
       "path": "ports/warioware-twisted-vr/port.json",
       "revision": 1,
-      "sha256": "b570220e847dcb0ab56e26ff0cdc18a036fcacba0b6437d7161a5dd6e8c29f88"
+      "sha256": "b570220e847dcb0ab56e26ff0cdc18a036fcacba0b6437d7161a5dd6e8c29f88",
+      "sizes": {
+        "warioware_twisted-quest-release.apk": 93874548
+      }
     },
     {
       "id": "warzone-2100-vr",
       "path": "ports/warzone-2100-vr/port.json",
       "revision": 1,
-      "sha256": "e20343d714634aca7992e5fda770aab570b4d4723471448db1e4f759f4503912"
+      "sha256": "e20343d714634aca7992e5fda770aab570b4d4723471448db1e4f759f4503912",
+      "sizes": {
+        "Warzone2100-VR-Quest-v*.apk": 1005226712
+      }
     },
     {
       "id": "wc-saga-vr",
       "path": "ports/wc-saga-vr/port.json",
       "revision": 1,
-      "sha256": "9bae234d8ad393ca52bb53ea0465771168ae6d652e12fe9c818fb95082e308c6"
+      "sha256": "9bae234d8ad393ca52bb53ea0465771168ae6d652e12fe9c818fb95082e308c6",
+      "sizes": {
+        "WCSaga-VR-v*.apk": 23159537
+      }
     },
     {
       "id": "wing-commander-2-vr",
       "path": "ports/wing-commander-2-vr/port.json",
       "revision": 1,
-      "sha256": "03d8ed5114460b9550df13baa3833797b5ca9c49284891e5ed2bb932a767690b"
+      "sha256": "03d8ed5114460b9550df13baa3833797b5ca9c49284891e5ed2bb932a767690b",
+      "sizes": {
+        "WingCommanderIIVR-*.apk": 1708710
+      }
     },
     {
       "id": "wing-commander-vr",
       "path": "ports/wing-commander-vr/port.json",
       "revision": 1,
-      "sha256": "028727d52f0832d7de2832d400db7b70761051fa06e2954e1e4a3ff36bbbe387"
+      "sha256": "028727d52f0832d7de2832d400db7b70761051fa06e2954e1e4a3ff36bbbe387",
+      "sizes": {
+        "WingCommanderVR-*.apk": 1757414
+      }
     },
     {
       "id": "wipeout-pure-vr",
       "path": "ports/wipeout-pure-vr/port.json",
       "revision": 1,
-      "sha256": "0be4871cca8181c0e9f92ad6f4e8a93911eb7bc8b94ab7d6f3d89782a944998d"
+      "sha256": "0be4871cca8181c0e9f92ad6f4e8a93911eb7bc8b94ab7d6f3d89782a944998d",
+      "sizes": {
+        "WipeoutPure-VR-v*-beta.apk": 19807654
+      }
     },
     {
       "id": "wipeout-rewrite-vr",
       "path": "ports/wipeout-rewrite-vr/port.json",
       "revision": 1,
-      "sha256": "caf93109da0ddb32299cd438b249e19419c9b854d88570d25c1fd2d3285d056b"
+      "sha256": "caf93109da0ddb32299cd438b249e19419c9b854d88570d25c1fd2d3285d056b",
+      "sizes": {
+        "WipeoutRewriteVR-*-pico.apk": 1147461,
+        "WipeoutRewriteVR-*-quest.apk": 1147461
+      }
     },
     {
       "id": "wwf-no-mercy-vr",
       "path": "ports/wwf-no-mercy-vr/port.json",
       "revision": 1,
-      "sha256": "f68c60ed8d678523332975e91530e04a5d3dcf69a50170cb22aa9fab6ef0e481"
+      "sha256": "f68c60ed8d678523332975e91530e04a5d3dcf69a50170cb22aa9fab6ef0e481",
+      "sizes": {
+        "WWFNoMercyVR-Quest.apk": 9067808
+      }
     },
     {
       "id": "xonotic-vr",
       "path": "ports/xonotic-vr/port.json",
       "revision": 1,
-      "sha256": "5b791443eb2735411fb43986f7dc75ed72db59d7730f9b92cba7d284a964847f"
+      "sha256": "5b791443eb2735411fb43986f7dc75ed72db59d7730f9b92cba7d284a964847f",
+      "sizes": {
+        "Xonotic-VR-*.apk": 1196771346
+      }
     },
     {
       "id": "xrkart-64",
       "path": "ports/xrkart-64/port.json",
       "revision": 1,
-      "sha256": "37a670a6f281391cfda4a7019647e367f9f803f278627f3ed315136b32a6d108"
+      "sha256": "37a670a6f281391cfda4a7019647e367f9f803f278627f3ed315136b32a6d108",
+      "sizes": {
+        "XRKart-64-v*-Quest.apk": 45120795
+      }
     },
     {
       "id": "xwing-revival-vr",
       "path": "ports/xwing-revival-vr/port.json",
       "revision": 1,
-      "sha256": "d45d17923a82656c7cf07f80d6f6471c0672c1321dd177bdbc6142ff59d76270"
+      "sha256": "d45d17923a82656c7cf07f80d6f6471c0672c1321dd177bdbc6142ff59d76270",
+      "sizes": {
+        "X-Wing-Revival-VR-v*-full.apk": 244498408
+      }
     }
   ]
 }

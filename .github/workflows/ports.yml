@@ -1,12 +1,15 @@
-name: Ports index
+name: Ports index and sizes
 
 # When a manifest of a VR port is added or changed, writes the index of the ports (the fingerprint of each manifest) and commits it. Nobody edits the index by hand
-# and no version is raised: see ports_index.py. Nothing to install, the script uses Python alone.
+# and no version is raised: see ports_index.py. Writes the sizes of their apps too (see ports_sizes.py), which also change when a project publishes a release, hence
+# the schedule. One workflow for both: a second one waiting in the same concurrency group could cancel the first. Nothing to install, the scripts use Python alone.
 on:
   push:
     branches: [main]
     paths:
       - "v1/vr-ports/ports/**"
+  schedule:
+    - cron: "7 3,9,15,21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +23,7 @@ concurrency:
 jobs:
   index:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,17 +31,24 @@ jobs:
           python-version: "3.12"
       - name: Write the index
         run: python3 ports_index.py
-      - name: The tests of the index, once it is written
-        run: python3 -m unittest test_ports_index -v
-      - name: Commit it when it changed
+      - name: Write the sizes
+        # GitHub being down or slow must not stop the index from being committed: the app leaves out a port whose fingerprint differs from it.
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 ports_sizes.py
+      - name: The tests of the index and of the sizes, once they are written
+        run: python3 -m unittest test_ports_index test_ports_sizes -v
+      - name: Commit them when they changed
         run: |
           if [ -z "$(git status --porcelain -- v1/vr-ports/index.json)" ]; then
-            echo "index already up to date"
+            echo "index and sizes already up to date"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add v1/vr-ports/index.json
-            git commit -m "data: update the index of the ports"
+            git commit -m "data: update the index and the sizes of the ports"
             git pull --rebase
             git push
           fi
