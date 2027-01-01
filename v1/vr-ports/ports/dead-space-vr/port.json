@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "dead-space-vr",
+  "revision": 1,
+  "name": "Dead Space VR",
+  "summary": {
+    "fr": "Dead Space (2008) en réalité virtuelle.",
+    "en": "Dead Space (2008) in virtual reality."
+  },
+  "description": {
+    "fr": "Dead Space (2008) à la première personne en réalité virtuelle. À fournir : la version PC du jeu, testée par l'auteur avec la copie Steam seulement. Le port recopie les fichiers chez lui : environ 15 Go libres, dont la moitié libérable ensuite. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "Dead Space (2008) in first-person virtual reality. Needed: the PC version of the game, tested by the author with the Steam copy only. The port copies the files into its own storage: about 15 GB free, half of which can be freed afterwards. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "wrapper",
+  "status": "beta",
+  "author": "chortdev",
+  "links": {
+    "repo": "https://github.com/chortdev/DeadSpaceQuestStandalone"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced",
+      "note": {
+        "fr": "Essayé par l'auteur sur la Quest 3.",
+        "en": "Tested by the author on the Quest 3."
+      }
+    },
+    {
+      "family": "pico",
+      "level": "announced",
+      "note": {
+        "fr": "Annoncé par l'auteur pour le Pico 4, qui ne l'a pas essayé.",
+        "en": "Announced by the author for the Pico 4, who has not tried it."
+      },
+      "models": [
+        "PICO 4"
+      ]
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "chortdev/DeadSpaceQuestStandalone"
+    },
+    "assetPattern": "DeadSpaceVR.apk",
+    "packageName": "com.ds1vr.xr",
+    "signerSha256": "e9954d078766ab4dd387955a5beeccd61efac40c62c95172e8081034d36e5dc0"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 17470,
+        "os": "windows",
+        "include": [
+          "audiostreams/**",
+          "frontend/**",
+          "frontend_global_assets/**",
+          "global_assets/**",
+          "loading_screen/**",
+          "movies/**",
+          "text/**",
+          "text_assets/**",
+          "ch01_flt/**",
+          "ch02_med/**",
+          "ch03_eng/**",
+          "ch04_brg/**",
+          "ch05_med/**",
+          "ch06_hyd/**",
+          "ch07_min/**",
+          "ch08_brg/**",
+          "ch09_mil/**",
+          "ch10_crw/**",
+          "ch11_flt/**",
+          "ch12_col/**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Dead Space (2008, Steam)",
+          "en": "Dead Space (2008, Steam)"
+        },
+        "platform": "pc-steam"
+      },
+      {
+        "id": "own",
+        "type": "user-folder",
+        "include": [
+          "audiostreams/**",
+          "frontend/**",
+          "frontend_global_assets/**",
+          "global_assets/**",
+          "loading_screen/**",
+          "movies/**",
+          "text/**",
+          "text_assets/**",
+          "ch01_flt/**",
+          "ch02_med/**",
+          "ch03_eng/**",
+          "ch04_brg/**",
+          "ch05_med/**",
+          "ch06_hyd/**",
+          "ch07_min/**",
+          "ch08_brg/**",
+          "ch09_mil/**",
+          "ch10_crw/**",
+          "ch11_flt/**",
+          "ch12_col/**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Dossier « Dead Space » de la version PC",
+          "en": "“Dead Space” folder of the PC version"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "anyOf": [
+      "steam",
+      "own"
+    ],
+    "destination": {
+      "strategy": "free-folder",
+      "path": "Download/Dead Space"
+    },
+    "estimatedSizeBytes": 7000000000
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Dans le port : « Choose the game folder », puis Download/Dead Space. Une fois la copie finie, ce dossier peut être supprimé.",
+        "en": "In the port: “Choose the game folder”, then Download/Dead Space. Once the copy is done, that folder can be deleted."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2027-01-01",
+    "notes": "Paquet, signature et casques déclarés relevés sur DeadSpaceVR.apk (release v1.2.0), SHA-256 identique à celui des notes de version. Clé de débogage Android. Dossiers repris de installer/install.command. Attention : l'APK contient des données commerciales d'EA, l'exécutable Windows du jeu (assets/guest-exe.bin) et des images et textures de ses menus (assets/menu*). Pico : annoncé par le README, absent de com.oculus.supportedDevices. Contenu des dépôts Steam non vérifié. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/dead-space-vr/cover.jpg",
+      "sha256": "8fbba2a3aa404f0ce28650aea0619988bcddac90711a3390b55b71667c7a022a",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/dead-space-vr/icon.png",
+      "sha256": "053900a5a593614e54edee640136a3e889e374ac7105c33edfc23139424516f8",
+      "width": 432,
+      "height": 432
+    },
+    "credit": {
+      "fr": "Icône tirée de l'APK, couverture composée par GamePort.",
+      "en": "Icon taken from the APK, cover composed by GamePort."
+    }
+  }
+}

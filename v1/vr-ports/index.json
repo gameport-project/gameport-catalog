@@ -183,6 +183,15 @@
       }
     },
     {
+      "id": "dead-space-vr",
+      "path": "ports/dead-space-vr/port.json",
+      "revision": 1,
+      "sha256": "4b910baadc15042330803fb9408bf3a5f8ec2e5057116dd7dda1d269930c8f8d",
+      "sizes": {
+        "DeadSpaceVR.apk": 89535876
+      }
+    },
+    {
       "id": "death-crimson-ox-vr",
       "path": "ports/death-crimson-ox-vr/port.json",
       "revision": 1,
@@ -234,6 +243,15 @@
       "sha256": "61af19d6efe6a002a6d40ec2109b06c82d05b49d2ec9d45b5b65e3be36e8c184",
       "sizes": {
         "doom3quest*.apk": 465109302
+      }
+    },
+    {
+      "id": "f3quest",
+      "path": "ports/f3quest/port.json",
+      "revision": 1,
+      "sha256": "f860d89b56f7081660cfcf9b31c4bc81f1359e338e79bd4ec123f4f62eb4d683",
+      "sizes": {
+        "F3quest.apk": 13628591
       }
     },
     {
@@ -396,6 +414,15 @@
       "sha256": "538821a8b7c57669fd7103c0767d46972ef528d1a93af25744de9998fa99d5c9",
       "sizes": {
         "jkxr-*.apk": 54646966
+      }
+    },
+    {
+      "id": "l4d2-vr",
+      "path": "ports/l4d2-vr/port.json",
+      "revision": 1,
+      "sha256": "f5da0af9d554b7d976f7dbd79aeffe0f386e7c43529ab016934fc4cc88ae9d84",
+      "sizes": {
+        "L4D2VR-Quest.apk": 83483793
       }
     },
     {

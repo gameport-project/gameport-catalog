@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "l4d2-vr",
+  "revision": 1,
+  "name": "Left 4 Dead 2 VR Standalone",
+  "summary": {
+    "fr": "Left 4 Dead 2 en réalité virtuelle.",
+    "en": "Left 4 Dead 2 in virtual reality."
+  },
+  "description": {
+    "fr": "Left 4 Dead 2 avec le mod L4D2VR, directement sur le casque. À fournir : la version PC du jeu, environ 14 Go. Le port n'accepte que la version exacte du jeu pour laquelle il a été fait : une mise à jour sur Steam peut le bloquer. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "Left 4 Dead 2 with the L4D2VR mod, on the headset itself. Needed: the PC version of the game, about 14 GB. The port only accepts the exact game version it was made from: a Steam update can block it. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "decomp",
+  "status": "experimental",
+  "author": "CharlieBear31",
+  "links": {
+    "repo": "https://github.com/Charliebear31/l4d2-vr-standalone"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Charliebear31/l4d2-vr-standalone"
+    },
+    "assetPattern": "L4D2VR-Quest.apk",
+    "packageName": "com.l4d2vrport.left4dead2vr",
+    "signerSha256": "97f238959bf14f80f707a27445345b330c4551a857b6f30e23f65a258d555a6d"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 550,
+        "os": "windows",
+        "include": [
+          "**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Left 4 Dead 2 (Steam)",
+          "en": "Left 4 Dead 2 (Steam)"
+        },
+        "platform": "pc-steam",
+        "keyFiles": [
+          "left4dead2.exe",
+          "left4dead2/pak01_dir.vpk"
+        ]
+      },
+      {
+        "id": "own",
+        "type": "user-folder",
+        "include": [
+          "**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Dossier « Left 4 Dead 2 » de la version PC",
+          "en": "“Left 4 Dead 2” folder of the PC version"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "left4dead2.exe",
+          "left4dead2/pak01_dir.vpk"
+        ]
+      }
+    ],
+    "anyOf": [
+      "steam",
+      "own"
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/L4D2VR"
+    },
+    "estimatedSizeBytes": 14964355816,
+    "verify": [
+      {
+        "path": "left4dead2.exe"
+      },
+      {
+        "path": "bin/engine.dll"
+      },
+      {
+        "path": "left4dead2/pak01_dir.vpk"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Au premier lancement, autoriser l'accès à tous les fichiers, puis relancer le port.",
+        "en": "On the first start, allow access to all files, then start the port again."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2027-01-01",
+    "notes": "Paquet, signature et casques déclarés relevés sur L4D2VR-Quest.apk (release v0.6). Notes de la v0.6 : tout le dossier du jeu dans L4D2VR à la racine. main_android.c : /sdcard/L4D2VR. required_files.c : SHA-256 des binaires et taille des VPK vérifiés au démarrage, version Steam actuelle non comparée. Le README principal décrit encore l'ancien convertisseur et dit qu'il n'y a pas d'APK ; il précise que l'APK produit contient du code du jeu et ne doit pas être partagé. Attention : l'APK publié contient les binaires du jeu recompilés (lib/arm64-v8a/libl4d2vr.so), des fichiers du mod et des bibliothèques Microsoft (assets/port/sys). Aucune donnée (VPK) du jeu. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/l4d2-vr/cover.jpg",
+      "sha256": "85ec7f5979f354fd21e33afea3688850a9e785ad794d141f6f27c80485f24b94",
+      "width": 600,
+      "height": 900
+    },
+    "hero": {
+      "path": "ports/l4d2-vr/hero.jpg",
+      "sha256": "d6bb94e480cbe1867b888d8b143b74811a80ad6de73d7752d87604da9a780369",
+      "width": 773,
+      "height": 334
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/Charliebear31/l4d2-vr-standalone/d87638f790c9ac13e2633eb10143098e1b5f1888/docs/gameplay1.gif",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Charliebear31/l4d2-vr-standalone/d87638f790c9ac13e2633eb10143098e1b5f1888/docs/gameplay2.gif",
+        "width": 480,
+        "height": 270
+      }
+    ]
+  }
+}

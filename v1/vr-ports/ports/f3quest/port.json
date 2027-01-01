@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "id": "f3quest",
+  "revision": 1,
+  "name": "F3Quest (Fallout 3)",
+  "summary": {
+    "fr": "Fallout 3 en réalité virtuelle.",
+    "en": "Fallout 3 in virtual reality."
+  },
+  "description": {
+    "fr": "Moteur autonome pour jouer à Fallout 3 en réalité virtuelle. À fournir : la version PC du jeu, dont le dossier Data. La compatibilité est annoncée par l'auteur et n'a pas été testée par GamePort.",
+    "en": "A standalone engine to play Fallout 3 in virtual reality. Needed: the PC version of the game, with its Data folder. Compatibility is announced by the author and has not been tested by GamePort."
+  },
+  "category": "engine",
+  "status": "beta",
+  "author": "Trastorillo",
+  "links": {
+    "repo": "https://github.com/Trastorillo/F3Quest"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest 2",
+        "Quest Pro",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "Trastorillo/F3Quest"
+    },
+    "assetPattern": "F3quest.apk",
+    "packageName": "io.f3quest",
+    "signerSha256": "1494b682246beb522e51e37accbca1d606a744c308ff77b4b274c28168291fd4"
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "goty",
+        "type": "steam",
+        "appId": 22370,
+        "os": "windows",
+        "include": [
+          "Data/**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Fallout 3: Game of the Year Edition (Steam)",
+          "en": "Fallout 3: Game of the Year Edition (Steam)"
+        },
+        "platform": "pc-steam",
+        "keyFiles": [
+          "Data/Fallout3.esm"
+        ],
+        "depots": [
+          22371
+        ]
+      },
+      {
+        "id": "steam",
+        "type": "steam",
+        "appId": 22300,
+        "os": "windows",
+        "include": [
+          "Data/**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Fallout 3 (Steam)",
+          "en": "Fallout 3 (Steam)"
+        },
+        "platform": "pc-steam",
+        "keyFiles": [
+          "Data/Fallout3.esm"
+        ],
+        "depots": [
+          22301
+        ]
+      },
+      {
+        "id": "own",
+        "type": "user-folder",
+        "include": [
+          "Data/**"
+        ],
+        "required": false,
+        "label": {
+          "fr": "Dossier de Fallout 3 pour PC (avec Data)",
+          "en": "Fallout 3 PC folder (with Data)"
+        },
+        "platform": "pc-other",
+        "keyFiles": [
+          "Data/Fallout3.esm"
+        ]
+      }
+    ],
+    "anyOf": [
+      "goty",
+      "steam",
+      "own"
+    ],
+    "destination": {
+      "strategy": "free-folder",
+      "path": "Download/Fallout3"
+    },
+    "verify": [
+      {
+        "path": "Data/Fallout3.esm"
+      },
+      {
+        "path": "Data/Fallout - Meshes.bsa"
+      },
+      {
+        "path": "Data/Fallout - Textures.bsa"
+      },
+      {
+        "path": "Data/Fallout - Misc.bsa"
+      }
+    ]
+  },
+  "post": [
+    {
+      "action": "open-app",
+      "hint": {
+        "fr": "Dans le port : « Choose the Data folder », puis Download/Fallout3/Data, et « Play ».",
+        "en": "In the port: “Choose the Data folder”, then Download/Fallout3/Data, and “Play”."
+      }
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2027-01-01",
+    "notes": "Paquet, signature et casques déclarés relevés sur F3quest.apk (release v3.7). Clé de débogage Android. DataFolder.java : sélecteur de dossier, accepte Data ou le dossier du jeu, exige Fallout3.esm et les BSA Meshes, Textures, Misc. README : Download/Fallout3/Data. L'APK déclare l'installation de paquets (le port se met à jour lui-même). Aucune donnée du jeu repérée dans l'APK. Contenu des dépôts Steam non vérifié. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/f3quest/cover.jpg",
+      "sha256": "9104783dcb27dfaa5930e8260df63a32bf85907aac59e20d7190767d39857007",
+      "width": 600,
+      "height": 900
+    },
+    "icon": {
+      "path": "ports/f3quest/icon.png",
+      "sha256": "b3e1ff5034449f88ed921d6bb88d97016de816e61d06a41159a606ef270e8fc3",
+      "width": 512,
+      "height": 512
+    },
+    "hero": {
+      "path": "ports/f3quest/hero.jpg",
+      "sha256": "75584cb0e5abf4067797087ce3cb267032de1702c80c51375363fbcef99e8988",
+      "width": 1280,
+      "height": 720
+    },
+    "credit": {
+      "fr": "Images tirées du dépôt du projet. La couverture est composée par GamePort à partir d'elles.",
+      "en": "Images taken from the project's repository. The cover is composed by GamePort from them."
+    }
+  }
+}
