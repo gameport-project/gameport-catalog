@@ -323,7 +323,7 @@
       "revision": 1,
       "sha256": "2cef1effbb1c85148e72900714162da1134a29461d6490f112636715eb47e1ef",
       "sizes": {
-        "gt3r-quest.apk": 28256147
+        "gt3r-quest.apk": 28534979
       }
     },
     {
@@ -332,7 +332,7 @@
       "revision": 1,
       "sha256": "b116d2a555223c38774052f39aab1d9681921c28e5a55c24253e9c77720a7e36",
       "sizes": {
-        "gt4r-quest.apk": 40054555
+        "gt4r-quest.apk": 40546175
       }
     },
     {
@@ -449,7 +449,7 @@
       "revision": 1,
       "sha256": "47a0d806bf14068bcc07c5a5119e9b4cf9f37d8b3c4e52e3363ef6845e3b7f39",
       "sizes": {
-        "TheFamilia-Quest-*-arm64-v8a.apk": 62086236
+        "TheFamilia-Quest-*-arm64-v8a.apk": 62123100
       }
     },
     {
