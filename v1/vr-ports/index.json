@@ -795,6 +795,15 @@
       }
     },
     {
+      "id": "simpsonshitrun",
+      "path": "ports/simpsonshitrun/port.json",
+      "revision": 1,
+      "sha256": "c3500bab4e90f8d3f9e4ef89a9bc544c75915e4548fc5532c2e6da57fe2c0a15",
+      "sizes": {
+        "Simpsons*.apk": 52840635
+      }
+    },
+    {
       "id": "sin-and-punishment-vr",
       "path": "ports/sin-and-punishment-vr/port.json",
       "revision": 1,

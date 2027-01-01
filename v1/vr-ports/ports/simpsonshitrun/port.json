@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "simpsonshitrun",
+  "revision": 1,
+  "name": "The Simpsons: Hit & Run VR",
+  "summary": {
+    "fr": "The Simpsons: Hit & Run sur casque Quest.",
+    "en": "The Simpsons: Hit & Run on Quest headsets."
+  },
+  "description": {
+    "fr": "Port pour casque Quest : The Simpsons: Hit & Run. À fournir : les fichiers de la version PC.",
+    "en": "A Quest headset port: The Simpsons: Hit & Run. You provide: the PC version files."
+  },
+  "category": "decomp",
+  "status": "beta",
+  "author": "kote2345",
+  "links": {
+    "repo": "https://github.com/kote2345/The-Simpsons-Hit-and-Run-VR"
+  },
+  "formFactors": [
+    "vr"
+  ],
+  "compat": [
+    {
+      "family": "meta",
+      "models": [
+        "Quest",
+        "Quest 2",
+        "Quest 3",
+        "Quest 3S"
+      ],
+      "level": "announced"
+    }
+  ],
+  "apk": {
+    "source": {
+      "type": "github-release",
+      "repo": "kote2345/The-Simpsons-Hit-and-Run-VR"
+    },
+    "assetPattern": "Simpsons*.apk",
+    "packageName": "com.simpsonsHitAndRun.vr",
+    "signerSha256": "d60a89fb0d83d2d049f55fbcbc821fcc362c079a7ccbcbd0a255d52261f78741"
+  },
+  "review": {
+    "status": "reviewed",
+    "verifiedOn": "2027-01-01",
+    "notes": "Paquet, signature et casques déclarés (Quest 1, 2, 3, 3S) relevés sur Simpsons-Hit-and-Run-VR_2_0.apk (release 2.0). Le nom du fichier a changé en 2.0, le motif couvre aussi les anciens. Clé de débogage Android. Code : /storage/emulated/0/SimpsonsHitRun confirmé sur la 1.2. Non testé sur casque."
+  },
+  "media": {
+    "cover": {
+      "path": "ports/simpsonshitrun/cover.jpg",
+      "sha256": "eefe3f45655fca1113d9405dabcdb8f191911ccde02e91324cf29d789a0afc3e",
+      "width": 600,
+      "height": 900
+    },
+    "credit": {
+      "fr": "Couverture typographique composée par GamePort.",
+      "en": "Typographic cover composed by GamePort."
+    }
+  },
+  "data": {
+    "sources": [
+      {
+        "id": "game",
+        "type": "user-folder",
+        "required": true,
+        "label": {
+          "fr": "Les fichiers de la version PC",
+          "en": "The PC version files"
+        },
+        "platform": "pc-other"
+      }
+    ],
+    "destination": {
+      "strategy": "root-folder",
+      "path": "/SimpsonsHitRun"
+    }
+  }
+}
